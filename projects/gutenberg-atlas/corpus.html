@@ -45,11 +45,13 @@
         </label>
         <button class="btn search-btn" type="submit">Search</button>
       </form>
-      <p class="query-help">
-        Words match exactly, ignoring case. <code>*</code> is a wildcard (<code>smel*</code>) and <code>|</code> gives alternatives (<code>odor|odour</code>).
-        Uppercase tags stand for any word of that kind: <code>NOUN</code> <code>VERB</code> <code>ADJ</code> <code>ADV</code> <code>PRON</code> <code>DET</code> <code>ADP</code> <code>PROPN</code>.
-        <code>NP</code> matches any noun phrase. A bare <code>*</code> matches any single word. Tag a word with a slash: <code>smell/VERB</code>.
-      </p>
+      <div class="query-help">
+        <p>Words match exactly, ignoring case. <code>*</code> inside a word is a wildcard (<code>smel*</code>) and <code>|</code> gives alternatives (<code>odor|odour</code>).
+        Uppercase tags stand for any word of that kind: <code>NOUN</code> <code>VERB</code> <code>ADJ</code> <code>ADV</code> <code>PRON</code> <code>DET</code> <code>ADP</code> <code>PROPN</code>. Tag a word with a slash: <code>smell/VERB</code>.</p>
+        <p><code>NP</code> matches any noun phrase; <code>NP:smell</code> matches a noun phrase ending in <em>smell</em>, however many words come before it (“the clean, fresh smell”).
+        A bare <code>*</code> is any one word. Add <code>?</code> to make a term optional (<code>ADV?</code>), <code>+</code> for one or more (<code>ADJ+</code>), or <code>{0,3}</code> for a range (<code>*{0,3}</code>).</p>
+        <p>Word lists: <code>@SMELL</code> <code>@EMIT</code> <code>@FILL</code> <code>@SOUND</code> <code>@HEAR</code> <code>@LIGHT</code> <code>@SEE</code> <code>@TASTE</code> <code>@TOUCH</code>, usable anywhere a word is, as in <code>@EMIT *? NP:@SMELL</code>.</p>
+      </div>
 
       <div class="secondary-filters">
         <label><span class="control-label">Age from</span><input id="age-min" type="number" min="29" max="79" step="1"></label>

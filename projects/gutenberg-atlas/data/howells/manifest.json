@@ -11,7 +11,7 @@
    "date_flag": "",
    "tokens": 105196,
    "file": "8171.json.gz",
-   "bytes": 262722
+   "bytes": 262706
   },
   {
    "pg_id": 7083,
@@ -21,7 +21,7 @@
    "date_flag": "",
    "tokens": 128901,
    "file": "7083.json.gz",
-   "bytes": 318845
+   "bytes": 318829
   },
   {
    "pg_id": 18555,
@@ -31,7 +31,7 @@
    "date_flag": "",
    "tokens": 72817,
    "file": "18555.json.gz",
-   "bytes": 167824
+   "bytes": 167806
   },
   {
    "pg_id": 3402,
@@ -41,7 +41,7 @@
    "date_flag": "",
    "tokens": 9980,
    "file": "3402.json.gz",
-   "bytes": 19999
+   "bytes": 19983
   },
   {
    "pg_id": 43469,
@@ -51,7 +51,7 @@
    "date_flag": "",
    "tokens": 48034,
    "file": "43469.json.gz",
-   "bytes": 103972
+   "bytes": 103954
   },
   {
    "pg_id": 7797,
@@ -61,7 +61,7 @@
    "date_flag": "",
    "tokens": 96261,
    "file": "7797.json.gz",
-   "bytes": 206214
+   "bytes": 206198
   },
   {
    "pg_id": 3364,
@@ -71,7 +71,7 @@
    "date_flag": "",
    "tokens": 72635,
    "file": "3364.json.gz",
-   "bytes": 152449
+   "bytes": 152433
   },
   {
    "pg_id": 14276,
@@ -81,7 +81,7 @@
    "date_flag": "",
    "tokens": 115520,
    "file": "14276.json.gz",
-   "bytes": 285263
+   "bytes": 285246
   },
   {
    "pg_id": 20403,
@@ -91,7 +91,7 @@
    "date_flag": "",
    "tokens": 65398,
    "file": "20403.json.gz",
-   "bytes": 145073
+   "bytes": 145056
   },
   {
    "pg_id": 8203,
@@ -101,7 +101,7 @@
    "date_flag": "",
    "tokens": 193965,
    "file": "8203.json.gz",
-   "bytes": 417053
+   "bytes": 417037
   },
   {
    "pg_id": 29993,
@@ -111,7 +111,7 @@
    "date_flag": "",
    "tokens": 33779,
    "file": "29993.json.gz",
-   "bytes": 84149
+   "bytes": 84131
   },
   {
    "pg_id": 2506,
@@ -121,7 +121,7 @@
    "date_flag": "",
    "tokens": 11381,
    "file": "2506.json.gz",
-   "bytes": 23230
+   "bytes": 23213
   },
   {
    "pg_id": 154,
@@ -131,7 +131,7 @@
    "date_flag": "many_matches",
    "tokens": 161675,
    "file": "154.json.gz",
-   "bytes": 335524
+   "bytes": 335508
   },
   {
    "pg_id": 3403,
@@ -141,7 +141,7 @@
    "date_flag": "",
    "tokens": 14849,
    "file": "3403.json.gz",
-   "bytes": 27587
+   "bytes": 27571
   },
   {
    "pg_id": 3401,
@@ -151,7 +151,7 @@
    "date_flag": "",
    "tokens": 13326,
    "file": "3401.json.gz",
-   "bytes": 24141
+   "bytes": 24124
   },
   {
    "pg_id": 7359,
@@ -161,7 +161,7 @@
    "date_flag": "",
    "tokens": 119470,
    "file": "7359.json.gz",
-   "bytes": 256571
+   "bytes": 256554
   },
   {
    "pg_id": 28305,
@@ -171,7 +171,7 @@
    "date_flag": "",
    "tokens": 13186,
    "file": "28305.json.gz",
-   "bytes": 26702
+   "bytes": 26685
   },
   {
    "pg_id": 7141,
@@ -181,7 +181,7 @@
    "date_flag": "",
    "tokens": 74943,
    "file": "7141.json.gz",
-   "bytes": 184156
+   "bytes": 184139
   },
   {
    "pg_id": 7410,
@@ -191,7 +191,7 @@
    "date_flag": "",
    "tokens": 143840,
    "file": "7410.json.gz",
-   "bytes": 303276
+   "bytes": 303259
   },
   {
    "pg_id": 27709,
@@ -201,7 +201,7 @@
    "date_flag": "",
    "tokens": 9101,
    "file": "27709.json.gz",
-   "bytes": 18308
+   "bytes": 18291
   },
   {
    "pg_id": 3365,
@@ -211,7 +211,7 @@
    "date_flag": "",
    "tokens": 86878,
    "file": "3365.json.gz",
-   "bytes": 210503
+   "bytes": 210487
   },
   {
    "pg_id": 3404,
@@ -221,7 +221,7 @@
    "date_flag": "",
    "tokens": 142751,
    "file": "3404.json.gz",
-   "bytes": 304094
+   "bytes": 304077
   },
   {
    "pg_id": 4600,
@@ -231,7 +231,7 @@
    "date_flag": "",
    "tokens": 203430,
    "file": "4600.json.gz",
-   "bytes": 440812
+   "bytes": 440795
   },
   {
    "pg_id": 7502,
@@ -241,7 +241,7 @@
    "date_flag": "",
    "tokens": 99772,
    "file": "7502.json.gz",
-   "bytes": 214331
+   "bytes": 214315
   },
   {
    "pg_id": 28727,
@@ -251,7 +251,7 @@
    "date_flag": "",
    "tokens": 88861,
    "file": "28727.json.gz",
-   "bytes": 191644
+   "bytes": 191627
   },
   {
    "pg_id": 30108,
@@ -261,7 +261,7 @@
    "date_flag": "",
    "tokens": 146190,
    "file": "30108.json.gz",
-   "bytes": 308128
+   "bytes": 308111
   },
   {
    "pg_id": 3377,
@@ -271,7 +271,7 @@
    "date_flag": "",
    "tokens": 32903,
    "file": "3377.json.gz",
-   "bytes": 78114
+   "bytes": 78097
   },
   {
    "pg_id": 18565,
@@ -281,7 +281,7 @@
    "date_flag": "",
    "tokens": 18327,
    "file": "18565.json.gz",
-   "bytes": 46162
+   "bytes": 46145
   },
   {
    "pg_id": 22519,
@@ -291,7 +291,7 @@
    "date_flag": "",
    "tokens": 23196,
    "file": "22519.json.gz",
-   "bytes": 44656
+   "bytes": 44638
   },
   {
    "pg_id": 7839,
@@ -301,7 +301,7 @@
    "date_flag": "",
    "tokens": 77284,
    "file": "7839.json.gz",
-   "bytes": 171106
+   "bytes": 171090
   },
   {
    "pg_id": 22297,
@@ -311,7 +311,7 @@
    "date_flag": "",
    "tokens": 88142,
    "file": "22297.json.gz",
-   "bytes": 184445
+   "bytes": 184427
   },
   {
    "pg_id": 27880,
@@ -321,7 +321,7 @@
    "date_flag": "",
    "tokens": 10734,
    "file": "27880.json.gz",
-   "bytes": 21753
+   "bytes": 21736
   },
   {
    "pg_id": 57341,
@@ -331,7 +331,7 @@
    "date_flag": "",
    "tokens": 11939,
    "file": "57341.json.gz",
-   "bytes": 29065
+   "bytes": 29047
   },
   {
    "pg_id": 66584,
@@ -341,7 +341,7 @@
    "date_flag": "",
    "tokens": 113535,
    "file": "66584.json.gz",
-   "bytes": 245464
+   "bytes": 245446
   },
   {
    "pg_id": 8449,
@@ -351,7 +351,7 @@
    "date_flag": "",
    "tokens": 79765,
    "file": "8449.json.gz",
-   "bytes": 170240
+   "bytes": 170224
   },
   {
    "pg_id": 3378,
@@ -361,7 +361,7 @@
    "date_flag": "",
    "tokens": 65032,
    "file": "3378.json.gz",
-   "bytes": 146963
+   "bytes": 146947
   },
   {
    "pg_id": 66257,
@@ -371,7 +371,7 @@
    "date_flag": "",
    "tokens": 74269,
    "file": "66257.json.gz",
-   "bytes": 169533
+   "bytes": 169515
   },
   {
    "pg_id": 3051,
@@ -381,7 +381,7 @@
    "date_flag": "",
    "tokens": 46543,
    "file": "3051.json.gz",
-   "bytes": 99413
+   "bytes": 99397
   },
   {
    "pg_id": 4645,
@@ -391,7 +391,7 @@
    "date_flag": "",
    "tokens": 144638,
    "file": "4645.json.gz",
-   "bytes": 301996
+   "bytes": 301980
   },
   {
    "pg_id": 21381,
@@ -401,7 +401,7 @@
    "date_flag": "",
    "tokens": 82446,
    "file": "21381.json.gz",
-   "bytes": 187781
+   "bytes": 187763
   },
   {
    "pg_id": 20225,
@@ -411,7 +411,7 @@
    "date_flag": "",
    "tokens": 80569,
    "file": "20225.json.gz",
-   "bytes": 168388
+   "bytes": 168371
   },
   {
    "pg_id": 4270,
@@ -421,7 +421,7 @@
    "date_flag": "",
    "tokens": 110492,
    "file": "4270.json.gz",
-   "bytes": 228579
+   "bytes": 228563
   },
   {
    "pg_id": 4646,
@@ -431,7 +431,7 @@
    "date_flag": "",
    "tokens": 180064,
    "file": "4646.json.gz",
-   "bytes": 405445
+   "bytes": 405429
   },
   {
    "pg_id": 7364,
@@ -441,7 +441,7 @@
    "date_flag": "",
    "tokens": 11050,
    "file": "7364.json.gz",
-   "bytes": 22766
+   "bytes": 22749
   },
   {
    "pg_id": 4201,
@@ -451,7 +451,7 @@
    "date_flag": "",
    "tokens": 144384,
    "file": "4201.json.gz",
-   "bytes": 333951
+   "bytes": 333935
   },
   {
    "pg_id": 33608,
@@ -461,7 +461,7 @@
    "date_flag": "",
    "tokens": 7643,
    "file": "33608.json.gz",
-   "bytes": 14968
+   "bytes": 14951
   },
   {
    "pg_id": 18605,
@@ -471,7 +471,7 @@
    "date_flag": "",
    "tokens": 93975,
    "file": "18605.json.gz",
-   "bytes": 199495
+   "bytes": 199478
   },
   {
    "pg_id": 3362,
@@ -481,7 +481,7 @@
    "date_flag": "",
    "tokens": 95386,
    "file": "3362.json.gz",
-   "bytes": 201139
+   "bytes": 201123
   },
   {
    "pg_id": 3389,
@@ -491,7 +491,7 @@
    "date_flag": "",
    "tokens": 211552,
    "file": "3389.json.gz",
-   "bytes": 489647
+   "bytes": 489631
   },
   {
    "pg_id": 22219,
@@ -501,7 +501,7 @@
    "date_flag": "",
    "tokens": 50203,
    "file": "22219.json.gz",
-   "bytes": 94831
+   "bytes": 94814
   },
   {
    "pg_id": 7130,
@@ -511,7 +511,7 @@
    "date_flag": "",
    "tokens": 82784,
    "file": "7130.json.gz",
-   "bytes": 201165
+   "bytes": 201149
   },
   {
    "pg_id": 58540,
@@ -521,7 +521,7 @@
    "date_flag": "",
    "tokens": 102855,
    "file": "58540.json.gz",
-   "bytes": 252539
+   "bytes": 252522
   },
   {
    "pg_id": 8295,
@@ -531,7 +531,7 @@
    "date_flag": "",
    "tokens": 80638,
    "file": "8295.json.gz",
-   "bytes": 175584
+   "bytes": 175568
   },
   {
    "pg_id": 12100,
@@ -541,7 +541,7 @@
    "date_flag": "",
    "tokens": 62123,
    "file": "12100.json.gz",
-   "bytes": 133941
+   "bytes": 133923
   },
   {
    "pg_id": 3363,
@@ -551,7 +551,7 @@
    "date_flag": "",
    "tokens": 43951,
    "file": "3363.json.gz",
-   "bytes": 93594
+   "bytes": 93578
   },
   {
    "pg_id": 7422,
@@ -561,7 +561,7 @@
    "date_flag": "",
    "tokens": 108841,
    "file": "7422.json.gz",
-   "bytes": 264568
+   "bytes": 264552
   },
   {
    "pg_id": 7187,
@@ -571,7 +571,7 @@
    "date_flag": "",
    "tokens": 62546,
    "file": "7187.json.gz",
-   "bytes": 150837
+   "bytes": 150820
   },
   {
    "pg_id": 3390,
@@ -581,7 +581,7 @@
    "date_flag": "",
    "tokens": 30755,
    "file": "3390.json.gz",
-   "bytes": 73701
+   "bytes": 73684
   },
   {
    "pg_id": 7430,
@@ -591,7 +591,7 @@
    "date_flag": "",
    "tokens": 114840,
    "file": "7430.json.gz",
-   "bytes": 278224
+   "bytes": 278208
   },
   {
    "pg_id": 7311,
@@ -601,7 +601,7 @@
    "date_flag": "",
    "tokens": 67104,
    "file": "7311.json.gz",
-   "bytes": 140856
+   "bytes": 140840
   },
   {
    "pg_id": 23030,
@@ -611,7 +611,7 @@
    "date_flag": "",
    "tokens": 7959,
    "file": "23030.json.gz",
-   "bytes": 19112
+   "bytes": 19094
   },
   {
    "pg_id": 30023,
@@ -621,7 +621,7 @@
    "date_flag": "",
    "tokens": 81166,
    "file": "30023.json.gz",
-   "bytes": 173302
+   "bytes": 173285
   },
   {
    "pg_id": 47060,
@@ -631,9 +631,9 @@
    "date_flag": "",
    "tokens": 92317,
    "file": "47060.json.gz",
-   "bytes": 217484
+   "bytes": 217467
   }
  ],
  "token_count": 5064089,
- "bytes": 11263377
+ "bytes": 11262321
 }

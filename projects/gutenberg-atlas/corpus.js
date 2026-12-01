@@ -12,35 +12,53 @@ const CONTEXT = 14;
 const TAGS = new Set(["ADJ", "ADP", "ADV", "AUX", "CCONJ", "DET", "INTJ", "NOUN", "NUM", "PART", "PRON", "PROPN", "PUNCT", "SCONJ", "SYM", "VERB", "X"]);
 const WORDCHAR = "[^ \\n/{}~]";
 
+// Named word lists, used as @NAME anywhere a word can go (including NP:@NAME).
+const LISTS = {
+  SMELL: "smell|smells|odor|odors|odour|odours|scent|scents|perfume|perfumes|fragrance|fragrances|stench|stenches|reek|whiff|whiffs|aroma|aromas|savor|savour|fumes|stink|effluvium|effluvia",
+  EMIT: "exhal*|diffus*|emit*|gave|give|gives|giving|sent|send|sends|sending|breath*|waft*|shed|sheds|threw|throw*|cast|casts|issu*|stole|steal*|pour*|spread*|yield*",
+  FILL: "fill*|pervad*|hung|hang*|linger*|cling*|clung|haunt*|mingl*|mix*|permeat*|saturat*|steep*",
+  SOUND: "sound|sounds|noise|noises|voice|voices|cry|cries|murmur*|whisper*|roar*|clatter*|rustl*|hum|humming|ring|ringing|clang*|crash*|din|echo*|tone|tones|music|song|songs",
+  HEAR: "hear|hears|heard|hearing|listen*",
+  LIGHT: "light|lights|glow*|gleam*|glitter*|shine|shining|sparkl*|shadow|shadows|color|colors|colour|colours|hue|hues|tint|tints|radiance|lustre|luster",
+  SEE: "see|sees|saw|seen|seeing|look|looks|looked|looking|gaz*|glanc*|watch*|behold|beheld",
+  TASTE: "taste|tastes|tasted|flavor|flavors|flavour|flavours|savor|savour|relish",
+  TOUCH: "touch|touches|touched|feel|feels|felt|feeling|warmth|chill|softness|roughness|smoothness|texture",
+};
+
 const EXAMPLES = [
-  ["Smell", [
+  ["Smell, broad", [
+    ["NP:@SMELL", "any noun phrase ending in a smell word"],
+    ["NP:@SMELL of NP", "a faint, fresh smell of mortar"],
+    ["@EMIT *? NP:@SMELL", "exhaled a faint fragrance, sent up a pleasant smell"],
+    ["@FILL NP with NP:@SMELL", "filled the kitchen with the fragrant smell"],
+    ["NP:@SMELL *{0,4} in the air", "a savory smell of cooking was in the air"],
+    ["NP smel* ADV? ADJ", "the place smelt musty"],
+    ["smel* *? of|like NP", "smelt strongly of …"],
+  ]],
+  ["Smell, simple", [
     ["smell of NP", "the smell of …"],
-    ["ADJ smell|odor|odour|scent|fragrance|perfume", "adjective + smell word"],
-    ["smel* of|like NP", "smelled of / like …"],
-    ["smel* ADJ", "smelled sweet, smells stale"],
-    ["the scent|perfume of NP", "the scent of …"],
+    ["ADJ @SMELL", "adjective + smell word"],
+    ["whiff|breath|waft of NP", "a whiff of …"],
     ["PRON could smell NP", "she could smell …"],
   ]],
   ["Sound", [
-    ["sound of NP", "the sound of …"],
-    ["heard the NOUN of NP", "heard the noise of …"],
-    ["ADJ voice|voices", "adjective + voice"],
-    ["sound* ADJ", "sounded strange"],
+    ["NP:@SOUND of NP", "the dull roar of the street"],
+    ["@HEAR NP:@SOUND", "heard a low murmur"],
+    ["sound* ADV? ADJ", "sounded strange"],
   ]],
   ["Sight", [
-    ["look* ADJ", "looked pale"],
-    ["the light of NP", "the light of …"],
-    ["ADJ color|colour|colors|colours", "adjective + colour"],
-    ["saw NP ADJ", "saw the room empty"],
+    ["look* ADV? ADJ", "looked pale"],
+    ["NP:@LIGHT of NP", "the soft light of the lamps"],
+    ["ADJ ADJ? @LIGHT", "soft, warm light; dull red glow"],
   ]],
   ["Taste and touch", [
-    ["tast* of NP", "tasted of …"],
-    ["feel|feels|felt ADJ", "felt cold"],
+    ["NP:@TASTE of NP", "the bitter taste of …"],
+    ["tast* *? of NP", "tasted faintly of …"],
+    ["felt ADV? ADJ", "felt cold"],
     ["ADJ to the touch", "… to the touch"],
-    ["the taste of NP", "the taste of …"],
   ]],
   ["Grammar", [
-    ["ADJ ADJ NOUN", "two adjectives + noun"],
+    ["ADJ+ NOUN", "one or more adjectives + noun"],
     ["NP of NP", "noun phrase of noun phrase"],
     ["as ADJ as NP", "as pale as death"],
     ["very ADJ", "very + adjective"],
@@ -108,12 +126,24 @@ async function loadAll() {
 /* ---------- query → regular expression ---------- */
 
 function wordPattern(word) {
-  return word.split("|").filter(Boolean).map((alt) =>
-    alt.replace(/[.+?^${}()[\]\\]/g, "\\$&").replaceAll("*", `${WORDCHAR}*`)).join("|");
+  return word.split("|").filter(Boolean).map((alt) => {
+    if (alt.startsWith("@")) {
+      const list = LISTS[alt.slice(1).toUpperCase()];
+      if (!list) throw new Error(`Unknown word list “${alt}”. Try ${Object.keys(LISTS).map((k) => "@" + k).join(", ")}.`);
+      return wordPattern(list);
+    }
+    return alt.replace(/[.+?^${}()[\]\\]/g, "\\$&").replaceAll("*", `${WORDCHAR}*`);
+  }).join("|");
 }
 
 function termPattern(term) {
   if (term === "NP") return "~?\\{[^{}\\n]*\\}";
+  if (term.startsWith("NP:")) {
+    // A noun phrase whose last word matches: {… … word/TAG}
+    const words = wordPattern(term.slice(3));
+    if (!words) throw new Error(`Add a word after “NP:”.`);
+    return `~?\\{(?:[^ \\n{}]+ )*~?(?:${words})/[A-Z]+\\}`;
+  }
   if (term === "*") return "[^ \\n]+";
   if (TAGS.has(term)) return `~?\\{?${WORDCHAR}+/${term}\\}?`;
   let word = term;
@@ -128,14 +158,41 @@ function termPattern(term) {
   return `~?\\{?(?:${words})/${tag}\\}?`;
 }
 
+const PUNCT = /([,.;:!"“”‘()]|—|--)/g;
+const REPEAT = /^(.+?)(\?|\+|\{(\d+),(\d+)\})$/;
+
+function splitTerms(query) {
+  // Punctuation becomes its own term (as the tagger does), except inside {a,b}.
+  return query.trim().split(/\s+/).filter(Boolean).flatMap((raw) => {
+    const rep = raw.match(/\{\d+,\d+\}$/);
+    const head = rep ? raw.slice(0, -rep[0].length) : raw;
+    const parts = /^NP:/.test(head) ? [head] : head.replace(PUNCT, " $1 ").trim().split(/\s+/).filter(Boolean);
+    if (rep) parts[parts.length - 1] += rep[0];
+    return parts;
+  });
+}
+
 function compile(query) {
-  // Separate punctuation into its own terms, as the tagger does.
-  const spaced = query.replace(/([,.;:!?"“”‘()]|—|--)/g, " $1 ").trim();
-  const terms = spaced.split(/\s+/).filter(Boolean);
+  const terms = splitTerms(query);
   if (!terms.length) return null;
-  if (terms.every((t) => t === "*")) throw new Error("Add at least one word, tag or NP.");
-  const body = terms.map(termPattern).join(" ");
-  return new RegExp(`(?<=^| )${body}(?= |$)`, "gmi");
+  let required = 0;
+  const body = terms.map((term) => {
+    const rep = term.length > 1 ? term.match(REPEAT) : null;
+    const base = rep ? rep[1] : term;
+    let min = 1, max = 1;
+    if (rep) {
+      if (rep[2] === "?") { min = 0; }
+      else if (rep[2] === "+") { max = Infinity; }
+      else { min = Number(rep[3]); max = Number(rep[4]); }
+      if (min > max || (max !== Infinity && max > 20)) throw new Error(`Bad repeat in “${term}” (use up to {0,20}).`);
+    }
+    if (min > 0 && base !== "*") required += 1;
+    const unit = `(?:${termPattern(base)}(?: |$))`;
+    if (min === 1 && max === 1) return unit;
+    return `${unit}{${min},${max === Infinity ? "" : max}}`;
+  }).join("");
+  if (!required) throw new Error("Add at least one required word, tag or NP.");
+  return new RegExp(`(?<=^| )${body}`, "gmi");
 }
 
 /* ---------- search ---------- */
@@ -163,11 +220,13 @@ function runSearch(regex) {
     regex.lastIndex = 0;
     let m;
     while ((m = regex.exec(book.text))) {
+      const matched = m[0].trimEnd();
+      if (!matched) { regex.lastIndex += 1; continue; }
       perBook[b] += 1;
       if (hits.length < MAX_HITS) {
         const line = lineOf(book.lineStarts, m.index);
         const start = countSpaces(book.text, book.lineStarts[line], m.index);
-        hits.push([b, line, start, countSpaces(m[0], 0, m[0].length) + 1]);
+        hits.push([b, line, start, countSpaces(matched, 0, matched.length) + 1]);
       } else truncated = true;
     }
   });
@@ -280,7 +339,9 @@ function renderChart() {
   });
   const rows = [...byAge.values()].sort((a, b) => a.age - b.age);
   rows.forEach((r) => { r.rate = r.hits / r.tokens * 1e5; });
-  const maxRate = Math.max(...rows.map((r) => r.rate)) || 1;
+  const rawMax = Math.max(...rows.map((r) => r.rate)) || 1;
+  const unit = 10 ** Math.floor(Math.log10(rawMax));
+  const maxRate = [1, 2, 2.5, 4, 5, 10].map((f) => f * unit).find((v) => v >= rawMax);
   const minAge = 29, maxAge = 79;
   const W = 900, H = 170, padL = 34, padR = 8, padT = 10, padB = 26;
   const step = (W - padL - padR) / (maxAge - minAge + 1);
@@ -292,7 +353,7 @@ function renderChart() {
   [0, 0.5, 1].forEach((f) => {
     const v = niceTop * f;
     svg += `<line class="grid" x1="${padL}" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}"/>`;
-    svg += `<text class="axis" x="${padL - 6}" y="${y(v) + 3}" text-anchor="end">${v < 10 ? v.toFixed(1) : Math.round(v)}</text>`;
+    svg += `<text class="axis" x="${padL - 6}" y="${y(v) + 3}" text-anchor="end">${+v.toFixed(2)}</text>`;
   });
   for (let age = 30; age <= maxAge; age += 10) {
     const x = padL + (age - minAge) * step + step / 2;
