@@ -1,0 +1,639 @@
+{
+ "author": "William Dean Howells",
+ "birth": 1837,
+ "model": "en_core_web_sm",
+ "books": [
+  {
+   "pg_id": 8171,
+   "title": "Modern Italian Poets; Essays and Versions",
+   "year": 1866,
+   "age": 29,
+   "date_flag": "",
+   "tokens": 105196,
+   "file": "8171.json.gz",
+   "bytes": 262722
+  },
+  {
+   "pg_id": 7083,
+   "title": "Venetian Life",
+   "year": 1867,
+   "age": 30,
+   "date_flag": "",
+   "tokens": 128901,
+   "file": "7083.json.gz",
+   "bytes": 318845
+  },
+  {
+   "pg_id": 18555,
+   "title": "A Chance Acquaintance",
+   "year": 1873,
+   "age": 36,
+   "date_flag": "",
+   "tokens": 72817,
+   "file": "18555.json.gz",
+   "bytes": 167824
+  },
+  {
+   "pg_id": 3402,
+   "title": "The Parlor Car",
+   "year": 1876,
+   "age": 39,
+   "date_flag": "",
+   "tokens": 9980,
+   "file": "3402.json.gz",
+   "bytes": 19999
+  },
+  {
+   "pg_id": 43469,
+   "title": "A Counterfeit Presentment; and, The Parlour Car",
+   "year": 1877,
+   "age": 40,
+   "date_flag": "",
+   "tokens": 48034,
+   "file": "43469.json.gz",
+   "bytes": 103972
+  },
+  {
+   "pg_id": 7797,
+   "title": "The Lady of the Aroostook",
+   "year": 1879,
+   "age": 42,
+   "date_flag": "",
+   "tokens": 96261,
+   "file": "7797.json.gz",
+   "bytes": 206214
+  },
+  {
+   "pg_id": 3364,
+   "title": "Dr. Breen's Practice",
+   "year": 1881,
+   "age": 44,
+   "date_flag": "",
+   "tokens": 72635,
+   "file": "3364.json.gz",
+   "bytes": 152449
+  },
+  {
+   "pg_id": 14276,
+   "title": "Italian Journeys",
+   "year": 1881,
+   "age": 44,
+   "date_flag": "",
+   "tokens": 115520,
+   "file": "14276.json.gz",
+   "bytes": 285263
+  },
+  {
+   "pg_id": 20403,
+   "title": "A Fearful Responsibility and Other Stories",
+   "year": 1881,
+   "age": 44,
+   "date_flag": "",
+   "tokens": 65398,
+   "file": "20403.json.gz",
+   "bytes": 145073
+  },
+  {
+   "pg_id": 8203,
+   "title": "A Modern Instance",
+   "year": 1882,
+   "age": 45,
+   "date_flag": "",
+   "tokens": 193965,
+   "file": "8203.json.gz",
+   "bytes": 417053
+  },
+  {
+   "pg_id": 29993,
+   "title": "Poems",
+   "year": 1882,
+   "age": 45,
+   "date_flag": "",
+   "tokens": 33779,
+   "file": "29993.json.gz",
+   "bytes": 84149
+  },
+  {
+   "pg_id": 2506,
+   "title": "The Sleeping-Car: A Farce",
+   "year": 1883,
+   "age": 46,
+   "date_flag": "",
+   "tokens": 11381,
+   "file": "2506.json.gz",
+   "bytes": 23230
+  },
+  {
+   "pg_id": 154,
+   "title": "The Rise of Silas Lapham",
+   "year": 1884,
+   "age": 47,
+   "date_flag": "many_matches",
+   "tokens": 161675,
+   "file": "154.json.gz",
+   "bytes": 335524
+  },
+  {
+   "pg_id": 3403,
+   "title": "The Register",
+   "year": 1884,
+   "age": 47,
+   "date_flag": "",
+   "tokens": 14849,
+   "file": "3403.json.gz",
+   "bytes": 27587
+  },
+  {
+   "pg_id": 3401,
+   "title": "The Elevator",
+   "year": 1885,
+   "age": 48,
+   "date_flag": "",
+   "tokens": 13326,
+   "file": "3401.json.gz",
+   "bytes": 24141
+  },
+  {
+   "pg_id": 7359,
+   "title": "Indian Summer",
+   "year": 1885,
+   "age": 48,
+   "date_flag": "",
+   "tokens": 119470,
+   "file": "7359.json.gz",
+   "bytes": 256571
+  },
+  {
+   "pg_id": 28305,
+   "title": "A Likely Story",
+   "year": 1885,
+   "age": 48,
+   "date_flag": "",
+   "tokens": 13186,
+   "file": "28305.json.gz",
+   "bytes": 26702
+  },
+  {
+   "pg_id": 7141,
+   "title": "Suburban Sketches",
+   "year": 1886,
+   "age": 49,
+   "date_flag": "",
+   "tokens": 74943,
+   "file": "7141.json.gz",
+   "bytes": 184156
+  },
+  {
+   "pg_id": 7410,
+   "title": "The Minister's Charge; Or, The Apprenticeship of Lemuel Barker",
+   "year": 1886,
+   "age": 49,
+   "date_flag": "",
+   "tokens": 143840,
+   "file": "7410.json.gz",
+   "bytes": 303276
+  },
+  {
+   "pg_id": 27709,
+   "title": "Five O'Clock Tea: Farce",
+   "year": 1887,
+   "age": 50,
+   "date_flag": "",
+   "tokens": 9101,
+   "file": "27709.json.gz",
+   "bytes": 18308
+  },
+  {
+   "pg_id": 3365,
+   "title": "Their Wedding Journey",
+   "year": 1888,
+   "age": 51,
+   "date_flag": "",
+   "tokens": 86878,
+   "file": "3365.json.gz",
+   "bytes": 210503
+  },
+  {
+   "pg_id": 3404,
+   "title": "April Hopes",
+   "year": 1888,
+   "age": 51,
+   "date_flag": "",
+   "tokens": 142751,
+   "file": "3404.json.gz",
+   "bytes": 304094
+  },
+  {
+   "pg_id": 4600,
+   "title": "A Hazard of New Fortunes — Complete",
+   "year": 1889,
+   "age": 52,
+   "date_flag": "",
+   "tokens": 203430,
+   "file": "4600.json.gz",
+   "bytes": 440812
+  },
+  {
+   "pg_id": 7502,
+   "title": "Annie Kilburn : a Novel",
+   "year": 1889,
+   "age": 52,
+   "date_flag": "",
+   "tokens": 99772,
+   "file": "7502.json.gz",
+   "bytes": 214331
+  },
+  {
+   "pg_id": 28727,
+   "title": "A Boy's Town",
+   "year": 1890,
+   "age": 53,
+   "date_flag": "",
+   "tokens": 88861,
+   "file": "28727.json.gz",
+   "bytes": 191644
+  },
+  {
+   "pg_id": 30108,
+   "title": "The Quality of Mercy",
+   "year": 1891,
+   "age": 54,
+   "date_flag": "",
+   "tokens": 146190,
+   "file": "30108.json.gz",
+   "bytes": 308128
+  },
+  {
+   "pg_id": 3377,
+   "title": "Criticism and Fiction",
+   "year": 1892,
+   "age": 55,
+   "date_flag": "",
+   "tokens": 32903,
+   "file": "3377.json.gz",
+   "bytes": 78114
+  },
+  {
+   "pg_id": 18565,
+   "title": "A Little Swiss Sojourn",
+   "year": 1892,
+   "age": 55,
+   "date_flag": "",
+   "tokens": 18327,
+   "file": "18565.json.gz",
+   "bytes": 46162
+  },
+  {
+   "pg_id": 22519,
+   "title": "Christmas Every Day and Other Stories",
+   "year": 1892,
+   "age": 55,
+   "date_flag": "",
+   "tokens": 23196,
+   "file": "22519.json.gz",
+   "bytes": 44656
+  },
+  {
+   "pg_id": 7839,
+   "title": "A Foregone Conclusion",
+   "year": 1893,
+   "age": 56,
+   "date_flag": "",
+   "tokens": 77284,
+   "file": "7839.json.gz",
+   "bytes": 171106
+  },
+  {
+   "pg_id": 22297,
+   "title": "The Coast of Bohemia",
+   "year": 1893,
+   "age": 56,
+   "date_flag": "",
+   "tokens": 88142,
+   "file": "22297.json.gz",
+   "bytes": 184445
+  },
+  {
+   "pg_id": 27880,
+   "title": "Evening Dress Farce",
+   "year": 1893,
+   "age": 56,
+   "date_flag": "",
+   "tokens": 10734,
+   "file": "27880.json.gz",
+   "bytes": 21753
+  },
+  {
+   "pg_id": 57341,
+   "title": "My Year in a Log Cabin",
+   "year": 1893,
+   "age": 56,
+   "date_flag": "",
+   "tokens": 11939,
+   "file": "57341.json.gz",
+   "bytes": 29065
+  },
+  {
+   "pg_id": 66584,
+   "title": "The World of Chance",
+   "year": 1893,
+   "age": 56,
+   "date_flag": "",
+   "tokens": 113535,
+   "file": "66584.json.gz",
+   "bytes": 245464
+  },
+  {
+   "pg_id": 8449,
+   "title": "A Traveler from Altruria: Romance",
+   "year": 1894,
+   "age": 57,
+   "date_flag": "",
+   "tokens": 79765,
+   "file": "8449.json.gz",
+   "bytes": 170240
+  },
+  {
+   "pg_id": 3378,
+   "title": "My Literary Passions",
+   "year": 1895,
+   "age": 58,
+   "date_flag": "",
+   "tokens": 65032,
+   "file": "3378.json.gz",
+   "bytes": 146963
+  },
+  {
+   "pg_id": 66257,
+   "title": "Impressions and experiences",
+   "year": 1896,
+   "age": 59,
+   "date_flag": "",
+   "tokens": 74269,
+   "file": "66257.json.gz",
+   "bytes": 169533
+  },
+  {
+   "pg_id": 3051,
+   "title": "An Open-Eyed Conspiracy; An Idyl of Saratoga",
+   "year": 1897,
+   "age": 60,
+   "date_flag": "",
+   "tokens": 46543,
+   "file": "3051.json.gz",
+   "bytes": 99413
+  },
+  {
+   "pg_id": 4645,
+   "title": "The Landlord at Lion's Head — Complete",
+   "year": 1897,
+   "age": 60,
+   "date_flag": "",
+   "tokens": 144638,
+   "file": "4645.json.gz",
+   "bytes": 301996
+  },
+  {
+   "pg_id": 21381,
+   "title": "Stories Of Ohio",
+   "year": 1897,
+   "age": 60,
+   "date_flag": "",
+   "tokens": 82446,
+   "file": "21381.json.gz",
+   "bytes": 187781
+  },
+  {
+   "pg_id": 20225,
+   "title": "The Story of a Play A Novel",
+   "year": 1898,
+   "age": 61,
+   "date_flag": "",
+   "tokens": 80569,
+   "file": "20225.json.gz",
+   "bytes": 168388
+  },
+  {
+   "pg_id": 4270,
+   "title": "Ragged Lady — Complete",
+   "year": 1899,
+   "age": 62,
+   "date_flag": "",
+   "tokens": 110492,
+   "file": "4270.json.gz",
+   "bytes": 228579
+  },
+  {
+   "pg_id": 4646,
+   "title": "Their Silver Wedding Journey — Complete",
+   "year": 1899,
+   "age": 62,
+   "date_flag": "",
+   "tokens": 180064,
+   "file": "4646.json.gz",
+   "bytes": 405445
+  },
+  {
+   "pg_id": 7364,
+   "title": "The Albany Depot : a Farce",
+   "year": 1899,
+   "age": 62,
+   "date_flag": "",
+   "tokens": 11050,
+   "file": "7364.json.gz",
+   "bytes": 22766
+  },
+  {
+   "pg_id": 4201,
+   "title": "Literary Friends and Acquaintance; a Personal Retrospect of American Authorship",
+   "year": 1900,
+   "age": 63,
+   "date_flag": "",
+   "tokens": 144384,
+   "file": "4201.json.gz",
+   "bytes": 333951
+  },
+  {
+   "pg_id": 33608,
+   "title": "Bride Roses",
+   "year": 1900,
+   "age": 63,
+   "date_flag": "",
+   "tokens": 7643,
+   "file": "33608.json.gz",
+   "bytes": 14968
+  },
+  {
+   "pg_id": 18605,
+   "title": "A Pair of Patient Lovers",
+   "year": 1901,
+   "age": 64,
+   "date_flag": "",
+   "tokens": 93975,
+   "file": "18605.json.gz",
+   "bytes": 199495
+  },
+  {
+   "pg_id": 3362,
+   "title": "The Kentons",
+   "year": 1902,
+   "age": 65,
+   "date_flag": "",
+   "tokens": 95386,
+   "file": "3362.json.gz",
+   "bytes": 201139
+  },
+  {
+   "pg_id": 3389,
+   "title": "Literature and Life (Complete)",
+   "year": 1902,
+   "age": 65,
+   "date_flag": "",
+   "tokens": 211552,
+   "file": "3389.json.gz",
+   "bytes": 489647
+  },
+  {
+   "pg_id": 22219,
+   "title": "The Flight of Pony Baker A Boy's Town Story",
+   "year": 1902,
+   "age": 65,
+   "date_flag": "",
+   "tokens": 50203,
+   "file": "22219.json.gz",
+   "bytes": 94831
+  },
+  {
+   "pg_id": 7130,
+   "title": "London Films",
+   "year": 1905,
+   "age": 68,
+   "date_flag": "",
+   "tokens": 82784,
+   "file": "7130.json.gz",
+   "bytes": 201165
+  },
+  {
+   "pg_id": 58540,
+   "title": "Certain delightful English towns, with glimpses of the pleasant country between",
+   "year": 1906,
+   "age": 69,
+   "date_flag": "",
+   "tokens": 102855,
+   "file": "58540.json.gz",
+   "bytes": 252539
+  },
+  {
+   "pg_id": 8295,
+   "title": "Through the Eye of the Needle: A Romance",
+   "year": 1907,
+   "age": 70,
+   "date_flag": "",
+   "tokens": 80638,
+   "file": "8295.json.gz",
+   "bytes": 175584
+  },
+  {
+   "pg_id": 12100,
+   "title": "Between the Dark and the Daylight",
+   "year": 1907,
+   "age": 70,
+   "date_flag": "",
+   "tokens": 62123,
+   "file": "12100.json.gz",
+   "bytes": 133941
+  },
+  {
+   "pg_id": 3363,
+   "title": "Fennel and Rue",
+   "year": 1908,
+   "age": 71,
+   "date_flag": "",
+   "tokens": 43951,
+   "file": "3363.json.gz",
+   "bytes": 93594
+  },
+  {
+   "pg_id": 7422,
+   "title": "Roman Holidays, and Others",
+   "year": 1908,
+   "age": 71,
+   "date_flag": "",
+   "tokens": 108841,
+   "file": "7422.json.gz",
+   "bytes": 264568
+  },
+  {
+   "pg_id": 7187,
+   "title": "Seven English Cities",
+   "year": 1909,
+   "age": 72,
+   "date_flag": "",
+   "tokens": 62546,
+   "file": "7187.json.gz",
+   "bytes": 150837
+  },
+  {
+   "pg_id": 3390,
+   "title": "My Mark Twain (from Literary Friends and Acquaintance)",
+   "year": 1910,
+   "age": 73,
+   "date_flag": "",
+   "tokens": 30755,
+   "file": "3390.json.gz",
+   "bytes": 73701
+  },
+  {
+   "pg_id": 7430,
+   "title": "Familiar Spanish Travels",
+   "year": 1913,
+   "age": 76,
+   "date_flag": "",
+   "tokens": 114840,
+   "file": "7430.json.gz",
+   "bytes": 278224
+  },
+  {
+   "pg_id": 7311,
+   "title": "The Leatherwood God",
+   "year": 1916,
+   "age": 79,
+   "date_flag": "",
+   "tokens": 67104,
+   "file": "7311.json.gz",
+   "bytes": 140856
+  },
+  {
+   "pg_id": 23030,
+   "title": "Buying a Horse",
+   "year": 1916,
+   "age": 79,
+   "date_flag": "",
+   "tokens": 7959,
+   "file": "23030.json.gz",
+   "bytes": 19112
+  },
+  {
+   "pg_id": 30023,
+   "title": "The Daughter of the Storage And Other Things in Prose and Verse",
+   "year": 1916,
+   "age": 79,
+   "date_flag": "",
+   "tokens": 81166,
+   "file": "30023.json.gz",
+   "bytes": 173302
+  },
+  {
+   "pg_id": 47060,
+   "title": "Years of My Youth",
+   "year": 1916,
+   "age": 79,
+   "date_flag": "",
+   "tokens": 92317,
+   "file": "47060.json.gz",
+   "bytes": 217484
+  }
+ ],
+ "token_count": 5064089,
+ "bytes": 11263377
+}

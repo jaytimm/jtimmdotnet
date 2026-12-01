@@ -31,3 +31,4 @@ site/**
 .env
 .Rprofile
 .Rproj.user
+!projects/gutenberg-atlas/data/
