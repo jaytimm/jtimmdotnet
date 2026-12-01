@@ -57,12 +57,6 @@ const EXAMPLES = [
     ["felt ADV? ADJ", "felt cold"],
     ["ADJ to the touch", "… to the touch"],
   ]],
-  ["Grammar", [
-    ["ADJ+ NOUN", "one or more adjectives + noun"],
-    ["NP of NP", "noun phrase of noun phrase"],
-    ["as ADJ as NP", "as pale as death"],
-    ["very ADJ", "very + adjective"],
-  ]],
 ];
 
 const el = (id) => document.getElementById(id);
