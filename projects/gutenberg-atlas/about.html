@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Methods and sources for the Gutenberg Atlas browser.">
+  <title>About Gutenberg Atlas · Jason Timm</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <div class="site-strip">
+    <div class="site-strip-inner">
+      <a class="site-home" href="../../index.html">Jason Timm</a>
+      <nav aria-label="Site navigation"><a href="../../index.html">Home</a><a href="../../about.html">About</a></nav>
+    </div>
+  </div>
+  <header class="tool-header">
+    <div class="bar">
+      <div class="brand"><span class="name">gutenberg</span><span class="tag">atlas</span></div>
+      <nav class="tool-nav" aria-label="Gutenberg Atlas tools">
+        <a class="tab" href="index.html">Authors</a>
+        <a class="tab" href="corpus.html">Search corpus</a>
+        <a class="tab on" href="about.html" aria-current="page">About</a>
+      </nav>
+      <div class="right"><span class="count">methods · sources · scope</span></div>
+    </div>
+  </header>
+
+  <main class="about-page">
+    <section class="intro">
+      <h1>About the Gutenberg Atlas</h1>
+      <p>The Atlas turns a collection of Project Gutenberg ebooks into a historically dated, author-linked corpus by connecting three public data sources.</p>
+    </section>
+
+    <section>
+      <h2 class="section">Linked sources</h2>
+      <div class="about-grid">
+        <p><strong>Project Gutenberg</strong> supplies ebook identifiers, catalog titles and creator strings.</p>
+        <p><strong>HathiTrust</strong> supplies matched bibliographic items, imprints and the earliest selected English-edition year.</p>
+        <p><strong>Wikidata</strong> links Gutenberg creators to human entities and supplies author claims such as lifespan, gender, citizenship and language.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section">Reading the browser</h2>
+      <div class="prose">
+        <p>Authors are grouped by Project Gutenberg agent. Opening an author reveals their publications ordered by estimated author age. Age is the Atlas publication year minus the Wikidata birth year, with the Gutenberg birth year used when necessary.</p>
+        <p>Publication years are estimates derived from bibliographic matches. Match tier, candidate count and date flags remain visible on each publication so uncertainty is not hidden.</p>
+        <p>Modern country maps the raw Wikidata citizenship claim to a present-day state using the Atlas successor-state crosswalk. The original claim remains visible when it differs. An asterisk marks interpretive mappings flagged for review.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section">Scope and access</h2>
+      <div class="prose">
+        <p>The release contains 21,296 English-language Project Gutenberg ebooks attributed to 7,383 linked people. Publication years run from 1700 to 2004. The browser presents records from version 1.1.0 without silently removing flagged dates, translations or contributor roles.</p>
+        <p><a href="https://doi.org/10.5281/zenodo.24691389">Download the dataset from Zenodo</a> or consult the release documentation for the complete field definitions and validation results.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Gutenberg Atlas v1.1.0 · metadata released under CC BY 4.0.</footer>
+</div>
+</body>
+</html>

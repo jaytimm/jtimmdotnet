@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse authors and their historically dated Project Gutenberg publications.">
+  <title>Gutenberg Atlas · Jason Timm</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <div class="site-strip">
+    <div class="site-strip-inner">
+      <a class="site-home" href="../../index.html">Jason Timm</a>
+      <nav aria-label="Site navigation">
+        <a href="../../index.html">Home</a>
+        <a href="../../about.html">About</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="tool-header">
+    <div class="bar">
+      <div class="brand"><span class="name">gutenberg</span><span class="tag">atlas</span></div>
+      <nav class="tool-nav" aria-label="Gutenberg Atlas tools">
+        <a class="tab on" href="index.html" aria-current="page">Authors</a>
+        <a class="tab" href="corpus.html">Search corpus</a>
+        <a class="tab" href="about.html">About</a>
+      </nav>
+      <div class="right"><span class="count" id="corpus-count">Loading Atlas…</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="browser-title">
+      <h1 id="browser-title">Authors in the Gutenberg Atlas</h1>
+      <p>Find an author and open the row to see their publications in career order. Publication years come from the Atlas HathiTrust links; author information comes from Wikidata.</p>
+    </section>
+
+    <section class="summary-strip" id="summary" aria-label="Atlas summary">
+      <div><strong id="stat-people">–</strong><span>linked people</span></div>
+      <div><strong id="stat-books">–</strong><span>dated publications</span></div>
+      <div><strong id="stat-years">–</strong><span>publication years</span></div>
+      <div><strong id="stat-countries">–</strong><span>modern countries</span></div>
+    </section>
+
+    <section class="browser" aria-labelledby="records-title">
+      <h2 class="section" id="records-title">Browse authors</h2>
+
+      <form class="search-form" id="search-form">
+        <label class="search main-search">
+          <span class="control-label">Search</span>
+          <input id="query" type="search" placeholder="Author name or Wikidata QID…" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="control">
+          <span class="control-label">Gender</span>
+          <select id="gender"><option value="all">All genders</option></select>
+        </label>
+        <label class="control">
+          <span class="control-label">Modern country</span>
+          <select id="citizenship">
+            <option value="all">All modern countries</option>
+            <option value="__unmapped__">Unmapped or unknown</option>
+          </select>
+        </label>
+        <label class="control">
+          <span class="control-label">Language</span>
+          <select id="language"><option value="all">All language claims</option></select>
+        </label>
+        <label class="control">
+          <span class="control-label">Sort</span>
+          <select id="sort">
+            <option value="name">Author · A–Z</option>
+            <option value="pubs-desc">Most publications</option>
+            <option value="birth-asc">Birth year · earliest</option>
+            <option value="birth-desc">Birth year · latest</option>
+          </select>
+        </label>
+        <button class="reset" id="reset" type="button">Reset</button>
+      </form>
+
+      <div class="secondary-filters">
+        <label><span class="control-label">Born from</span><input id="birth-min" type="number" inputmode="numeric" placeholder="any"></label>
+        <span class="year-separator">to</span>
+        <label><span class="control-label">Born through</span><input id="birth-max" type="number" inputmode="numeric" placeholder="any"></label>
+        <label><span class="control-label">Minimum publications</span><input id="min-pubs" type="number" inputmode="numeric" min="1" value="1"></label>
+      </div>
+
+      <div class="result-meta">
+        <span id="result-count" aria-live="polite">Loading authors…</span>
+        <span class="result-note">Open an author to see publications ordered by author age.</span>
+      </div>
+      <div class="author-head" aria-hidden="true">
+        <span>Author</span><span>Life</span><span>Gender</span><span>Modern country</span><span>Languages</span><span>Publications</span>
+      </div>
+      <div class="authors" id="authors"></div>
+      <div class="pager" id="pager" hidden>
+        <button class="btn" id="previous" type="button">Previous</button>
+        <span id="page-status"></span>
+        <button class="btn" id="next" type="button">Next</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Gutenberg Atlas v1.1.0 · <a href="https://doi.org/10.5281/zenodo.24691389">dataset</a> · metadata released under CC BY 4.0.
+  </footer>
+</div>
+<script src="browser.js" defer></script>
+</body>
+</html>
+

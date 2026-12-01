@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search the works of William Dean Howells by word, part of speech and noun phrase, across fifty years of his writing career.">
+  <title>Gutenberg Atlas Corpus Search · Jason Timm</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="shell">
+  <div class="site-strip">
+    <div class="site-strip-inner">
+      <a class="site-home" href="../../index.html">Jason Timm</a>
+      <nav aria-label="Site navigation"><a href="../../index.html">Home</a><a href="../../about.html">About</a></nav>
+    </div>
+  </div>
+  <header class="tool-header">
+    <div class="bar">
+      <div class="brand"><span class="name">gutenberg</span><span class="tag">atlas</span></div>
+      <nav class="tool-nav" aria-label="Gutenberg Atlas tools">
+        <a class="tab" href="index.html">Authors</a>
+        <a class="tab on" href="corpus.html" aria-current="page">Search corpus</a>
+        <a class="tab" href="about.html">About</a>
+      </nav>
+      <div class="right"><span class="count" id="corpus-status">Loading corpus…</span></div>
+    </div>
+  </header>
+  <main>
+    <section class="intro">
+      <h1>William Dean Howells, age 29 to 79.</h1>
+      <p>Search 63 of Howells’s books, dated through the Gutenberg Atlas and ordered by his age at publication. Every word is tagged for part of speech, and noun phrases are marked, so you can search for constructions as well as words.</p>
+    </section>
+
+    <section aria-labelledby="corpus-search-title">
+      <h2 class="section" id="corpus-search-title">Search</h2>
+      <form class="corpus-form" id="corpus-form">
+        <label class="search main-search">
+          <span class="control-label">Query</span>
+          <input id="corpus-query" type="search" placeholder="smell of NP" autocomplete="off" spellcheck="false">
+        </label>
+        <label class="control">
+          <span class="control-label">Examples</span>
+          <select id="corpus-examples"><option value="">Choose an example…</option></select>
+        </label>
+        <button class="btn search-btn" type="submit">Search</button>
+      </form>
+      <p class="query-help">
+        Words match exactly, ignoring case. <code>*</code> is a wildcard (<code>smel*</code>) and <code>|</code> gives alternatives (<code>odor|odour</code>).
+        Uppercase tags stand for any word of that kind: <code>NOUN</code> <code>VERB</code> <code>ADJ</code> <code>ADV</code> <code>PRON</code> <code>DET</code> <code>ADP</code> <code>PROPN</code>.
+        <code>NP</code> matches any noun phrase. A bare <code>*</code> matches any single word. Tag a word with a slash: <code>smell/VERB</code>.
+      </p>
+
+      <div class="secondary-filters">
+        <label><span class="control-label">Age from</span><input id="age-min" type="number" min="29" max="79" step="1"></label>
+        <label><span class="control-label">Age to</span><input id="age-max" type="number" min="29" max="79" step="1"></label>
+        <label class="book-filter"><span class="control-label">Book</span><select id="book-filter"><option value="all">All books</option></select></label>
+        <button class="reset" id="filter-reset" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section class="age-chart" id="age-chart-section" hidden>
+      <h2 class="section">Hits per 100,000 words, by Howells’s age</h2>
+      <div class="chart-wrap" id="age-chart"></div>
+      <div class="chart-tip" id="chart-tip" role="status" hidden></div>
+      <p class="chart-note">Each bar pools the books Howells published at that age. Click a bar to show only that age.</p>
+    </section>
+
+    <section aria-live="polite">
+      <div class="result-meta">
+        <span id="corpus-count"></span>
+        <span class="result-note" id="corpus-note"></span>
+      </div>
+      <div id="hits"></div>
+      <div class="pager"><button class="btn" id="more-hits" type="button" hidden>Show more</button></div>
+    </section>
+  </main>
+  <footer>Gutenberg Atlas · Howells corpus, tagged with spaCy. Tags and noun phrases are automatic and sometimes wrong.</footer>
+</div>
+<script src="corpus.js"></script>
+</body>
+</html>
