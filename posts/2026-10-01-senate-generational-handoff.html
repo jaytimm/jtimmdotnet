@@ -3558,38 +3558,33 @@ Handoff</h1>
           explains its higher peak. These are shares of Senate seats, not
           population-adjusted measures; the large Boomer birth cohort may
           also have produced a larger pool of potential candidates.</p>
-          <p>Here is the current Senate by generation and party. The
-          roster closely matches Pew’s opening-day count (median age
-          64.5 vs. Pew’s 64.7). It has one extra Boomer because West
-          Virginia’s Jim Justice wasn’t sworn in until January 14. The
-          generational split is nearly identical across the two
-          parties.</p>
+          <p>Here is the 119th Senate by generation. The roster closely
+          matches Pew’s opening-day count (median age 64.5 vs. Pew’s
+          64.7). It has one extra Boomer because West Virginia’s Jim
+          Justice wasn’t sworn in until January 14.</p>
           <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>senate_119 <span class="ot">&lt;-</span> senate <span class="sc">|&gt;</span></span>
 <span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="fu">filter</span>(congress <span class="sc">==</span> <span class="dv">119</span>) <span class="sc">|&gt;</span></span>
 <span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="fu">group_by</span>(order, generation, start, end) <span class="sc">|&gt;</span></span>
 <span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
 <span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>    <span class="at">Senators =</span> <span class="fu">n</span>(),</span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    <span class="at">Dem =</span> <span class="fu">sum</span>(party <span class="sc">==</span> <span class="st">&quot;Dem&quot;</span>),</span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>    <span class="at">Rep =</span> <span class="fu">sum</span>(party <span class="sc">==</span> <span class="st">&quot;Rep&quot;</span>),</span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>    <span class="at">Ind =</span> <span class="fu">sum</span>(party <span class="sc">==</span> <span class="st">&quot;Ind&quot;</span>),</span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>    <span class="st">`</span><span class="at">Aged 70+</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(age <span class="sc">&gt;=</span> <span class="dv">70</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>    <span class="st">`</span><span class="at">Aged 70+</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">sum</span>(age <span class="sc">&gt;=</span> <span class="dv">70</span>),</span>
 <span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">&quot;drop&quot;</span></span>
 <span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
 <span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>  <span class="fu">arrange</span>(order) <span class="sc">|&gt;</span></span>
 <span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>  <span class="fu">transmute</span>(</span>
 <span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>    <span class="at">Generation =</span> <span class="fu">as.character</span>(generation),</span>
 <span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>    <span class="st">`</span><span class="at">Birth years</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">paste0</span>(start, <span class="st">&quot;–&quot;</span>, end),</span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>    Senators, Dem, Rep, Ind, <span class="st">`</span><span class="at">Aged 70+</span><span class="st">`</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>    Senators, <span class="st">`</span><span class="at">Aged 70+</span><span class="st">`</span></span>
 <span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>  )</span>
 <span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a></span>
 <span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>DT<span class="sc">::</span><span class="fu">datatable</span>(</span>
 <span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>  senate_119,</span>
 <span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>  <span class="at">rownames =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Generational and party composition of the 119th Senate (2025)&quot;</span>,</span>
+<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a>  <span class="at">caption =</span> <span class="st">&quot;Generational composition of the 119th Senate (2025)&quot;</span>,</span>
 <span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>  <span class="at">options =</span> <span class="fu">list</span>(<span class="at">pageLength =</span> <span class="dv">5</span>, <span class="at">dom =</span> <span class="st">&quot;t&quot;</span>, <span class="at">scrollX =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a>)</span></code></pre></div>
           <div class="datatables html-widget html-fill-item" id="htmlwidget-4bbcad25cef1b0c72458" style="width:100%;height:auto;"></div>
-          <script type="application/json" data-for="htmlwidget-4bbcad25cef1b0c72458">{"x":{"filter":"none","vertical":false,"caption":"<caption>Generational and party composition of the 119th Senate (2025)<\/caption>","data":[["Silent","Boomers","Gen X","Millennials"],["1928–1945","1946–1964","1965–1980","1981–1996"],[6,61,28,5],[1,29,13,2],[3,32,15,3],[2,0,0,0],[6,28,0,0]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Generation<\/th>\n      <th>Birth years<\/th>\n      <th>Senators<\/th>\n      <th>Dem<\/th>\n      <th>Rep<\/th>\n      <th>Ind<\/th>\n      <th>Aged 70+<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"dom":"t","scrollX":true,"columnDefs":[{"className":"dt-right","targets":[2,3,4,5,6]},{"name":"Generation","targets":0},{"name":"Birth years","targets":1},{"name":"Senators","targets":2},{"name":"Dem","targets":3},{"name":"Rep","targets":4},{"name":"Ind","targets":5},{"name":"Aged 70+","targets":6}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[5,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
+          <script type="application/json" data-for="htmlwidget-4bbcad25cef1b0c72458">{"x":{"filter":"none","vertical":false,"caption":"<caption>Generational composition of the 119th Senate (2025)<\/caption>","data":[["Silent","Boomers","Gen X","Millennials"],["1928–1945","1946–1964","1965–1980","1981–1996"],[6,61,28,5],[6,28,0,0]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Generation<\/th>\n      <th>Birth years<\/th>\n      <th>Senators<\/th>\n      <th>Aged 70+<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"pageLength":5,"dom":"t","scrollX":true,"columnDefs":[{"className":"dt-right","targets":[2,3]},{"name":"Generation","targets":0},{"name":"Birth years","targets":1},{"name":"Senators","targets":2},{"name":"Aged 70+","targets":3}],"order":[],"autoWidth":false,"orderClasses":false,"lengthMenu":[5,10,25,50,100]}},"evals":[],"jsHooks":[]}</script>
           <hr />
           </div>
           <div id="staying-or-arriving" class="section level2">
