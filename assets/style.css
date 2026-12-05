@@ -172,6 +172,10 @@ th {
   font-weight: 600;
 }
 
+.datatables {
+  margin: 1.25em 0 1.75em 0;
+}
+
 /* Tagline */
 .tagline {
   color: #888;
