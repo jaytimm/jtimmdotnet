@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Jason Timm</title>
+    <link>https://jtimm.net/</link>
+    <description>Notes and applied work in data science, NLP, LLMs, and American politics.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 05 Dec 2026 12:36:30 GMT</lastBuildDate>
+    <item>
+      <title>Gen X and the Senate's Delayed Handoff</title>
+      <link>https://jtimm.net/posts/2026-10-01-senate-generational-handoff.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-10-01-senate-generational-handoff.html</guid>
+      <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+    <item>
+      <title>Searching Local News Without a Search Engine</title>
+      <link>https://jtimm.net/posts/2026-08-27-searching-local-news-without-a-search-engine.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-08-27-searching-local-news-without-a-search-engine.html</guid>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+    <item>
+      <title>A Decade of Majority-Minority Counties</title>
+      <link>https://jtimm.net/posts/2026-08-18-decade-of-majority-minority-counties.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-08-18-decade-of-majority-minority-counties.html</guid>
+      <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+    <item>
+      <title>County Presidential Voting Patterns: 2016, 2020, and 2024</title>
+      <link>https://jtimm.net/posts/2026-03-23-county-voting-patterns-2016-2024.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-03-23-county-voting-patterns-2016-2024.html</guid>
+      <pubDate>Mon, 23 Mar 2026 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+    <item>
+      <title>Competition and Representation in New Mexico's State House</title>
+      <link>https://jtimm.net/posts/2026-01-06-competition-and-representation-nm-state-legislature.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-01-06-competition-and-representation-nm-state-legislature.html</guid>
+      <pubDate>Tue, 06 Jan 2026 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+    <item>
+      <title>Ranked Choice Voting in the 2025 Santa Fe Mayoral Race</title>
+      <link>https://jtimm.net/posts/2025-12-14-rank-choice-voting-sf.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2025-12-14-rank-choice-voting-sf.html</guid>
+      <pubDate>Sun, 14 Dec 2025 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(</description>
+    </item>
+    <item>
+      <title>New Mexico Redistricting: Exploring State Senate Maps</title>
+      <link>https://jtimm.net/posts/2025-11-28-new-mexico-redistricting-state-senate.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2025-11-28-new-mexico-redistricting-state-senate.html</guid>
+      <pubDate>Fri, 28 Nov 2025 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+    <item>
+      <title>Ideal Point Estimation in the New Mexico House: A W-NOMINATE Analysis</title>
+      <link>https://jtimm.net/posts/2025-10-01-wnominate-nm-house.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2025-10-01-wnominate-nm-house.html</guid>
+      <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+    <item>
+      <title>Working with ACS Data Profile Tables</title>
+      <link>https://jtimm.net/posts/2025-08-10-working-with-acs-data-profile-tables.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2025-08-10-working-with-acs-data-profile-tables.html</guid>
+      <pubDate>Sun, 10 Aug 2025 00:00:00 GMT</pubDate>
+      <description>The American Community Survey (ACS) Data Profile tables provide pre-calculated percentages and key demographic/economic indicators that are commonly used in analysis. This post demonstrates how to work with these tables using the `tidycensus` package, focusing on pulling data across multiple geographies efficiently.</description>
+    </item>
+    <item>
+      <title>Two Decades of New Mexico Electoral Politics</title>
+      <link>https://jtimm.net/posts/2025-07-23-new-mexico-electoral-politics.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2025-07-23-new-mexico-electoral-politics.html</guid>
+      <pubDate>Wed, 23 Jul 2025 00:00:00 GMT</pubDate>
+      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+    </item>
+  </channel>
+</rss>

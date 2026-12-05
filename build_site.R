@@ -78,6 +78,75 @@ generate_post_list <- function() {
   return(post_list_md)
 }
 
+# Generate a static RSS 2.0 feed for the main blog posts.
+generate_rss_feed <- function(feed_path = "feed.xml", limit = 20) {
+  posts_dir <- "content/posts"
+  rmd_files <- list.files(posts_dir, pattern = "\\.Rmd$", full.names = TRUE)
+
+  xml_escape <- function(x) {
+    x <- gsub("&", "&amp;", x, fixed = TRUE)
+    x <- gsub("<", "&lt;", x, fixed = TRUE)
+    x <- gsub(">", "&gt;", x, fixed = TRUE)
+    x <- gsub('"', "&quot;", x, fixed = TRUE)
+    x
+  }
+
+  posts <- list()
+  for (rmd_file in rmd_files) {
+    lines <- readLines(rmd_file, warn = FALSE)
+    markers <- which(lines == "---")
+    if (length(markers) < 2) next
+
+    metadata <- yaml::yaml.load(paste(lines[(markers[1] + 1):(markers[2] - 1)], collapse = "\n"))
+    if (is.null(metadata$title) || is.null(metadata$date)) next
+
+    body <- lines[(markers[2] + 1):length(lines)]
+    body <- body[trimws(body) != ""]
+    body <- body[!grepl("^(#|```|:::|---)", trimws(body))]
+    description <- if (length(body)) body[1] else metadata$title
+    description <- gsub("\\[([^]]+)\\]\\([^)]*\\)", "\\1", description)
+    description <- gsub("[*_`]", "", description)
+
+    file_prefix <- tools::file_path_sans_ext(basename(rmd_file))
+    posts[[length(posts) + 1]] <- list(
+      title = as.character(metadata$title),
+      date = as.Date(metadata$date),
+      description = description,
+      url = paste0("https://jtimm.net/posts/", file_prefix, ".html")
+    )
+  }
+
+  if (!length(posts)) return(invisible(NULL))
+  posts <- posts[order(sapply(posts, function(x) x$date), decreasing = TRUE)]
+  posts <- head(posts, limit)
+
+  items <- vapply(posts, function(post) paste0(
+    "    <item>\n",
+    "      <title>", xml_escape(post$title), "</title>\n",
+    "      <link>", post$url, "</link>\n",
+    "      <guid isPermaLink=\"true\">", post$url, "</guid>\n",
+    "      <pubDate>", format(post$date, "%a, %d %b %Y 00:00:00 GMT"), "</pubDate>\n",
+    "      <description>", xml_escape(post$description), "</description>\n",
+    "    </item>"
+  ), character(1))
+
+  feed <- c(
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0">',
+    '  <channel>',
+    '    <title>Jason Timm</title>',
+    '    <link>https://jtimm.net/</link>',
+    '    <description>Notes and applied work in data science, NLP, LLMs, and American politics.</description>',
+    '    <language>en-us</language>',
+    '    <lastBuildDate>', format(Sys.time(), "%a, %d %b %Y %H:%M:%S GMT"), '</lastBuildDate>',
+    items,
+    '  </channel>',
+    '</rss>'
+  )
+  writeLines(feed, feed_path, useBytes = TRUE)
+  cat("Generated RSS feed: ", feed_path, "\n", sep = "")
+}
+
 # Function to update index.Rmd with new post list
 update_index_rmd <- function() {
   index_rmd_path <- "content/pages/index.Rmd"
@@ -234,6 +303,9 @@ copy_assets()
 cat("Updating post list in index.Rmd...\n")
 update_index_rmd()
 
+# Step 1b: Generate the RSS feed
+generate_rss_feed()
+
 # Step 2: Get all R Markdown files in content/posts and render them
 posts_dir <- "content/posts"
 if (dir.exists(posts_dir)) {
@@ -275,4 +347,4 @@ if (file.exists(index_rmd_path)) {
   cat("Index successfully generated in root directory.\n")
 }
 
-cat("Blog build complete! HTML files in root, sources organized in content/.\n") 
+cat("Blog build complete! HTML files in root, sources organized in content/.\n")
