@@ -3171,59 +3171,25 @@ Relations</h1>
           <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a>pacman<span class="sc">::</span><span class="fu">p_load</span>(data.table, ggplot2, DT)</span></code></pre></div>
           <p><a href="https://pubmed.ncbi.nlm.nih.gov/39824652/">LSD600</a>
           annotates 600 PubMed abstracts across eight lifestyle-disease
-          relation types (<code>causes</code>, <code>prevents</code>,
-          <code>treats</code>, <code>controls</code>,
-          <code>statistical_association</code>,
-          <code>positive_statistical_association</code>,
-          <code>negative_statistical_association</code>, and
-          <code>no_statistical_association</code>). This post does not
-          use that release as a ready-made nine-class sentence
-          benchmark. Instead, we reconstruct a sentence-level
-          candidate-pair task from the corpus: enumerate all
-          same-sentence lifestyle-factor/disease pairs, retain the
-          original document-level split, map the source labels to the
-          shorter model-facing aliases, and add an explicit
-          <code>no_relation</code> class for candidate pairs with no
-          annotated relation. The resulting test set contains 422 pairs
-          across 78 abstracts and 233 sentences.</p>
-          <p>The distinction matters. The original LSD600 labels
-          describe annotated relations in the source corpus; the derived
-          benchmark asks an LLM to classify every enumerated
-          same-sentence candidate pair, including pairs that were not
-          labeled as related. Results below therefore describe this
-          reconstruction and its preprocessing choices, not the original
-          LSD600 task in isolation.</p>
-          <p>This also defines the benchmark’s place in an extraction
-          pipeline. It assumes that entity spans have already been
-          detected and assigned coarse classes such as lifestyle factor
-          and disease outcome. In other words, this is a
-          relation-classification resource conditional on upstream NER
-          and entity typing, not an end-to-end extraction benchmark. Its
-          usefulness will depend partly on whether those upstream spans
-          and classes come from trusted dictionaries, a domain NER
-          system, or a general-purpose model.</p>
-          <p>That relation-stage format may make the derived data useful
-          beyond this evaluation. Enumerating candidate pairs and adding
-          explicit <code>no_relation</code> examples produces supervised
-          material for fine-tuning, few-shot prompting, error analysis,
-          and model comparison. The source domain is still
-          lifestyle–disease research, so transfer to other biomedical
-          areas remains empirical; the broader utility claim is about
-          the candidate-pair and relation-label format, not guaranteed
-          cross-domain performance.</p>
-          <p>One caveat belongs up front: candidate pairs are
-          same-sentence by construction, so the evidence for every gold
-          label sits inside that sentence. The context experiment
-          therefore tests distraction resistance rather than
-          cross-sentence recall. It does not tell us whether broader
-          context would help when a relation is genuinely resolved
-          across multiple sentences.</p>
-          <div class="post-intro">
-          <p><strong>What this benchmark does not test.</strong> Because
-          every candidate pair is drawn from one sentence, this is a
-          test of whether extra context distracts the model—not a
-          general test of whether models should use more context.</p>
-          </div>
+          relation types. Here I turn it into a sentence-level
+          candidate-pair task: enumerate same-sentence
+          lifestyle-factor/disease pairs, retain the document-level
+          split, normalize the source labels, and add
+          <code>no_relation</code> for unannotated pairs. The resulting
+          test set contains 422 pairs across 78 abstracts and 233
+          sentences.</p>
+          <p>This is a relation-classification benchmark conditional on
+          upstream NER and entity typing, not an end-to-end extraction
+          task. The two null labels are distinct:
+          <code>no_relation</code> means the pair is unrelated in the
+          sentence, while <code>no_statistical_association</code> is an
+          explicit null finding. Because every candidate pair is drawn
+          from one sentence, the context experiment measures distraction
+          from extra text rather than cross-sentence recall.</p>
+          <p>The derived format may also be useful for fine-tuning,
+          few-shot prompting, error analysis, and model comparison.
+          Whether it transfers beyond lifestyle-disease research remains
+          empirical.</p>
           <p>Every model gets the same system prompt and a strict
           9-class <code>type_enum()</code> schema via
           <code>ellmer</code>. The two null labels mean different
@@ -3355,8 +3321,8 @@ Relations</h1>
 <span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>  <span class="at">rownames =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>  <span class="at">options =</span> <span class="fu">list</span>(<span class="at">dom =</span> <span class="st">&quot;t&quot;</span>, <span class="at">scrollX =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a>)</span></code></pre></div>
-          <div class="datatables html-widget html-fill-item" id="htmlwidget-f1983c18315a1fc503b7" style="width:100%;height:auto;"></div>
-          <script type="application/json" data-for="htmlwidget-f1983c18315a1fc503b7">{"x":{"filter":"none","vertical":false,"caption":"<caption>LSD600 sentence-only leaderboard: masked versus unmasked entities<\/caption>","data":[["gpt-6.2-sol","gpt-6-luna","gemma4:e2b"],["0.712","0.701","0.400"],["0.705","0.700","Pending"],["-0.007","-0.002","--"],["0.754 / 0.744","0.697 / 0.725","0.389 / --"],["0.724 / 0.697","0.596 / 0.633","0.081 / --"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Model<\/th>\n      <th>Masked F1<\/th>\n      <th>Unmasked F1<\/th>\n      <th>Delta<\/th>\n      <th>Accuracy (M / U)<\/th>\n      <th>no_relation F1 (M / U)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","scrollX":true,"columnDefs":[{"name":"Model","targets":0},{"name":"Masked F1","targets":1},{"name":"Unmasked F1","targets":2},{"name":"Delta","targets":3},{"name":"Accuracy (M / U)","targets":4},{"name":"no_relation F1 (M / U)","targets":5}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+          <div class="datatables html-widget html-fill-item" id="htmlwidget-2e2b45dad177caac9473" style="width:100%;height:auto;"></div>
+          <script type="application/json" data-for="htmlwidget-2e2b45dad177caac9473">{"x":{"filter":"none","vertical":false,"caption":"<caption>LSD600 sentence-only leaderboard: masked versus unmasked entities<\/caption>","data":[["gpt-6.2-sol","gpt-6-luna","gemma4:e2b"],["0.712","0.701","0.400"],["0.705","0.700","Pending"],["-0.007","-0.002","--"],["0.754 / 0.744","0.697 / 0.725","0.389 / --"],["0.724 / 0.697","0.596 / 0.633","0.081 / --"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>Model<\/th>\n      <th>Masked F1<\/th>\n      <th>Unmasked F1<\/th>\n      <th>Delta<\/th>\n      <th>Accuracy (M / U)<\/th>\n      <th>no_relation F1 (M / U)<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"t","scrollX":true,"columnDefs":[{"name":"Model","targets":0},{"name":"Masked F1","targets":1},{"name":"Unmasked F1","targets":2},{"name":"Delta","targets":3},{"name":"Accuracy (M / U)","targets":4},{"name":"no_relation F1 (M / U)","targets":5}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
           <p>Surprisingly, hiding the biomedical terms costs essentially
           nothing on macro-F1 for the API models.
           <code>gpt-6.2-sol</code> flips only 22 of 422 predictions (9
