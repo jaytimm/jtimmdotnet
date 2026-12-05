@@ -8,8 +8,8 @@
     <lastBuildDate>Sat, 05 Dec 2026 15:04:27 GMT</lastBuildDate>
     <item>
       <title>LLMs, Context, and Biomedical Relations</title>
-      <link>https://jtimm.net/posts/2026-12-05-lsd600-relation-extraction.html</link>
-      <guid isPermaLink="true">https://jtimm.net/posts/2026-12-05-lsd600-relation-extraction.html</guid>
+      <link>https://jtimm.net/posts/2026-11-28-llm-biomedical-relations.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-11-28-llm-biomedical-relations.html</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
       <description>Using an LSD600-derived sentence-level candidate-pair benchmark, this post tests whether LLM relation classification benefits from abstract-level context and whether masking entity names changes performance.</description>
     </item>
