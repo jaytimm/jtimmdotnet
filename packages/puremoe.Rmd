@@ -36,7 +36,7 @@ clip <- function(x, n = 80L) {
   </span>
 </div>
 
-`puremoe` is a PMID-centered R interface to PubMed and the surrounding NIH/NLM literature stack. This page re-runs weekly against the live APIs using the CRAN release so silent upstream changes show up directly in the output.
+`puremoe` is a PMID-centered R interface to PubMed and the surrounding NIH/NLM literature stack. This page re-runs weekly against a live political-ideology literature corpus using the CRAN release so silent upstream changes show up directly in the output.
 
 ```{r libs}
 library(puremoe)
@@ -48,11 +48,12 @@ endpoint_info()
 ## 1. Search PubMed
 
 ```{r pubmed-search}
-search_query <- '"machine learning"[Title/Abstract] AND cancer[Title/Abstract]'
+search_query <- '"political ideology"[Title/Abstract] OR "ideological polarization"[Title/Abstract]'
 search_pmids <- search_pubmed(
   search_query,
-  retmax = 20
+  retmax = 100
 )
+length(search_pmids)
 
 search_abstracts <- get_records(
   search_pmids,
@@ -62,13 +63,13 @@ search_abstracts <- get_records(
 )
 
 DT::datatable(
-  data.frame(
+  head(data.frame(
     pmid = search_abstracts$pmid,
     year = search_abstracts$year,
     journal = search_abstracts$journal,
     title = search_abstracts$articletitle,
     stringsAsFactors = FALSE
-  ),
+  ), 20),
   rownames = FALSE,
   filter = "top",
   options = list(pageLength = 10, scrollX = TRUE)
@@ -77,13 +78,11 @@ DT::datatable(
 
 ## 2. PubMed abstracts and affiliations
 
-Using two stable fixture PMIDs (`38136652`, `11250746`) keeps the weekly run fast and reproducible.
-
 ```{r pubmed-abstracts}
-fixture_pmids <- c("38136652", "11250746")
+analysis_pmids <- search_pmids
 
 abstracts <- get_records(
-  fixture_pmids,
+  analysis_pmids,
   endpoint = "pubmed_abstracts",
   cores = 1,
   sleep = 0.1
@@ -101,7 +100,7 @@ DT::datatable(data.frame(
 
 ```{r pubmed-affiliations}
 affiliations <- get_records(
-  fixture_pmids,
+  analysis_pmids,
   endpoint = "pubmed_affiliations",
   cores = 1,
   sleep = 0.1
@@ -113,14 +112,14 @@ DT::datatable(head(data.frame(
   Author = affiliations$Author,
   Affiliation = affiliations$Affiliation,
   stringsAsFactors = FALSE
-), 10), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
+), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ## 3. NIH iCite and citation networks
 
 ```{r icite}
 icites <- get_records(
-  fixture_pmids,
+  analysis_pmids,
   endpoint = "icites",
   cores = 1,
   sleep = 0.1,
@@ -147,7 +146,7 @@ list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
 
 ```{r pubtator}
 pt <- get_records(
-  fixture_pmids,
+  analysis_pmids,
   endpoint = "pubtator",
   cores = 1,
   sleep = 0.1
@@ -195,7 +194,7 @@ nrow(fulltext)
 DT::datatable(head(data.frame(
   pmid = fulltext$pmid,
   section = fulltext$section,
-  text = fulltext$text,
+  text = clip(fulltext$text, 240),
   stringsAsFactors = FALSE
 ), 10), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
 ```
@@ -212,7 +211,9 @@ if (nrow(annotations) && "type" %in% names(annotations)) {
   mesh_terms <- annotations[type == "MeSH"]
   if (nrow(mesh_terms)) {
     keyness <- mesh_keyness(mesh_terms)
-    DT::datatable(head(keyness[, c("DescriptorUI", "DescriptorName", "corpus_count", "direction", "log_odds", "z")], 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+    keyness_view <- head(keyness[, c("DescriptorUI", "DescriptorName", "corpus_count", "direction", "log_odds", "z")], 50)
+    keyness_view[, c("log_odds", "z") := lapply(.SD, round, 3), .SDcols = c("log_odds", "z")]
+    DT::datatable(keyness_view, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
   }
 }
 ```
