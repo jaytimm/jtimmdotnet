@@ -138,20 +138,11 @@ icite_view <- icite_view[icite_view$citation_count > 0, ]
 DT::datatable(head(icite_view, 25), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
-Expand a corpus from citation links with `citation_snowball()` and build the in-corpus citation graph with `citation_network()`.
-
-### Citation expansion and graph
+### In-corpus citation graph
 
 ```{r citation-analysis}
-snowball <- citation_snowball(icites, direction = "both", min_links = 1)
 cnet <- citation_network(icites)
 
-linked <- snowball[!snowball$seed & !is.na(snowball$link_count), ]
-if (nrow(linked)) {
-  DT::datatable(head(linked[order(-linked$link_count, -linked$cited_links, -linked$citing_links), ], 25), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
-} else {
-  cat("No outside-corpus snowball candidates met the link threshold; showing the populated in-corpus edge list instead.")
-}
 DT::datatable(head(cnet$edges, 25), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
 ```
