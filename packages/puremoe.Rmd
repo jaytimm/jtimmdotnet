@@ -3,6 +3,7 @@ title: "puremoe"
 date: "Consolidated vignette & live API run — PubMed, NIH iCite, PubTator3, PMC, and MeSH"
 output:
   html_document:
+    number_sections: true
     theme: null
     highlight: kate
     mathjax: null
@@ -45,7 +46,7 @@ library(DT)
 endpoint_info()
 ```
 
-## 1. Search PubMed
+## Search PubMed
 
 ### Live search corpus
 
@@ -78,7 +79,7 @@ DT::datatable(
 )
 ```
 
-## 2. PubMed abstracts and affiliations
+## PubMed abstracts and affiliations
 
 ### Abstract records
 
@@ -115,7 +116,7 @@ DT::datatable(head(data.frame(
 ), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
-## 3. NIH iCite and citation networks
+## NIH iCite and citation networks
 
 ### iCite metrics
 
@@ -155,7 +156,7 @@ DT::datatable(head(cnet$edges, 25), rownames = FALSE, options = list(pageLength 
 list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
 ```
 
-## 4. PubTator3 entities, relations, and sentence context
+## PubTator3 entities, relations, and sentence context
 
 ### Entity and relation extraction
 
@@ -184,9 +185,10 @@ context_view <- merge(
   by = c("pmid", "tiab", "sentence_id"),
   all.x = TRUE
 )
+names(context_view)[names(context_view) == "text"] <- "entity"
 context_view$sentence <- clip(context_view$sentence, 280)
 DT::datatable(
-  head(context_view[, c("pmid", "tiab", "sentence_id", "text", "type", "identifier", "sentence")], 30),
+  head(context_view[, c("pmid", "entity", "type", "sentence")], 30),
   rownames = FALSE,
   options = list(pageLength = 10, scrollX = TRUE)
 )
@@ -198,7 +200,7 @@ DT::datatable(head(cooc[, c("type_x", "text_x", "type_y", "text_y", "n", "n_pmid
 list(nodes = nrow(pnet$nodes), edges = nrow(pnet$edges))
 ```
 
-## 5. PMC ID conversion and open-access full text
+## PMC ID conversion and open-access full text
 
 ### PMC identifiers and OA links
 
@@ -232,7 +234,7 @@ DT::datatable(head(data.frame(
 ), 10), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
 ```
 
-## 6. MeSH trees and keyness
+## MeSH trees and keyness
 
 ### MeSH hierarchy
 
