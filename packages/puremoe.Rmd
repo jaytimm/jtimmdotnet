@@ -47,6 +47,8 @@ endpoint_info()
 
 ## 1. Search PubMed
 
+### Live search corpus
+
 ```{r pubmed-search}
 search_query <- 'Ethnobotany[MeSH Terms] OR ethnobotany[Title/Abstract]'
 search_pmids <- search_pubmed(
@@ -78,6 +80,8 @@ DT::datatable(
 
 ## 2. PubMed abstracts and affiliations
 
+### Abstract records
+
 ```{r pubmed-abstracts}
 analysis_pmids <- search_pmids
 
@@ -98,6 +102,8 @@ DT::datatable(data.frame(
 ), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
 ```
 
+### Author affiliations
+
 ```{r pubmed-affiliations}
 affiliations <- get_records(
   analysis_pmids,
@@ -116,6 +122,8 @@ DT::datatable(head(data.frame(
 ```
 
 ## 3. NIH iCite and citation networks
+
+### iCite metrics
 
 ```{r icite}
 icites <- get_records(
@@ -152,6 +160,8 @@ DT::datatable(head(icite_view, 25), rownames = FALSE, options = list(pageLength 
 
 Expand a corpus from citation links with `citation_snowball()` and build the in-corpus citation graph with `citation_network()`.
 
+### Citation expansion and graph
+
 ```{r citation-analysis}
 snowball <- citation_snowball(icites, direction = "both", min_links = 1)
 cnet <- citation_network(icites)
@@ -162,6 +172,8 @@ list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
 ```
 
 ## 4. PubTator3 entities, relations, and sentence context
+
+### Entity and relation extraction
 
 ```{r pubtator}
 pt <- get_records(
@@ -176,6 +188,8 @@ DT::datatable(head(pt$entities[, c("pmid", "text", "type", "identifier", "tiab",
 ```
 
 Anchor entities and relations to sentences with `pubtator_context()`, count entity co-mentions with `pubtator_cooccurrence()`, and build relation networks with `pubtator_network()`.
+
+### Sentence context and co-occurrence network
 
 ```{r pubtator-analysis}
 ctx <- pubtator_context(pt)
@@ -201,6 +215,8 @@ list(nodes = nrow(pnet$nodes), edges = nrow(pnet$edges))
 ```
 
 ## 5. PMC ID conversion and open-access full text
+
+### PMC identifiers and OA links
 
 ```{r pmc}
 oa_pmids <- c("11250746", "11573492")
@@ -234,11 +250,17 @@ DT::datatable(head(data.frame(
 
 ## 6. MeSH trees and keyness
 
+### MeSH hierarchy
+
 ```{r mesh}
 mesh_trees <- data_mesh_trees()
 dim(mesh_trees)
 DT::datatable(head(mesh_trees, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
 
+### Corpus keyness
+
+```{r mesh-keyness}
 annotations <- data.table::rbindlist(abstracts$annotations, fill = TRUE)
 if (nrow(annotations) && "type" %in% names(annotations)) {
   mesh_terms <- annotations[type == "MeSH"]
