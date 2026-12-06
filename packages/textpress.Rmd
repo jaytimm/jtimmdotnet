@@ -57,6 +57,8 @@ library(DT)
 
 ## 1. Fetch: RSS feeds and Wikipedia
 
+### Political RSS feed
+
 ```{r fetch-rss}
 rss <- fetch_rss("https://rss.politico.com/congress.xml", cores = 1)
 
@@ -68,6 +70,8 @@ DT::datatable(head(data.frame(
   stringsAsFactors = FALSE
 ), 20), rownames = FALSE, filter = "top", options = list(pageLength = 10, scrollX = TRUE))
 ```
+
+### January 6 Wikipedia discovery
 
 ```{r fetch-wiki, results='asis'}
 wiki_urls <- fetch_wiki_urls("January 6 United States Capitol attack", limit = 5)
@@ -83,6 +87,8 @@ DT::datatable(head(data.frame(
 
 ## 2. Read: web articles
 
+### Article metadata
+
 ```{r read-urls}
 article <- read_urls(
   "https://en.wikipedia.org/wiki/January_6_United_States_Capitol_attack",
@@ -92,7 +98,11 @@ article <- read_urls(
 
 article$meta$url <- hot_link(article$meta$url)
 DT::datatable(article$meta, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
 
+### Retrieved article text
+
+```{r retrieved-text}
 nrow(article$text)
 DT::datatable(head(data.frame(
   doc_id = article$text$doc_id,
@@ -107,6 +117,8 @@ DT::datatable(head(data.frame(
 
 Run the local NLP pipeline directly over the fetched Wikipedia article.
 
+### Sentence segmentation
+
 ```{r process}
 sentences <- nlp_split_sentences(article$text, by = c("doc_id", "node_id"))
 nrow(sentences)
@@ -117,7 +129,11 @@ DT::datatable(head(data.frame(
   text = render_markup(clip(sentences$text, 280)),
   stringsAsFactors = FALSE
 ), 30), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
 
+### Tokenization
+
+```{r tokens}
 tokens <- nlp_tokenize_text(
   sentences,
   by = c("doc_id", "node_id", "sentence_id"),
@@ -126,7 +142,11 @@ tokens <- nlp_tokenize_text(
 ) |> nlp_cast_tokens()
 
 DT::datatable(head(tokens, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
 
+### Context chunks
+
+```{r chunks}
 chunks <- nlp_roll_chunks(
   sentences,
   by = c("doc_id", "node_id", "sentence_id"),
@@ -141,6 +161,8 @@ DT::datatable(head(data.frame(
   stringsAsFactors = FALSE
 ), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
+
+### Abbreviations
 
 Extract in-text parenthetical and taxonomic abbreviation definitions with `util_find_abbreviations()`.
 
