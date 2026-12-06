@@ -174,7 +174,7 @@ DT::datatable(bm25_text, rownames = FALSE, escape = FALSE, options = list(pageLe
 # Regex KWIC search
 kwic <- search_regex(
   sentences,
-  "January 6",
+  "Proud Boys?",
   by = c("doc_id", "node_id", "sentence_id")
 )
 DT::datatable(head(data.frame(
