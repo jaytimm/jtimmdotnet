@@ -84,13 +84,7 @@ DT::datatable(
 
 ```{r pubmed-abstracts}
 analysis_pmids <- search_pmids
-
-abstracts <- get_records(
-  analysis_pmids,
-  endpoint = "pubmed_abstracts",
-  cores = 1,
-  sleep = 0.1
-)
+abstracts <- search_abstracts
 
 names(abstracts)
 DT::datatable(data.frame(
