@@ -14,6 +14,13 @@
       <description>Using an LSD600-derived sentence-level candidate-pair benchmark, this post tests whether LLM relation classification benefits from abstract-level context and whether masking entity names changes performance.</description>
     </item>
     <item>
+      <title>Some Thoughts on Working With AI</title>
+      <link>https://jtimm.net/posts/2026-11-01-some-thoughts-on-working-with-ai.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-11-01-some-thoughts-on-working-with-ai.html</guid>
+      <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Some notes on what AI makes easier, what it makes harder, and which skills still matter when more of the work can be delegated.</description>
+    </item>
+    <item>
       <title>Gen X and the Senate's Delayed Handoff</title>
       <link>https://jtimm.net/posts/2026-10-01-senate-generational-handoff.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2026-10-01-senate-generational-handoff.html</guid>
