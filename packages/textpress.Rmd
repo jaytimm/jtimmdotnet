@@ -20,7 +20,7 @@ knitr::opts_chunk$set(
 )
 
 clip <- function(x, n = 80L) {
-  x <- gsub("[\\r\\n\\t]+", " ", as.character(x))
+  x <- gsub("[[:space:]]+", " ", as.character(x))
   ifelse(nchar(x) > n, paste0(substr(x, 1L, n - 1L), "\u2026"), x)
 }
 ```
