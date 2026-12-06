@@ -139,15 +139,24 @@ DT::datatable(head(abbr, 20), rownames = FALSE, options = list(pageLength = 10, 
 ## 4. Search: BM25, regex, dictionary, and vector
 
 ```{r search}
-# BM25 index and retrieval
+# BM25 and semantic retrieval over the actual chunks
 idx <- nlp_tokenize_text(
-  sentences,
-  by = c("doc_id", "node_id", "sentence_id"),
+  chunks,
+  by = "uid",
   include_spans = FALSE
-) |> nlp_index_tokens()
+) |> nlp_index_tokens(stem = TRUE)
 
-bm25 <- search_index(idx, "January 6", n = 10)
-DT::datatable(bm25, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+query_text <- "election certification"
+bm25 <- search_index(idx, query_text, n = 10, stem = TRUE)
+bm25_text <- merge(
+  bm25,
+  chunks[, c("uid", "text")],
+  by = "uid",
+  all.x = TRUE,
+  sort = FALSE
+)
+bm25_text$text <- clip(bm25_text$text, 320)
+DT::datatable(bm25_text, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 # Regex KWIC search
 kwic <- search_regex(
@@ -170,11 +179,30 @@ hits <- search_dict(
 )
 DT::datatable(head(hits, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
-# Cosine similarity search over embeddings
-emb <- matrix(
-  c(1, 0, 0.9, 0.1, 0, 1),
-  nrow = 3, byrow = TRUE,
-  dimnames = list(c("doc_1", "doc_2", "doc_3"), NULL)
+# Real embedding-based semantic search over the same chunks
+embedding_base_url <- Sys.getenv(
+  "TEXTPRESS_EMBED_BASE_URL",
+  "http://127.0.0.1:11434/v1"
 )
-DT::datatable(search_vector(emb, c(1, 0), n = 3), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+embeddings <- util_fetch_embeddings(
+  chunks,
+  by = "uid",
+  base_url = embedding_base_url,
+  max_chars = 500L
+)
+query_embedding <- util_fetch_embeddings(
+  query_text,
+  base_url = embedding_base_url,
+  max_chars = 500L
+)
+semantic_hits <- search_vector(embeddings, query_embedding, n = 10)
+semantic_text <- merge(
+  semantic_hits,
+  chunks[, c("uid", "text")],
+  by = "uid",
+  all.x = TRUE,
+  sort = FALSE
+)
+semantic_text$text <- clip(semantic_text$text, 320)
+DT::datatable(semantic_text, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```

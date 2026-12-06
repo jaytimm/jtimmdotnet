@@ -36,6 +36,13 @@ jobs:
             data.table
             DT
 
+      - name: Setup local embedding service
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve > /tmp/ollama.log 2>&1 &
+          for i in {1..30}; do curl -sf http://127.0.0.1:11434/api/tags >/dev/null && break; sleep 1; done
+          ollama pull all-minilm
+
       - name: Render puremoe and textpress vignettes
         run: |
           Rscript -e '
