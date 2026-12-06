@@ -128,21 +128,6 @@ icites <- get_records(
   icite_timeout = 30
 )
 
-icite_summary <- data.frame(
-  metric = c(
-    "PMIDs queried", "PMIDs with citations", "Total citations",
-    "PMIDs with RCR", "PMIDs with NIH percentile"
-  ),
-  value = c(
-    nrow(icites),
-    sum(icites$citation_count > 0, na.rm = TRUE),
-    sum(icites$citation_count, na.rm = TRUE),
-    sum(!is.na(icites$relative_citation_ratio)),
-    sum(!is.na(icites$nih_percentile))
-  )
-)
-DT::datatable(icite_summary, rownames = FALSE, options = list(dom = "t"))
-
 icite_view <- icites[, c(
   "pmid", "citation_count", "relative_citation_ratio",
   "nih_percentile", "is_research_article", "is_clinical"
