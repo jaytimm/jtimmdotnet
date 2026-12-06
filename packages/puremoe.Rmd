@@ -1,0 +1,200 @@
+---
+title: "puremoe"
+date: "Consolidated vignette & live API run — PubMed, NIH iCite, PubTator3, PMC, and MeSH"
+output:
+  html_document:
+    theme: null
+    highlight: kate
+    mathjax: null
+    self_contained: true
+    template: ../assets/template-posts.html
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = TRUE,
+  error = TRUE,
+  comment = "#>"
+)
+
+clip <- function(x, n = 80L) {
+  x <- gsub("[\\r\\n\\t]+", " ", as.character(x))
+  ifelse(nchar(x) > n, paste0(substr(x, 1L, n - 1L), "\u2026"), x)
+}
+```
+
+<div class="pkg-nav">
+  <a href="puremoe.html" class="active">puremoe</a>
+  <a href="textpress.html">textpress</a>
+  <span class="pkg-meta">
+    CRAN `r packageVersion("puremoe")` &middot;
+    Last run: `r format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC")` &middot;
+    <a href="https://cran.r-project.org/package=puremoe">CRAN</a> &middot;
+    <a href="https://github.com/jaytimm/puremoe">GitHub</a>
+  </span>
+</div>
+
+`puremoe` is a PMID-centered R interface to PubMed and the surrounding NIH/NLM literature stack. This page re-runs weekly against the live APIs using the CRAN release so silent upstream changes show up directly in the output.
+
+```{r libs}
+library(puremoe)
+library(knitr)
+
+endpoint_info()
+```
+
+## 1. Search PubMed
+
+```{r pubmed-search}
+pmids <- search_pubmed(
+  '"doxorubicin"[Title/Abstract] AND "cardiotoxicity"[Title/Abstract]',
+  retmax = 20
+)
+
+length(pmids)
+head(pmids, 10)
+```
+
+## 2. PubMed abstracts and affiliations
+
+Using two stable fixture PMIDs (`38136652`, `11250746`) keeps the weekly run fast and reproducible.
+
+```{r pubmed-abstracts}
+fixture_pmids <- c("38136652", "11250746")
+
+abstracts <- get_records(
+  fixture_pmids,
+  endpoint = "pubmed_abstracts",
+  cores = 1,
+  sleep = 0.1
+)
+
+names(abstracts)
+kable(data.frame(
+  pmid = abstracts$pmid,
+  year = abstracts$year,
+  journal = clip(abstracts$journal, 35),
+  title = clip(abstracts$articletitle, 75),
+  stringsAsFactors = FALSE
+))
+```
+
+```{r pubmed-affiliations}
+affiliations <- get_records(
+  fixture_pmids,
+  endpoint = "pubmed_affiliations",
+  cores = 1,
+  sleep = 0.1
+)
+
+nrow(affiliations)
+kable(head(data.frame(
+  pmid = affiliations$pmid,
+  Author = affiliations$Author,
+  Affiliation = clip(affiliations$Affiliation, 80),
+  stringsAsFactors = FALSE
+), 5))
+```
+
+## 3. NIH iCite and citation networks
+
+```{r icite}
+icites <- get_records(
+  fixture_pmids,
+  endpoint = "icites",
+  cores = 1,
+  sleep = 0.1,
+  icite_timeout = 30
+)
+
+kable(icites[, c(
+  "pmid", "citation_count", "relative_citation_ratio",
+  "nih_percentile", "is_research_article", "is_clinical"
+)])
+```
+
+Expand a corpus from citation links with `citation_snowball()` and build the in-corpus citation graph with `citation_network()`.
+
+```{r citation-analysis}
+snowball <- citation_snowball(icites, direction = "both", min_links = 2)
+cnet <- citation_network(icites)
+
+kable(head(snowball, 6))
+list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
+```
+
+## 4. PubTator3 entities, relations, and sentence context
+
+```{r pubtator}
+pt <- get_records(
+  fixture_pmids,
+  endpoint = "pubtator",
+  cores = 1,
+  sleep = 0.1
+)
+
+c(entities = nrow(pt$entities), relations = nrow(pt$relations))
+kable(head(pt$entities[, c("pmid", "text", "type", "identifier", "tiab", "start", "end")], 8))
+```
+
+Anchor entities and relations to sentences with `pubtator_context()`, count entity co-mentions with `pubtator_cooccurrence()`, and build relation networks with `pubtator_network()`.
+
+```{r pubtator-analysis}
+ctx <- pubtator_context(pt)
+cooc <- pubtator_cooccurrence(ctx, window = 1, by = "entity")
+pnet <- pubtator_network(ctx)
+
+kable(head(cooc[, c("type_x", "text_x", "type_y", "text_y", "n", "n_pmids")], 6))
+list(nodes = nrow(pnet$nodes), edges = nrow(pnet$edges))
+```
+
+## 5. PMC ID conversion and open-access full text
+
+```{r pmc}
+oa_pmids <- c("11250746", "11573492")
+
+pmc_ids <- pmid_to_pmc(oa_pmids, sleep = 0.1)
+kable(pmc_ids)
+
+oa_urls <- pmid_to_ftp(oa_pmids, sleep = 0.1)
+kable(data.frame(
+  pmid = oa_urls$pmid,
+  pmcid = oa_urls$pmcid,
+  url = clip(oa_urls$url, 65),
+  stringsAsFactors = FALSE
+))
+
+fulltext <- get_records(
+  oa_urls$url[[1]],
+  endpoint = "pmc_fulltext",
+  cores = 1,
+  sleep = 0.1
+)
+
+nrow(fulltext)
+kable(head(data.frame(
+  pmid = fulltext$pmid,
+  section = fulltext$section,
+  text = clip(fulltext$text, 90),
+  stringsAsFactors = FALSE
+), 5))
+```
+
+## 6. MeSH trees and keyness
+
+```{r mesh}
+mesh_trees <- data_mesh_trees()
+dim(mesh_trees)
+kable(head(mesh_trees, 5))
+
+annotations <- data.table::rbindlist(abstracts$annotations, fill = TRUE)
+if (nrow(annotations) && "type" %in% names(annotations)) {
+  mesh_terms <- annotations[type == "MeSH"]
+  if (nrow(mesh_terms)) {
+    keyness <- mesh_keyness(mesh_terms)
+    kable(head(keyness[, c("DescriptorUI", "DescriptorName", "corpus_count", "direction", "log_odds", "z")], 6))
+  }
+}
+```

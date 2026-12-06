@@ -32,3 +32,11 @@ site/**
 .Rprofile
 .Rproj.user
 !projects/gutenberg-atlas/data/
+
+# Live CRAN package vignettes (rendered weekly by GitHub Actions)
+!.github/
+!.github/workflows/
+!.github/workflows/packages.yml
+!packages/
+!packages/*.Rmd
+!packages/*.html

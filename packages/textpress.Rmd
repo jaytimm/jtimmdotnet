@@ -1,0 +1,173 @@
+---
+title: "textpress"
+date: "Consolidated vignette & live web-fetch run — Fetch, Read, Process, and Search"
+output:
+  html_document:
+    theme: null
+    highlight: kate
+    mathjax: null
+    self_contained: true
+    template: ../assets/template-posts.html
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  message = FALSE,
+  warning = TRUE,
+  error = TRUE,
+  comment = "#>"
+)
+
+clip <- function(x, n = 80L) {
+  x <- gsub("[\\r\\n\\t]+", " ", as.character(x))
+  ifelse(nchar(x) > n, paste0(substr(x, 1L, n - 1L), "\u2026"), x)
+}
+```
+
+<div class="pkg-nav">
+  <a href="puremoe.html">puremoe</a>
+  <a href="textpress.html" class="active">textpress</a>
+  <span class="pkg-meta">
+    CRAN `r packageVersion("textpress")` &middot;
+    Last run: `r format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC")` &middot;
+    <a href="https://cran.r-project.org/package=textpress">CRAN</a> &middot;
+    <a href="https://github.com/jaytimm/textpress">GitHub</a>
+  </span>
+</div>
+
+`textpress` builds and searches web text corpora using plain data frames across four steps: **Fetch**, **Read**, **Process**, and **Search**. This page re-runs weekly against live RSS and Wikipedia endpoints using the CRAN release.
+
+```{r libs}
+library(textpress)
+library(knitr)
+```
+
+## 1. Fetch: RSS feeds and Wikipedia
+
+```{r fetch-rss}
+rss <- fetch_rss("https://rss.politico.com/congress.xml", cores = 1)
+
+dim(rss)
+kable(head(data.frame(
+  source = rss$source,
+  published_at = as.character(rss$published_at),
+  title = clip(rss$title, 70),
+  stringsAsFactors = FALSE
+), 5))
+```
+
+```{r fetch-wiki}
+wiki_urls <- fetch_wiki_urls("Doxorubicin", limit = 3)
+wiki_urls
+
+wiki_refs <- fetch_wiki_refs("https://en.wikipedia.org/wiki/Doxorubicin", n = 10)
+kable(head(data.frame(
+  ref_id = wiki_refs$ref_id,
+  ref_url = clip(wiki_refs$ref_url, 80),
+  stringsAsFactors = FALSE
+), 5))
+```
+
+## 2. Read: web articles
+
+```{r read-urls}
+article <- read_urls(
+  "https://en.wikipedia.org/wiki/Doxorubicin",
+  cores = 1,
+  exclude_wiki_refs = TRUE
+)
+
+kable(article$meta)
+
+nrow(article$text)
+kable(head(data.frame(
+  doc_id = article$text$doc_id,
+  node_id = article$text$node_id,
+  heading = clip(article$text$parent_heading, 30),
+  text = clip(article$text$text, 85),
+  stringsAsFactors = FALSE
+), 5))
+```
+
+## 3. Process: sentences, tokens, chunks, and abbreviations
+
+Run the local NLP pipeline directly over the fetched Wikipedia article.
+
+```{r process}
+sentences <- nlp_split_sentences(article$text, by = c("doc_id", "node_id"))
+nrow(sentences)
+
+tokens <- nlp_tokenize_text(
+  head(sentences, 3),
+  by = c("doc_id", "node_id", "sentence_id"),
+  include_spans = TRUE,
+  method = "biber"
+) |> nlp_cast_tokens()
+
+kable(head(tokens, 8))
+
+chunks <- nlp_roll_chunks(
+  sentences,
+  by = c("doc_id", "node_id", "sentence_id"),
+  chunk_size = 1,
+  context_size = 1
+)
+
+nrow(chunks)
+kable(head(data.frame(
+  uid = chunks$uid,
+  text = clip(chunks$text, 95),
+  stringsAsFactors = FALSE
+), 3))
+```
+
+Extract in-text parenthetical and taxonomic abbreviation definitions with `util_find_abbreviations()`.
+
+```{r abbreviations}
+abbr <- util_find_abbreviations(article$text, by = "doc_id")
+kable(head(abbr, 8))
+```
+
+## 4. Search: BM25, regex, dictionary, and vector
+
+```{r search}
+# BM25 index and retrieval
+idx <- nlp_tokenize_text(
+  sentences,
+  by = c("doc_id", "node_id", "sentence_id"),
+  include_spans = FALSE
+) |> nlp_index_tokens()
+
+bm25 <- search_index(idx, "cardiotoxicity heart failure", n = 5)
+kable(bm25)
+
+# Regex KWIC search
+kwic <- search_regex(
+  sentences,
+  "cardiotoxicity",
+  by = c("doc_id", "node_id", "sentence_id")
+)
+kable(head(data.frame(
+  id = kwic$id,
+  pattern = kwic$pattern,
+  text = clip(kwic$text, 85),
+  stringsAsFactors = FALSE
+), 5))
+
+# Exact phrase / dictionary search
+hits <- search_dict(
+  sentences,
+  by = c("doc_id", "node_id", "sentence_id"),
+  terms = c("breast cancer", "cardiotoxicity", "bone marrow")
+)
+kable(head(hits, 6))
+
+# Cosine similarity search over embeddings
+emb <- matrix(
+  c(1, 0, 0.9, 0.1, 0, 1),
+  nrow = 3, byrow = TRUE,
+  dimnames = list(c("doc_1", "doc_2", "doc_3"), NULL)
+)
+kable(search_vector(emb, c(1, 0), n = 3))
+```

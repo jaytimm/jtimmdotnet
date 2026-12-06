@@ -1,0 +1,62 @@
+name: Render Package Vignettes
+
+on:
+  schedule:
+    # Mondays at 13:00 UTC
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout blog
+        uses: actions/checkout@v4
+
+      - name: Setup R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Setup Pandoc
+        uses: r-lib/actions/setup-pandoc@v2
+
+      - name: Install CRAN packages
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            puremoe
+            textpress
+            rmarkdown
+            knitr
+            data.table
+
+      - name: Render puremoe and textpress vignettes
+        run: |
+          Rscript -e '
+            dir.create("packages", showWarnings = FALSE)
+            rmarkdown::render("packages/puremoe.Rmd", output_dir = "packages")
+            rmarkdown::render("packages/textpress.Rmd", output_dir = "packages")
+          '
+
+      - name: Commit and push updated package pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/puremoe.html packages/textpress.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Update package vignettes ($(date -u +%Y-%m-%d))"
+            git pull --rebase
+            git push
+          fi
+
+      - name: Fail job if any chunk errored
+        run: |
+          if grep -q "#&gt; Error" packages/puremoe.html packages/textpress.html; then
+            echo "One or more vignette chunks raised an error."
+            exit 1
+          fi

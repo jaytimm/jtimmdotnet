@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>textpress</title>
+  <link href="data:application/xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHJzcyB2ZXJzaW9uPSIyLjAiPgogIDxjaGFubmVsPgogICAgPHRpdGxlPkphc29uIFRpbW08L3RpdGxlPgogICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvPC9saW5rPgogICAgPGRlc2NyaXB0aW9uPk5vdGVzIGFuZCBhcHBsaWVkIHdvcmsgaW4gZGF0YSBzY2llbmNlLCBOTFAsIExMTXMsIGFuZCBBbWVyaWNhbiBwb2xpdGljcy48L2Rlc2NyaXB0aW9uPgogICAgPGxhbmd1YWdlPmVuLXVzPC9sYW5ndWFnZT4KICAgIDxsYXN0QnVpbGREYXRlPlNhdCwgMDUgRGVjIDIwMjYgMTU6MDQ6MjcgR01UPC9sYXN0QnVpbGREYXRlPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5MTE1zLCBDb250ZXh0LCBhbmQgQmlvbWVkaWNhbCBSZWxhdGlvbnM8L3RpdGxlPgogICAgICA8bGluaz5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI2LTExLTI4LWxsbS1iaW9tZWRpY2FsLXJlbGF0aW9ucy5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0xMS0yOC1sbG0tYmlvbWVkaWNhbC1yZWxhdGlvbnMuaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+U2F0LCAyOCBOb3YgMjAyNiAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxkZXNjcmlwdGlvbj5Vc2luZyBhbiBMU0Q2MDAtZGVyaXZlZCBzZW50ZW5jZS1sZXZlbCBjYW5kaWRhdGUtcGFpciBiZW5jaG1hcmssIHRoaXMgcG9zdCB0ZXN0cyB3aGV0aGVyIExMTSByZWxhdGlvbiBjbGFzc2lmaWNhdGlvbiBiZW5lZml0cyBmcm9tIGFic3RyYWN0LWxldmVsIGNvbnRleHQgYW5kIHdoZXRoZXIgbWFza2luZyBlbnRpdHkgbmFtZXMgY2hhbmdlcyBwZXJmb3JtYW5jZS48L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5HZW4gWCBhbmQgdGhlIFNlbmF0ZSdzIERlbGF5ZWQgSGFuZG9mZjwvdGl0bGU+CiAgICAgIDxsaW5rPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjYtMTAtMDEtc2VuYXRlLWdlbmVyYXRpb25hbC1oYW5kb2ZmLmh0bWw8L2xpbms+CiAgICAgIDxndWlkIGlzUGVybWFMaW5rPSJ0cnVlIj5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI2LTEwLTAxLXNlbmF0ZS1nZW5lcmF0aW9uYWwtaGFuZG9mZi5odG1sPC9ndWlkPgogICAgICA8cHViRGF0ZT5UaHUsIDAxIE9jdCAyMDI2IDAwOjAwOjAwIEdNVDwvcHViRGF0ZT4KICAgICAgPGRlc2NyaXB0aW9uPmtuaXRyOjpvcHRzY2h1bmskc2V0KGVjaG8gPSBUUlVFLCB3YXJuaW5nID0gRkFMU0UsIG1lc3NhZ2UgPSBGQUxTRSk8L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5TZWFyY2hpbmcgTG9jYWwgTmV3cyBXaXRob3V0IGEgU2VhcmNoIEVuZ2luZTwvdGl0bGU+CiAgICAgIDxsaW5rPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjYtMDgtMjctc2VhcmNoaW5nLWxvY2FsLW5ld3Mtd2l0aG91dC1hLXNlYXJjaC1lbmdpbmUuaHRtbDwvbGluaz4KICAgICAgPGd1aWQgaXNQZXJtYUxpbms9InRydWUiPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjYtMDgtMjctc2VhcmNoaW5nLWxvY2FsLW5ld3Mtd2l0aG91dC1hLXNlYXJjaC1lbmdpbmUuaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+VGh1LCAyNyBBdWcgMjAyNiAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxkZXNjcmlwdGlvbj5rbml0cjo6b3B0c2NodW5rJHNldChlY2hvID0gVFJVRSwgd2FybmluZyA9IEZBTFNFLCBtZXNzYWdlID0gRkFMU0UpPC9kZXNjcmlwdGlvbj4KICAgIDwvaXRlbT4KICAgIDxpdGVtPgogICAgICA8dGl0bGU+QSBEZWNhZGUgb2YgTWFqb3JpdHktTWlub3JpdHkgQ291bnRpZXM8L3RpdGxlPgogICAgICA8bGluaz5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI2LTA4LTE4LWRlY2FkZS1vZi1tYWpvcml0eS1taW5vcml0eS1jb3VudGllcy5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wOC0xOC1kZWNhZGUtb2YtbWFqb3JpdHktbWlub3JpdHktY291bnRpZXMuaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+VHVlLCAxOCBBdWcgMjAyNiAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxkZXNjcmlwdGlvbj5rbml0cjo6b3B0c2NodW5rJHNldChlY2hvID0gVFJVRSwgd2FybmluZyA9IEZBTFNFLCBtZXNzYWdlID0gRkFMU0UpPC9kZXNjcmlwdGlvbj4KICAgIDwvaXRlbT4KICAgIDxpdGVtPgogICAgICA8dGl0bGU+Q291bnR5IFByZXNpZGVudGlhbCBWb3RpbmcgUGF0dGVybnM6IDIwMTYsIDIwMjAsIGFuZCAyMDI0PC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wMy0yMy1jb3VudHktdm90aW5nLXBhdHRlcm5zLTIwMTYtMjAyNC5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wMy0yMy1jb3VudHktdm90aW5nLXBhdHRlcm5zLTIwMTYtMjAyNC5odG1sPC9ndWlkPgogICAgICA8cHViRGF0ZT5Nb24sIDIzIE1hciAyMDI2IDAwOjAwOjAwIEdNVDwvcHViRGF0ZT4KICAgICAgPGRlc2NyaXB0aW9uPmtuaXRyOjpvcHRzY2h1bmskc2V0KGVjaG8gPSBUUlVFLCB3YXJuaW5nID0gRkFMU0UsIG1lc3NhZ2UgPSBGQUxTRSk8L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogICAgPGl0ZW0+CiAgICAgIDx0aXRsZT5Db21wZXRpdGlvbiBhbmQgUmVwcmVzZW50YXRpb24gaW4gTmV3IE1leGljbydzIFN0YXRlIEhvdXNlPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNi0wMS0wNi1jb21wZXRpdGlvbi1hbmQtcmVwcmVzZW50YXRpb24tbm0tc3RhdGUtbGVnaXNsYXR1cmUuaHRtbDwvbGluaz4KICAgICAgPGd1aWQgaXNQZXJtYUxpbms9InRydWUiPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjYtMDEtMDYtY29tcGV0aXRpb24tYW5kLXJlcHJlc2VudGF0aW9uLW5tLXN0YXRlLWxlZ2lzbGF0dXJlLmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPlR1ZSwgMDYgSmFuIDIwMjYgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8ZGVzY3JpcHRpb24+a25pdHI6Om9wdHNjaHVuayRzZXQoZWNobyA9IFRSVUUsIHdhcm5pbmcgPSBGQUxTRSwgbWVzc2FnZSA9IEZBTFNFKTwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPlJhbmtlZCBDaG9pY2UgVm90aW5nIGluIHRoZSAyMDI1IFNhbnRhIEZlIE1heW9yYWwgUmFjZTwvdGl0bGU+CiAgICAgIDxsaW5rPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjUtMTItMTQtcmFuay1jaG9pY2Utdm90aW5nLXNmLmh0bWw8L2xpbms+CiAgICAgIDxndWlkIGlzUGVybWFMaW5rPSJ0cnVlIj5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI1LTEyLTE0LXJhbmstY2hvaWNlLXZvdGluZy1zZi5odG1sPC9ndWlkPgogICAgICA8cHViRGF0ZT5TdW4sIDE0IERlYyAyMDI1IDAwOjAwOjAwIEdNVDwvcHViRGF0ZT4KICAgICAgPGRlc2NyaXB0aW9uPmtuaXRyOjpvcHRzY2h1bmskc2V0KDwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPk5ldyBNZXhpY28gUmVkaXN0cmljdGluZzogRXhwbG9yaW5nIFN0YXRlIFNlbmF0ZSBNYXBzPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0xMS0yOC1uZXctbWV4aWNvLXJlZGlzdHJpY3Rpbmctc3RhdGUtc2VuYXRlLmh0bWw8L2xpbms+CiAgICAgIDxndWlkIGlzUGVybWFMaW5rPSJ0cnVlIj5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI1LTExLTI4LW5ldy1tZXhpY28tcmVkaXN0cmljdGluZy1zdGF0ZS1zZW5hdGUuaHRtbDwvZ3VpZD4KICAgICAgPHB1YkRhdGU+RnJpLCAyOCBOb3YgMjAyNSAwMDowMDowMCBHTVQ8L3B1YkRhdGU+CiAgICAgIDxkZXNjcmlwdGlvbj5rbml0cjo6b3B0c2NodW5rJHNldChlY2hvID0gVFJVRSwgd2FybmluZyA9IEZBTFNFLCBtZXNzYWdlID0gRkFMU0UpPC9kZXNjcmlwdGlvbj4KICAgIDwvaXRlbT4KICAgIDxpdGVtPgogICAgICA8dGl0bGU+SWRlYWwgUG9pbnQgRXN0aW1hdGlvbiBpbiB0aGUgTmV3IE1leGljbyBIb3VzZTogQSBXLU5PTUlOQVRFIEFuYWx5c2lzPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0xMC0wMS13bm9taW5hdGUtbm0taG91c2UuaHRtbDwvbGluaz4KICAgICAgPGd1aWQgaXNQZXJtYUxpbms9InRydWUiPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjUtMTAtMDEtd25vbWluYXRlLW5tLWhvdXNlLmh0bWw8L2d1aWQ+CiAgICAgIDxwdWJEYXRlPldlZCwgMDEgT2N0IDIwMjUgMDA6MDA6MDAgR01UPC9wdWJEYXRlPgogICAgICA8ZGVzY3JpcHRpb24+a25pdHI6Om9wdHNjaHVuayRzZXQoZWNobyA9IFRSVUUsIHdhcm5pbmcgPSBGQUxTRSwgbWVzc2FnZSA9IEZBTFNFKTwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPldvcmtpbmcgd2l0aCBBQ1MgRGF0YSBQcm9maWxlIFRhYmxlczwvdGl0bGU+CiAgICAgIDxsaW5rPmh0dHBzOi8vanRpbW0ubmV0L3Bvc3RzLzIwMjUtMDgtMTAtd29ya2luZy13aXRoLWFjcy1kYXRhLXByb2ZpbGUtdGFibGVzLmh0bWw8L2xpbms+CiAgICAgIDxndWlkIGlzUGVybWFMaW5rPSJ0cnVlIj5odHRwczovL2p0aW1tLm5ldC9wb3N0cy8yMDI1LTA4LTEwLXdvcmtpbmctd2l0aC1hY3MtZGF0YS1wcm9maWxlLXRhYmxlcy5odG1sPC9ndWlkPgogICAgICA8cHViRGF0ZT5TdW4sIDEwIEF1ZyAyMDI1IDAwOjAwOjAwIEdNVDwvcHViRGF0ZT4KICAgICAgPGRlc2NyaXB0aW9uPlRoZSBBbWVyaWNhbiBDb21tdW5pdHkgU3VydmV5IChBQ1MpIERhdGEgUHJvZmlsZSB0YWJsZXMgcHJvdmlkZSBwcmUtY2FsY3VsYXRlZCBwZXJjZW50YWdlcyBhbmQga2V5IGRlbW9ncmFwaGljL2Vjb25vbWljIGluZGljYXRvcnMgdGhhdCBhcmUgY29tbW9ubHkgdXNlZCBpbiBhbmFseXNpcy4gVGhpcyBwb3N0IGRlbW9uc3RyYXRlcyBob3cgdG8gd29yayB3aXRoIHRoZXNlIHRhYmxlcyB1c2luZyB0aGUgdGlkeWNlbnN1cyBwYWNrYWdlLCBmb2N1c2luZyBvbiBwdWxsaW5nIGRhdGEgYWNyb3NzIG11bHRpcGxlIGdlb2dyYXBoaWVzIGVmZmljaWVudGx5LjwvZGVzY3JpcHRpb24+CiAgICA8L2l0ZW0+CiAgICA8aXRlbT4KICAgICAgPHRpdGxlPlR3byBEZWNhZGVzIG9mIE5ldyBNZXhpY28gRWxlY3RvcmFsIFBvbGl0aWNzPC90aXRsZT4KICAgICAgPGxpbms+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0wNy0yMy1uZXctbWV4aWNvLWVsZWN0b3JhbC1wb2xpdGljcy5odG1sPC9saW5rPgogICAgICA8Z3VpZCBpc1Blcm1hTGluaz0idHJ1ZSI+aHR0cHM6Ly9qdGltbS5uZXQvcG9zdHMvMjAyNS0wNy0yMy1uZXctbWV4aWNvLWVsZWN0b3JhbC1wb2xpdGljcy5odG1sPC9ndWlkPgogICAgICA8cHViRGF0ZT5XZWQsIDIzIEp1bCAyMDI1IDAwOjAwOjAwIEdNVDwvcHViRGF0ZT4KICAgICAgPGRlc2NyaXB0aW9uPmtuaXRyOjpvcHRzY2h1bmskc2V0KGVjaG8gPSBUUlVFLCB3YXJuaW5nID0gRkFMU0UsIG1lc3NhZ2UgPSBGQUxTRSk8L2Rlc2NyaXB0aW9uPgogICAgPC9pdGVtPgogIDwvY2hhbm5lbD4KPC9yc3M+Cg==" rel="alternate" type="application/rss+xml" title="Jason Timm RSS">
+    
+  <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+  <style type="text/css">* {
+box-sizing: border-box;
+}
+body {
+font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 16px;
+line-height: 1.7;
+color: #222;
+background-color: #fff;
+margin: 0;
+padding: 0;
+}
+.container {
+max-width: 740px;
+width: 100%;
+margin-left: auto;
+margin-right: auto;
+padding-left: 20px;
+padding-right: 20px;
+}
+
+.site-header {
+border-bottom: 1px solid #e0e0e0;
+padding: 18px 0;
+margin-bottom: 40px;
+}
+.site-nav {
+display: flex;
+align-items: center;
+}
+.site-nav a {
+color: #222;
+text-decoration: none;
+margin-right: 20px;
+font-size: 15px;
+font-weight: 500;
+}
+.site-nav a:hover {
+color: #000;
+text-decoration: underline;
+}
+.site-nav a:last-child {
+margin-left: auto;
+margin-right: 0;
+}
+
+.site-main {
+padding-bottom: 60px;
+}
+
+.post-header {
+margin-bottom: 28px;
+}
+.post-title {
+font-size: 26px;
+font-weight: 600;
+color: #111;
+margin: 0 0 8px 0;
+line-height: 1.3;
+}
+.post-date {
+color: #888;
+font-size: 14px;
+}
+.post-content,
+.content {
+line-height: 1.75;
+}
+
+h1, h2, h3, h4, h5, h6 {
+font-weight: 600;
+color: #111;
+margin-top: 2em;
+margin-bottom: 0.5em;
+line-height: 1.3;
+}
+h1 { font-size: 26px; }
+h2 { font-size: 22px; }
+h3 { font-size: 19px; }
+h4 { font-size: 17px; }
+h5 { font-size: 16px; }
+h6 { font-size: 15px; }
+p {
+margin-bottom: 1.1em;
+}
+a {
+color: #0969da;
+text-decoration: none;
+}
+a:hover,
+a:focus {
+text-decoration: underline;
+}
+
+code {
+font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+font-size: 13px;
+background-color: #f4f4f4;
+border-radius: 3px;
+padding: 1px 5px;
+}
+
+pre {
+background-color: #f6f8fa;
+border: 1px solid #e1e4e8;
+border-radius: 5px;
+padding: 14px 16px;
+margin-bottom: 1.5em;
+overflow-x: auto;
+max-height: 480px;
+overflow-y: auto;
+font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+font-size: 13px;
+line-height: 1.5;
+}
+pre code {
+background-color: transparent;
+border: none;
+padding: 0;
+font-size: inherit;
+}
+
+.fu { color: #6f42c1; }
+.st { color: #032f62; }
+.co { color: #6a737d; font-style: italic; }
+.dv { color: #005cc5; }
+.at { color: #e36209; }
+.cn { color: #005cc5; }
+.kw { color: #d73a49; font-weight: bold; }
+.ot { color: #d73a49; }
+.sc { color: #005cc5; }
+.cf { color: #d73a49; font-weight: bold; }
+.dt { color: #d73a49; }
+.ch { color: #032f62; }
+.fl { color: #005cc5; }
+.im { color: #6f42c1; }
+.in { color: #6a737d; }
+.pp { color: #6a737d; }
+.re { color: #032f62; }
+.ss { color: #032f62; }
+.va { color: #e36209; }
+.vs { color: #032f62; }
+.wa { color: #6a737d; font-style: italic; }
+
+table {
+border-collapse: collapse;
+width: 100%;
+margin-bottom: 1.5em;
+font-size: 15px;
+}
+th, td {
+border: 1px solid #ddd;
+padding: 7px 12px;
+text-align: left;
+}
+th {
+background-color: #f8f8f8;
+font-weight: 600;
+}
+.datatables {
+margin: 1.25em 0 1.75em 0;
+}
+
+.tagline {
+color: #888;
+font-size: 17px;
+margin: 0 0 1.5em 0;
+}
+.section-label {
+font-size: 13px;
+font-weight: 600;
+text-transform: uppercase;
+letter-spacing: 0.08em;
+color: #888;
+margin: 0 0 1em 0;
+}
+
+.filters {
+display: flex;
+flex-wrap: wrap;
+gap: 7px;
+margin: 0 0 18px;
+}
+.filter {
+padding: 4px 9px;
+border: 1px solid #ddd;
+border-radius: 3px;
+color: #666;
+background: #fff;
+font: inherit;
+font-size: 13px;
+cursor: pointer;
+}
+.filter:hover,
+.filter:focus {
+border-color: #aaa;
+color: #222;
+}
+.filter.active {
+border-color: #0969da;
+color: #0969da;
+background: #f6f9fd;
+}
+.entry {
+display: grid;
+grid-template-columns: 105px minmax(0, 1fr);
+gap: 18px;
+padding: 17px 0 19px;
+border-bottom: 1px solid #e8e8e8;
+}
+.entry:first-of-type {
+border-top: 1px solid #e8e8e8;
+}
+.entry.hidden {
+display: none;
+}
+.entry-meta {
+padding-top: 2px;
+color: #888;
+font-size: 13px;
+line-height: 1.5;
+}
+.entry-type {
+display: block;
+color: #666;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.07em;
+text-transform: uppercase;
+}
+.entry-title {
+font-size: 17px;
+font-weight: 500;
+line-height: 1.4;
+}
+.entry-description {
+margin: 4px 0 0;
+color: #555;
+font-size: 15px;
+line-height: 1.55;
+}
+hr {
+border: none;
+border-top: 1px solid #e0e0e0;
+margin: 2em 0;
+}
+
+blockquote {
+margin: 0 0 1.2em 0;
+padding: 0 0 0 16px;
+border-left: 3px solid #ccc;
+color: #555;
+font-style: italic;
+}
+blockquote p:last-child {
+margin-bottom: 0;
+}
+
+.post-intro {
+margin: 1.5rem 0;
+padding: 1.25rem 1.5rem;
+background: #eef4f3;
+border-left: 4px solid #5ba3a0;
+border-radius: 4px;
+}
+.post-intro p:last-child {
+margin-bottom: 0;
+}
+
+.post-summary {
+margin: 1.5rem 0;
+padding: 1.25rem 1.5rem;
+background: #f6f2eb;
+border-left: 4px solid #a78b64;
+border-radius: 4px;
+}
+.post-summary p:last-child {
+margin-bottom: 0;
+}
+
+.llm-response {
+margin: 1.5rem 0;
+padding: 1.25rem 1.5rem;
+background: #f3f5f2;
+border-left: 4px solid #708A81;
+border-radius: 4px;
+}
+.llm-response-label {
+margin-bottom: 0.75rem;
+color: #53665f;
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.06em;
+text-transform: uppercase;
+}
+
+img {
+max-width: 100%;
+height: auto;
+margin: 16px 0;
+}
+
+ul, ol {
+margin-bottom: 1em;
+padding-left: 22px;
+}
+li {
+margin-bottom: 4px;
+}
+
+.site-footer {
+border-top: 1px solid #e0e0e0;
+padding: 20px 0;
+margin-top: 60px;
+color: #aaa;
+font-size: 13px;
+}
+
+@media (max-width: 600px) {
+body { font-size: 15px; }
+.post-title { font-size: 22px; }
+.entry { grid-template-columns: 1fr; gap: 3px; }
+.entry-type { display: inline; margin-right: 7px; }
+.entry-date { display: inline; }
+pre { max-height: 320px; }
+}
+
+.pkg-nav {
+display: flex;
+flex-wrap: wrap;
+align-items: center;
+gap: 8px;
+margin: 0 0 1.4rem 0;
+font-size: 14px;
+}
+.pkg-nav a {
+padding: 4px 11px;
+border: 1px solid #ddd;
+border-radius: 3px;
+color: #555;
+text-decoration: none;
+}
+.pkg-nav a:hover {
+border-color: #999;
+color: #111;
+text-decoration: none;
+}
+.pkg-nav a.active {
+background: #222;
+border-color: #222;
+color: #fff;
+}
+.pkg-nav .pkg-meta {
+margin-left: auto;
+color: #777;
+font-size: 13.5px;
+}
+.pkg-nav .pkg-meta a {
+border: none;
+padding: 0 3px;
+color: #0969da;
+}
+.pkg-nav .pkg-meta a:hover {
+text-decoration: underline;
+}
+</style>
+  <script data-goatcounter="https://jason-timm.goatcounter.com/count">// GoatCounter: https://www.goatcounter.com
+// This file is released under the ISC license: https://opensource.org/licenses/ISC
+;(function() {
+	'use strict';
+
+	window.goatcounter = window.goatcounter || {}
+
+	// Load settings from data-goatcounter-settings.
+	var s = document.querySelector('script[data-goatcounter]')
+	if (s && s.dataset.goatcounterSettings) {
+		try         { var set = JSON.parse(s.dataset.goatcounterSettings) }
+		catch (err) { console.error('invalid JSON in data-goatcounter-settings: ' + err) }
+		for (var k in set)
+			if (['no_onload', 'no_events', 'allow_local', 'allow_frame', 'path', 'title', 'referrer', 'event'].indexOf(k) > -1)
+				window.goatcounter[k] = set[k]
+	}
+
+	var enc = encodeURIComponent
+
+	// Get all data we're going to send off to the counter endpoint.
+	window.goatcounter.get_data = function(vars) {
+		vars = vars || {}
+		var data = {
+			p: (vars.path     === undefined ? goatcounter.path     : vars.path),
+			r: (vars.referrer === undefined ? goatcounter.referrer : vars.referrer),
+			t: (vars.title    === undefined ? goatcounter.title    : vars.title),
+			e: !!(vars.event || goatcounter.event),
+			s: window.screen.width,
+			b: is_bot(),
+			q: location.search,
+		}
+
+		var rcb, pcb, tcb  // Save callbacks to apply later.
+		if (typeof(data.r) === 'function') rcb = data.r
+		if (typeof(data.t) === 'function') tcb = data.t
+		if (typeof(data.p) === 'function') pcb = data.p
+
+		if (is_empty(data.r)) data.r = document.referrer
+		if (is_empty(data.t)) data.t = document.title
+		if (is_empty(data.p)) data.p = get_path()
+		if (vars.no_session) data.ns = (typeof(vars.no_session) === 'function' ? vars.no_session(false) : vars.no_session)
+
+		if (rcb) data.r = rcb(data.r)
+		if (tcb) data.t = tcb(data.t)
+		if (pcb) data.p = pcb(data.p)
+		return data
+	}
+
+	// Check if a value is "empty" for the purpose of get_data().
+	var is_empty = function(v) { return v === null || v === undefined || typeof(v) === 'function' }
+
+	// See if this looks like a bot; there is some additional filtering on the
+	// backend, but these properties can't be fetched from there.
+	var is_bot = function() {
+		// Headless browsers are probably a bot.
+		var w = window, d = document
+		if (w.callPhantom || w._phantom || w.phantom)
+			return 150
+		if (w.__nightmare)
+			return 151
+		if (d.__selenium_unwrapped || d.__webdriver_evaluate || d.__driver_evaluate)
+			return 152
+		if (navigator.webdriver)
+			return 153
+		return 0
+	}
+
+	// Object to urlencoded string, starting with a ?.
+	var urlencode = function(obj) {
+		var p = []
+		for (var k in obj)
+			if (obj[k] !== '' && obj[k] !== null && obj[k] !== undefined && obj[k] !== false)
+				p.push(enc(k) + '=' + enc(obj[k]))
+		return '?' + p.join('&')
+	}
+
+	// Show a warning in the console.
+	var warn = function(msg) {
+		if (console && 'warn' in console)
+			console.warn('goatcounter: ' + msg)
+	}
+
+	// Get the endpoint to send requests to.
+	var get_endpoint = function() {
+		var s = document.querySelector('script[data-goatcounter]')
+		return (s && s.dataset.goatcounter) ? s.dataset.goatcounter : goatcounter.endpoint
+	}
+
+	// Get current path.
+	var get_path = function() {
+		var loc = location,
+			c = document.querySelector('link[rel="canonical"][href]')
+		if (c) {  // May be relative or point to different domain.
+			var a = document.createElement('a')
+			a.href = c.href
+			if (a.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, ''))
+				loc = a
+		}
+		return (loc.pathname + loc.search) || '/'
+	}
+
+	// Run function after DOM is loaded.
+	var on_load = function(f) {
+		if (document.body === null)
+			document.addEventListener('DOMContentLoaded', function() { f() }, false)
+		else
+			f()
+	}
+
+	// Filter some requests that we (probably) don't want to count.
+	window.goatcounter.filter = function() {
+		if ('visibilityState' in document && document.visibilityState === 'prerender')
+			return 'visibilityState'
+		if (!goatcounter.allow_frame && location !== parent.location)
+			return 'frame'
+		if (!goatcounter.allow_local && location.hostname.match(/(localhost$|^127\.|^10\.|^172\.(1[6-9]|2[0-9]|3[0-1])\.|^192\.168\.|^0\.0\.0\.0$)/))
+			return 'localhost'
+		if (!goatcounter.allow_local && location.protocol === 'file:')
+			return 'localfile'
+		if (localStorage && localStorage.getItem('skipgc') === 't')
+			return 'disabled with #toggle-goatcounter'
+		return false
+	}
+
+	// Get URL to send to GoatCounter.
+	window.goatcounter.url = function(vars) {
+		var data = window.goatcounter.get_data(vars || {})
+		if (data.p === null)  // null from user callback.
+			return
+		data.rnd = Math.random().toString(36).substr(2, 5)  // Browsers don't always listen to Cache-Control.
+
+		var endpoint = get_endpoint()
+		if (!endpoint)
+			return warn('no endpoint found')
+
+		return endpoint + urlencode(data)
+	}
+
+	// Count a hit.
+	window.goatcounter.count = function(vars) {
+		var f = goatcounter.filter()
+		if (f)
+			return warn('not counting because of: ' + f)
+		var url = goatcounter.url(vars)
+		if (!url)
+			return warn('not counting because path callback returned null')
+
+		if (!navigator || !navigator.sendBeacon || !navigator.sendBeacon(url)) {
+			// This mostly fails due to being blocked by CSP; try again with an
+			// image-based fallback.
+			var img = document.createElement('img')
+			img.src = url
+			img.style.position = 'absolute'  // Affect layout less.
+			img.style.bottom = '0px'
+			img.style.width = '1px'
+			img.style.height = '1px'
+			img.loading = 'eager'
+			img.setAttribute('alt', '')
+			img.setAttribute('aria-hidden', 'true')
+
+			var rm = function() { if (img && img.parentNode) img.parentNode.removeChild(img) }
+			img.addEventListener('load', rm, false)
+			document.body.appendChild(img)
+		}
+	}
+
+	// Get a query parameter.
+	window.goatcounter.get_query = function(name) {
+		var s = location.search.substr(1).split('&')
+		for (var i = 0; i < s.length; i++)
+			if (s[i].toLowerCase().indexOf(name.toLowerCase() + '=') === 0)
+				return s[i].substr(name.length + 1)
+	}
+
+	// Track click events.
+	window.goatcounter.bind_events = function() {
+		if (!document.querySelectorAll)  // Just in case someone uses an ancient browser.
+			return
+
+		var send = function(elem) {
+			return function() {
+				goatcounter.count({
+					event:      true,
+					path:       (elem.dataset.goatcounterClick || elem.name || elem.id || ''),
+					title:      (elem.dataset.goatcounterTitle || elem.title || (elem.innerHTML || '').substr(0, 200) || ''),
+					referrer:   (elem.dataset.goatcounterReferrer || elem.dataset.goatcounterReferral || ''),
+					no_session: ['1', 't', 'true'].indexOf((elem.dataset.goatcounterNoSession || '').toLowerCase()) !== -1,
+				})
+			}
+		}
+
+		Array.prototype.slice.call(document.querySelectorAll("*[data-goatcounter-click]")).forEach(function(elem) {
+			if (elem.dataset.goatcounterBound)
+				return
+			var f = send(elem)
+			elem.addEventListener('click', f, false)
+			elem.addEventListener('auxclick', f, false)  // Middle click.
+			elem.dataset.goatcounterBound = 'true'
+		})
+	}
+
+	// Add a "visitor counter" frame or image.
+	window.goatcounter.visit_count = function(opt) {
+		on_load(function() {
+			opt        = opt        || {}
+			opt.type   = opt.type   || 'html'
+			opt.append = opt.append || 'body'
+			opt.path   = opt.path   || get_path()
+			opt.attr   = opt.attr   || {width: '200', height: (opt.no_branding ? '60' : '80')}
+
+			opt.attr['src'] = get_endpoint() + 'er/' + enc(opt.path) + '.' + enc(opt.type) + '?'
+			if (opt.no_branding) opt.attr['src'] += '&no_branding=1'
+			if (opt.style)       opt.attr['src'] += '&style=' + enc(opt.style)
+			if (opt.start)       opt.attr['src'] += '&start=' + enc(opt.start)
+			if (opt.end)         opt.attr['src'] += '&end='   + enc(opt.end)
+
+			var tag = {png: 'img', svg: 'img', html: 'iframe'}[opt.type]
+			if (!tag)
+				return warn('visit_count: unknown type: ' + opt.type)
+
+			if (opt.type === 'html') {
+				opt.attr['frameborder'] = '0'
+				opt.attr['scrolling']   = 'no'
+			}
+
+			var d = document.createElement(tag)
+			for (var k in opt.attr)
+				d.setAttribute(k, opt.attr[k])
+
+			var p = document.querySelector(opt.append)
+			if (!p)
+				return warn('visit_count: element to append to not found: ' + opt.append)
+			p.appendChild(d)
+		})
+	}
+
+	// Make it easy to skip your own views.
+	if (location.hash === '#toggle-goatcounter') {
+		if (localStorage.getItem('skipgc') === 't') {
+			localStorage.removeItem('skipgc', 't')
+			alert('GoatCounter tracking is now ENABLED in this browser.')
+		}
+		else {
+			localStorage.setItem('skipgc', 't')
+			alert('GoatCounter tracking is now DISABLED in this browser until ' + location + ' is loaded again.')
+		}
+	}
+
+	if (!goatcounter.no_onload)
+		on_load(function() {
+			// 1. Page is visible, count request.
+			// 2. Page is not yet visible; wait until it switches to 'visible' and count.
+			// See #487
+			if (!('visibilityState' in document) || document.visibilityState === 'visible')
+				goatcounter.count()
+			else {
+				var f = function(e) {
+					if (document.visibilityState !== 'visible')
+						return
+					document.removeEventListener('visibilitychange', f)
+					goatcounter.count()
+				}
+				document.addEventListener('visibilitychange', f)
+			}
+
+			if (!goatcounter.no_events)
+				goatcounter.bind_events()
+		})
+})();
+</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <nav class="site-nav">
+        <a href="../index.html">Jason Timm</a>
+        <a href="../about.html">About</a>
+        <a href="../packages/puremoe.html">Packages</a>
+        <a href="../feed.xml">RSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <div class="container">
+            <article class="post">
+        <header class="post-header">
+          <h1 class="post-title">textpress</h1>
+                    <div class="post-date">Consolidated vignette &amp;
+live web-fetch run — Fetch, Read, Process, and Search</div>
+                  </header>
+        <div class="post-content">
+          <div class="pkg-nav">
+          <p><a href="puremoe.html">puremoe</a>
+          <a href="textpress.html" class="active">textpress</a> <span class="pkg-meta"> CRAN 1.1.2 · Last run: 2026-12-06 19:07 UTC
+          ·
+          <a href="https://cran.r-project.org/package=textpress">CRAN</a>
+          · <a href="https://github.com/jaytimm/textpress">GitHub</a>
+          </span></p>
+          </div>
+          <p><code>textpress</code> builds and searches web text corpora
+          using plain data frames across four steps:
+          <strong>Fetch</strong>, <strong>Read</strong>,
+          <strong>Process</strong>, and <strong>Search</strong>. This
+          page re-runs weekly against live RSS and Wikipedia endpoints
+          using the CRAN release.</p>
+          <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(textpress)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(knitr)</span></code></pre></div>
+          <div id="fetch-rss-feeds-and-wikipedia" class="section level2">
+          <h2>1. Fetch: RSS feeds and Wikipedia</h2>
+          <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>rss <span class="ot">&lt;-</span> <span class="fu">fetch_rss</span>(<span class="st">&quot;https://rss.politico.com/congress.xml&quot;</span>, <span class="at">cores =</span> <span class="dv">1</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">dim</span>(rss)</span></code></pre></div>
+          <pre><code>#&gt; [1] 30 13</code></pre>
+          <div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>  <span class="at">source =</span> rss<span class="sc">$</span>source,</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>  <span class="at">published_at =</span> <span class="fu">as.character</span>(rss<span class="sc">$</span>published_at),</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>  <span class="at">title =</span> <span class="fu">clip</span>(rss<span class="sc">$</span>title, <span class="dv">70</span>),</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>), <span class="dv">5</span>))</span></code></pre></div>
+          <table>
+          <colgroup>
+          <col width="15%" />
+          <col width="18%" />
+          <col width="65%" />
+          </colgroup>
+          <thead>
+          <tr class="header">
+          <th align="left">source</th>
+          <th align="left">published_at</th>
+          <th align="left">title</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">www.politico.com</td>
+          <td align="left">2026-12-06 07:00:00</td>
+          <td align="left">Hill Republica s a e fu ious T ump wa s o hwa
+          a hemp ba . They cou…</td>
+          </tr>
+          <tr class="even">
+          <td align="left">www.politico.com</td>
+          <td align="left">2026-12-04 16:33:58</td>
+          <td align="left">Co fusio eig s wi h dueli g House GOP s ock-
+          adi g bills</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">www.politico.com</td>
+          <td align="left">2026-12-04 14:50:46</td>
+          <td align="left">House E hics closes i qui y i o La ce
+          Goode</td>
+          </tr>
+          <tr class="even">
+          <td align="left">www.politico.com</td>
+          <td align="left">2026-12-04 13:54:09</td>
+          <td align="left">CBC backs Sho el B ow fo Ag chai</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">www.politico.com</td>
+          <td align="left">2026-12-04 11:47:04</td>
+          <td align="left">C awfo d wa s Je se Hua g befo e he whole I
+          el Commi ee</td>
+          </tr>
+          </tbody>
+          </table>
+          <div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>wiki_urls <span class="ot">&lt;-</span> <span class="fu">fetch_wiki_urls</span>(<span class="st">&quot;Doxorubicin&quot;</span>, <span class="at">limit =</span> <span class="dv">3</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>wiki_urls</span></code></pre></div>
+          <pre><code>#&gt; [1] &quot;https://en.wikipedia.org/wiki/Doxorubicin&quot;                
+#&gt; [2] &quot;https://en.wikipedia.org/wiki/Biosynthesis_of_doxorubicin&quot;
+#&gt; [3] &quot;https://en.wikipedia.org/wiki/Zoptarelin_doxorubicin&quot;</code></pre>
+          <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>wiki_refs <span class="ot">&lt;-</span> <span class="fu">fetch_wiki_refs</span>(<span class="st">&quot;https://en.wikipedia.org/wiki/Doxorubicin&quot;</span>, <span class="at">n =</span> <span class="dv">10</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>  <span class="at">ref_id =</span> wiki_refs<span class="sc">$</span>ref_id,</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a>  <span class="at">ref_url =</span> <span class="fu">clip</span>(wiki_refs<span class="sc">$</span>ref_url, <span class="dv">80</span>),</span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a>), <span class="dv">5</span>))</span></code></pre></div>
+          <table>
+          <colgroup>
+          <col width="36%" />
+          <col width="63%" />
+          </colgroup>
+          <thead>
+          <tr class="header">
+          <th align="left">ref_id</th>
+          <th align="left">ref_url</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">cite_note-Caelyx_pegylated_liposomal_EPAR-1</td>
+          <td align="left">h ps://web.a chive.o g/web/20220621052132/h
+          ps://www.ema.eu opa.eu/e /medici es…</td>
+          </tr>
+          <tr class="even">
+          <td align="left">cite_note-Myocet_liposomal_EPAR-2</td>
+          <td align="left">h ps://web.a chive.o g/web/20220225004945/h
+          ps://www.ema.eu opa.eu/e /medici es…</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">cite_note-Zolsketil_pegylated_liposomal_EPAR-3</td>
+          <td align="left">h ps://web.a chive.o g/web/20220621052452/h
+          ps://www.ema.eu opa.eu/e /medici es…</td>
+          </tr>
+          <tr class="even">
+          <td align="left">cite_note-Celdoxome_pegylated_liposomal_EPAR-4</td>
+          <td align="left">h ps://www.ema.eu opa.eu/e /medici es/huma
+          /EPAR/celdoxome-pegyla ed-liposomal</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">cite_note-5</td>
+          <td align="left">h ps://web.a chive.o g/web/20220621054714/h
+          ps://heal h-p oduc s.ca ada.ca/dpd-…</td>
+          </tr>
+          </tbody>
+          </table>
+          </div>
+          <div id="read-web-articles" class="section level2">
+          <h2>2. Read: web articles</h2>
+          <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>article <span class="ot">&lt;-</span> <span class="fu">read_urls</span>(</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a>  <span class="st">&quot;https://en.wikipedia.org/wiki/Doxorubicin&quot;</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>  <span class="at">cores =</span> <span class="dv">1</span>,</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">exclude_wiki_refs =</span> <span class="cn">TRUE</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="fu">kable</span>(article<span class="sc">$</span>meta)</span></code></pre></div>
+          <table>
+          <colgroup>
+          <col width="8%" />
+          <col width="50%" />
+          <col width="14%" />
+          <col width="6%" />
+          <col width="20%" />
+          </colgroup>
+          <thead>
+          <tr class="header">
+          <th align="right">doc_id</th>
+          <th align="left">url</th>
+          <th align="left">h1_title</th>
+          <th align="left">date</th>
+          <th align="left">source</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="left"><a href="https://en.wikipedia.org/wiki/Doxorubicin" class="uri">https://en.wikipedia.org/wiki/Doxorubicin</a></td>
+          <td align="left">Doxorubicin</td>
+          <td align="left">NA</td>
+          <td align="left">en.wikipedia.org</td>
+          </tr>
+          </tbody>
+          </table>
+          <div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">nrow</span>(article<span class="sc">$</span>text)</span></code></pre></div>
+          <pre><code>#&gt; [1] 36</code></pre>
+          <div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a>  <span class="at">doc_id =</span> article<span class="sc">$</span>text<span class="sc">$</span>doc_id,</span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a>  <span class="at">node_id =</span> article<span class="sc">$</span>text<span class="sc">$</span>node_id,</span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a>  <span class="at">heading =</span> <span class="fu">clip</span>(article<span class="sc">$</span>text<span class="sc">$</span>parent_heading, <span class="dv">30</span>),</span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a>  <span class="at">text =</span> <span class="fu">clip</span>(article<span class="sc">$</span>text<span class="sc">$</span>text, <span class="dv">85</span>),</span>
+<span id="cb11-6"><a href="#cb11-6" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb11-7"><a href="#cb11-7" tabindex="-1"></a>), <span class="dv">5</span>))</span></code></pre></div>
+          <table>
+          <colgroup>
+          <col width="6%" />
+          <col width="7%" />
+          <col width="11%" />
+          <col width="75%" />
+          </colgroup>
+          <thead>
+          <tr class="header">
+          <th align="right">doc_id</th>
+          <th align="right">node_id</th>
+          <th align="left">heading</th>
+          <th align="left">text</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="right">1</td>
+          <td align="left">Doxo ubici</td>
+          <td align="left">Doxo ubici , sold u de he b a d ame Ad iamyci
+          amo g o he s, is a chemo he apy me…</td>
+          </tr>
+          <tr class="even">
+          <td align="right">1</td>
+          <td align="right">2</td>
+          <td align="left">Doxo ubici</td>
+          <td align="left">Commo side effec s i clude hai loss, bo e ma
+          ow supp essio , vomi i g, ash, a d i…</td>
+          </tr>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="right">3</td>
+          <td align="left">Doxo ubici</td>
+          <td align="left">Doxo ubici was app oved fo medical use i he U
+          i ed S a es i 1974.[10] I is o …</td>
+          </tr>
+          <tr class="even">
+          <td align="right">1</td>
+          <td align="right">4</td>
+          <td align="left">Medical uses</td>
+          <td align="left">I he EU doxo ubici pegyla ed liposomal (as
+          Caelyx) is i dica ed o ea b eas ca…</td>
+          </tr>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="right">5</td>
+          <td align="left">Medical uses</td>
+          <td align="left">Doxo ubici is commo ly used o ea some
+          leukemias a d lymphomas, as well as ca ce …</td>
+          </tr>
+          </tbody>
+          </table>
+          </div>
+          <div id="process-sentences-tokens-chunks-and-abbreviations" class="section level2">
+          <h2>3. Process: sentences, tokens, chunks, and
+          abbreviations</h2>
+          <p>Run the local NLP pipeline directly over the fetched
+          Wikipedia article.</p>
+          <div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" tabindex="-1"></a>sentences <span class="ot">&lt;-</span> <span class="fu">nlp_split_sentences</span>(article<span class="sc">$</span>text, <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;doc_id&quot;</span>, <span class="st">&quot;node_id&quot;</span>))</span>
+<span id="cb12-2"><a href="#cb12-2" tabindex="-1"></a><span class="fu">nrow</span>(sentences)</span></code></pre></div>
+          <pre><code>#&gt; [1] 117</code></pre>
+          <div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" tabindex="-1"></a>tokens <span class="ot">&lt;-</span> <span class="fu">nlp_tokenize_text</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" tabindex="-1"></a>  <span class="fu">head</span>(sentences, <span class="dv">3</span>),</span>
+<span id="cb14-3"><a href="#cb14-3" tabindex="-1"></a>  <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;doc_id&quot;</span>, <span class="st">&quot;node_id&quot;</span>, <span class="st">&quot;sentence_id&quot;</span>),</span>
+<span id="cb14-4"><a href="#cb14-4" tabindex="-1"></a>  <span class="at">include_spans =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb14-5"><a href="#cb14-5" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">&quot;biber&quot;</span></span>
+<span id="cb14-6"><a href="#cb14-6" tabindex="-1"></a>) <span class="sc">|&gt;</span> <span class="fu">nlp_cast_tokens</span>()</span>
+<span id="cb14-7"><a href="#cb14-7" tabindex="-1"></a></span>
+<span id="cb14-8"><a href="#cb14-8" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(tokens, <span class="dv">8</span>))</span></code></pre></div>
+          <table>
+          <thead>
+          <tr class="header">
+          <th align="left">id</th>
+          <th align="left">token</th>
+          <th align="right">start</th>
+          <th align="right">end</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">1.1.1</td>
+          <td align="left">Doxorubicin</td>
+          <td align="right">1</td>
+          <td align="right">11</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.1.1</td>
+          <td align="left">,</td>
+          <td align="right">12</td>
+          <td align="right">12</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1.1.1</td>
+          <td align="left">sold</td>
+          <td align="right">14</td>
+          <td align="right">17</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.1.1</td>
+          <td align="left">under</td>
+          <td align="right">19</td>
+          <td align="right">23</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1.1.1</td>
+          <td align="left">the</td>
+          <td align="right">25</td>
+          <td align="right">27</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.1.1</td>
+          <td align="left">brand</td>
+          <td align="right">29</td>
+          <td align="right">33</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1.1.1</td>
+          <td align="left">name</td>
+          <td align="right">35</td>
+          <td align="right">38</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.1.1</td>
+          <td align="left">Adriamycin</td>
+          <td align="right">40</td>
+          <td align="right">49</td>
+          </tr>
+          </tbody>
+          </table>
+          <div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" tabindex="-1"></a>chunks <span class="ot">&lt;-</span> <span class="fu">nlp_roll_chunks</span>(</span>
+<span id="cb15-2"><a href="#cb15-2" tabindex="-1"></a>  sentences,</span>
+<span id="cb15-3"><a href="#cb15-3" tabindex="-1"></a>  <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;doc_id&quot;</span>, <span class="st">&quot;node_id&quot;</span>, <span class="st">&quot;sentence_id&quot;</span>),</span>
+<span id="cb15-4"><a href="#cb15-4" tabindex="-1"></a>  <span class="at">chunk_size =</span> <span class="dv">1</span>,</span>
+<span id="cb15-5"><a href="#cb15-5" tabindex="-1"></a>  <span class="at">context_size =</span> <span class="dv">1</span></span>
+<span id="cb15-6"><a href="#cb15-6" tabindex="-1"></a>)</span>
+<span id="cb15-7"><a href="#cb15-7" tabindex="-1"></a></span>
+<span id="cb15-8"><a href="#cb15-8" tabindex="-1"></a><span class="fu">nrow</span>(chunks)</span></code></pre></div>
+          <pre><code>#&gt; [1] 113</code></pre>
+          <div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" tabindex="-1"></a>  <span class="at">uid =</span> chunks<span class="sc">$</span>uid,</span>
+<span id="cb17-3"><a href="#cb17-3" tabindex="-1"></a>  <span class="at">text =</span> <span class="fu">clip</span>(chunks<span class="sc">$</span>text, <span class="dv">95</span>),</span>
+<span id="cb17-4"><a href="#cb17-4" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb17-5"><a href="#cb17-5" tabindex="-1"></a>), <span class="dv">3</span>))</span></code></pre></div>
+          <table>
+          <colgroup>
+          <col width="5%" />
+          <col width="94%" />
+          </colgroup>
+          <thead>
+          <tr class="header">
+          <th align="left">uid</th>
+          <th align="left">text</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">1_1_1</td>
+          <td align="left">Doxo ubici , sold u de he b a d ame Ad iamyci
+          amo g o he s, is a chemo he apy medica io u…</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1_1_2</td>
+          <td align="left">Doxo ubici , sold u de he b a d ame Ad iamyci
+          amo g o he s, is a chemo he apy medica io u…</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1_1_3</td>
+          <td align="left">This i cludes b eas ca ce , bladde ca ce ,
+          Kaposi’s sa coma, lymphoma, a d acu e lymphocy ic…</td>
+          </tr>
+          </tbody>
+          </table>
+          <p>Extract in-text parenthetical and taxonomic abbreviation
+          definitions with <code>util_find_abbreviations()</code>.</p>
+          <div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" tabindex="-1"></a>abbr <span class="ot">&lt;-</span> <span class="fu">util_find_abbreviations</span>(article<span class="sc">$</span>text, <span class="at">by =</span> <span class="st">&quot;doc_id&quot;</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(abbr, <span class="dv">8</span>))</span></code></pre></div>
+          <table>
+          <thead>
+          <tr class="header">
+          <th align="right">doc_id</th>
+          <th align="left">short_form</th>
+          <th align="left">long_form</th>
+          <th align="left">method</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="left">PPE</td>
+          <td align="left">palmar plantar erythrodysesthesia</td>
+          <td align="left">parenthetical</td>
+          </tr>
+          <tr class="even">
+          <td align="right">1</td>
+          <td align="left">LUTD</td>
+          <td align="left">lower urinary tract dysfunction</td>
+          <td align="left">parenthetical</td>
+          </tr>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="left">CHF</td>
+          <td align="left">congestive heart failure</td>
+          <td align="left">parenthetical</td>
+          </tr>
+          <tr class="even">
+          <td align="right">1</td>
+          <td align="left">DXR</td>
+          <td align="left">Doxorubicin</td>
+          <td align="left">parenthetical</td>
+          </tr>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="left">NCI</td>
+          <td align="left">National Cancer Institute</td>
+          <td align="left">parenthetical</td>
+          </tr>
+          <tr class="even">
+          <td align="right">1</td>
+          <td align="left">EMA</td>
+          <td align="left">European Medicines Agency</td>
+          <td align="left">parenthetical</td>
+          </tr>
+          <tr class="odd">
+          <td align="right">1</td>
+          <td align="left">GSK</td>
+          <td align="left">GlaxoSmithKline</td>
+          <td align="left">parenthetical</td>
+          </tr>
+          </tbody>
+          </table>
+          </div>
+          <div id="search-bm25-regex-dictionary-and-vector" class="section level2">
+          <h2>4. Search: BM25, regex, dictionary, and vector</h2>
+          <div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" tabindex="-1"></a><span class="co"># BM25 index and retrieval</span></span>
+<span id="cb19-2"><a href="#cb19-2" tabindex="-1"></a>idx <span class="ot">&lt;-</span> <span class="fu">nlp_tokenize_text</span>(</span>
+<span id="cb19-3"><a href="#cb19-3" tabindex="-1"></a>  sentences,</span>
+<span id="cb19-4"><a href="#cb19-4" tabindex="-1"></a>  <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;doc_id&quot;</span>, <span class="st">&quot;node_id&quot;</span>, <span class="st">&quot;sentence_id&quot;</span>),</span>
+<span id="cb19-5"><a href="#cb19-5" tabindex="-1"></a>  <span class="at">include_spans =</span> <span class="cn">FALSE</span></span>
+<span id="cb19-6"><a href="#cb19-6" tabindex="-1"></a>) <span class="sc">|&gt;</span> <span class="fu">nlp_index_tokens</span>()</span>
+<span id="cb19-7"><a href="#cb19-7" tabindex="-1"></a></span>
+<span id="cb19-8"><a href="#cb19-8" tabindex="-1"></a>bm25 <span class="ot">&lt;-</span> <span class="fu">search_index</span>(idx, <span class="st">&quot;cardiotoxicity heart failure&quot;</span>, <span class="at">n =</span> <span class="dv">5</span>)</span>
+<span id="cb19-9"><a href="#cb19-9" tabindex="-1"></a><span class="fu">kable</span>(bm25)</span></code></pre></div>
+          <table>
+          <thead>
+          <tr class="header">
+          <th align="left">query</th>
+          <th align="left">method</th>
+          <th align="right">score</th>
+          <th align="left">uid</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">cardiotoxicity heart failure</td>
+          <td align="left">bm25</td>
+          <td align="right">8.97</td>
+          <td align="left">1.15.7</td>
+          </tr>
+          <tr class="even">
+          <td align="left">cardiotoxicity heart failure</td>
+          <td align="left">bm25</td>
+          <td align="right">7.71</td>
+          <td align="left">1.8.3</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">cardiotoxicity heart failure</td>
+          <td align="left">bm25</td>
+          <td align="right">7.46</td>
+          <td align="left">1.7.1</td>
+          </tr>
+          <tr class="even">
+          <td align="left">cardiotoxicity heart failure</td>
+          <td align="left">bm25</td>
+          <td align="right">3.86</td>
+          <td align="left">1.15.4</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">cardiotoxicity heart failure</td>
+          <td align="left">bm25</td>
+          <td align="right">3.48</td>
+          <td align="left">1.24.5</td>
+          </tr>
+          </tbody>
+          </table>
+          <div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" tabindex="-1"></a><span class="co"># Regex KWIC search</span></span>
+<span id="cb20-2"><a href="#cb20-2" tabindex="-1"></a>kwic <span class="ot">&lt;-</span> <span class="fu">search_regex</span>(</span>
+<span id="cb20-3"><a href="#cb20-3" tabindex="-1"></a>  sentences,</span>
+<span id="cb20-4"><a href="#cb20-4" tabindex="-1"></a>  <span class="st">&quot;cardiotoxicity&quot;</span>,</span>
+<span id="cb20-5"><a href="#cb20-5" tabindex="-1"></a>  <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;doc_id&quot;</span>, <span class="st">&quot;node_id&quot;</span>, <span class="st">&quot;sentence_id&quot;</span>)</span>
+<span id="cb20-6"><a href="#cb20-6" tabindex="-1"></a>)</span>
+<span id="cb20-7"><a href="#cb20-7" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(<span class="fu">data.frame</span>(</span>
+<span id="cb20-8"><a href="#cb20-8" tabindex="-1"></a>  <span class="at">id =</span> kwic<span class="sc">$</span>id,</span>
+<span id="cb20-9"><a href="#cb20-9" tabindex="-1"></a>  <span class="at">pattern =</span> kwic<span class="sc">$</span>pattern,</span>
+<span id="cb20-10"><a href="#cb20-10" tabindex="-1"></a>  <span class="at">text =</span> <span class="fu">clip</span>(kwic<span class="sc">$</span>text, <span class="dv">85</span>),</span>
+<span id="cb20-11"><a href="#cb20-11" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb20-12"><a href="#cb20-12" tabindex="-1"></a>), <span class="dv">5</span>))</span></code></pre></div>
+          <table>
+          <colgroup>
+          <col width="6%" />
+          <col width="13%" />
+          <col width="79%" />
+          </colgroup>
+          <thead>
+          <tr class="header">
+          <th align="left">id</th>
+          <th align="left">pattern</th>
+          <th align="left">text</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">1.8.5</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">The d ug dex azoxa e, which is a i o chela o
+          , may be used o dec ease he isk of…</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.15.4</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">Like Doxil, he liposomal e capsula io of he
+          doxo ubici limi s he <b>ca dio oxic…</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1.15.5</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">I heo y, by limi i g he <b>ca dio oxici y</b>
+          of doxo ubici h ough liposomal e …</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.15.7</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">Though co cu e combi a io of as uzumab a d
+          doxo ubici i cli ical s udies fou d …</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1.24.5</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">I also showed a highe he apeu ic i dex, ye he
+          <b>ca dio oxici y</b> emai ed.[5…</td>
+          </tr>
+          </tbody>
+          </table>
+          <div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" tabindex="-1"></a><span class="co"># Exact phrase / dictionary search</span></span>
+<span id="cb21-2"><a href="#cb21-2" tabindex="-1"></a>hits <span class="ot">&lt;-</span> <span class="fu">search_dict</span>(</span>
+<span id="cb21-3"><a href="#cb21-3" tabindex="-1"></a>  sentences,</span>
+<span id="cb21-4"><a href="#cb21-4" tabindex="-1"></a>  <span class="at">by =</span> <span class="fu">c</span>(<span class="st">&quot;doc_id&quot;</span>, <span class="st">&quot;node_id&quot;</span>, <span class="st">&quot;sentence_id&quot;</span>),</span>
+<span id="cb21-5"><a href="#cb21-5" tabindex="-1"></a>  <span class="at">terms =</span> <span class="fu">c</span>(<span class="st">&quot;breast cancer&quot;</span>, <span class="st">&quot;cardiotoxicity&quot;</span>, <span class="st">&quot;bone marrow&quot;</span>)</span>
+<span id="cb21-6"><a href="#cb21-6" tabindex="-1"></a>)</span>
+<span id="cb21-7"><a href="#cb21-7" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">head</span>(hits, <span class="dv">6</span>))</span></code></pre></div>
+          <table>
+          <thead>
+          <tr class="header">
+          <th align="left">id</th>
+          <th align="right">start</th>
+          <th align="right">end</th>
+          <th align="right">n</th>
+          <th align="left">ngram</th>
+          <th align="left">term</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">1.1.2</td>
+          <td align="right">15</td>
+          <td align="right">27</td>
+          <td align="right">2</td>
+          <td align="left">breast cancer</td>
+          <td align="left">breast cancer</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.15.1</td>
+          <td align="right">135</td>
+          <td align="right">147</td>
+          <td align="right">2</td>
+          <td align="left">breast cancer</td>
+          <td align="left">breast cancer</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1.15.4</td>
+          <td align="right">71</td>
+          <td align="right">84</td>
+          <td align="right">1</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">cardiotoxicity</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.15.5</td>
+          <td align="right">28</td>
+          <td align="right">41</td>
+          <td align="right">1</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">cardiotoxicity</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">1.15.7</td>
+          <td align="right">154</td>
+          <td align="right">167</td>
+          <td align="right">1</td>
+          <td align="left">cardiotoxicity</td>
+          <td align="left">cardiotoxicity</td>
+          </tr>
+          <tr class="even">
+          <td align="left">1.2.1</td>
+          <td align="right">40</td>
+          <td align="right">50</td>
+          <td align="right">2</td>
+          <td align="left">bone marrow</td>
+          <td align="left">bone marrow</td>
+          </tr>
+          </tbody>
+          </table>
+          <div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" tabindex="-1"></a><span class="co"># Cosine similarity search over embeddings</span></span>
+<span id="cb22-2"><a href="#cb22-2" tabindex="-1"></a>emb <span class="ot">&lt;-</span> <span class="fu">matrix</span>(</span>
+<span id="cb22-3"><a href="#cb22-3" tabindex="-1"></a>  <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>, <span class="fl">0.9</span>, <span class="fl">0.1</span>, <span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb22-4"><a href="#cb22-4" tabindex="-1"></a>  <span class="at">nrow =</span> <span class="dv">3</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb22-5"><a href="#cb22-5" tabindex="-1"></a>  <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">&quot;doc_1&quot;</span>, <span class="st">&quot;doc_2&quot;</span>, <span class="st">&quot;doc_3&quot;</span>), <span class="cn">NULL</span>)</span>
+<span id="cb22-6"><a href="#cb22-6" tabindex="-1"></a>)</span>
+<span id="cb22-7"><a href="#cb22-7" tabindex="-1"></a><span class="fu">kable</span>(<span class="fu">search_vector</span>(emb, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>), <span class="at">n =</span> <span class="dv">3</span>))</span></code></pre></div>
+          <table>
+          <thead>
+          <tr class="header">
+          <th align="left">query</th>
+          <th align="left">method</th>
+          <th align="right">score</th>
+          <th align="left">uid</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr class="odd">
+          <td align="left">query</td>
+          <td align="left">cosine</td>
+          <td align="right">1.000</td>
+          <td align="left">doc_1</td>
+          </tr>
+          <tr class="even">
+          <td align="left">query</td>
+          <td align="left">cosine</td>
+          <td align="right">0.994</td>
+          <td align="left">doc_2</td>
+          </tr>
+          <tr class="odd">
+          <td align="left">query</td>
+          <td align="left">cosine</td>
+          <td align="right">0.000</td>
+          <td align="left">doc_3</td>
+          </tr>
+          </tbody>
+          </table>
+          </div>
+        </div>
+      </article>
+          </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Jason Timm</p>
+    </div>
+  </footer>
+</body>
+</html>
