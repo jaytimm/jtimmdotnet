@@ -23,6 +23,18 @@ clip <- function(x, n = 80L) {
   x <- gsub("[[:space:]]+", " ", as.character(x))
   ifelse(nchar(x) > n, paste0(substr(x, 1L, n - 1L), "\u2026"), x)
 }
+
+hot_link <- function(x) {
+  x <- as.character(x)
+  sprintf(
+    '<a href="%s" target="_blank" rel="noopener">%s</a>',
+    htmltools::htmlEscape(x), htmltools::htmlEscape(x)
+  )
+}
+
+render_markup <- function(x) {
+  vapply(as.character(x), commonmark::markdown_html, character(1))
+}
 ```
 
 <div class="pkg-nav">
@@ -57,16 +69,16 @@ DT::datatable(head(data.frame(
 ), 20), rownames = FALSE, filter = "top", options = list(pageLength = 10, scrollX = TRUE))
 ```
 
-```{r fetch-wiki}
+```{r fetch-wiki, results='asis'}
 wiki_urls <- fetch_wiki_urls("January 6 United States Capitol attack", limit = 5)
-cat(paste(wiki_urls, collapse = "\n"))
+cat(paste(hot_link(wiki_urls), collapse = "<br>"))
 
 wiki_refs <- fetch_wiki_refs("https://en.wikipedia.org/wiki/January_6_United_States_Capitol_attack", n = 20)
 DT::datatable(head(data.frame(
   ref_id = wiki_refs$ref_id,
-  ref_url = clip(wiki_refs$ref_url, 90),
+  ref_url = hot_link(clip(wiki_refs$ref_url, 90)),
   stringsAsFactors = FALSE
-), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ## 2. Read: web articles
@@ -78,16 +90,17 @@ article <- read_urls(
   exclude_wiki_refs = TRUE
 )
 
-DT::datatable(article$meta, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+article$meta$url <- hot_link(article$meta$url)
+DT::datatable(article$meta, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 nrow(article$text)
 DT::datatable(head(data.frame(
   doc_id = article$text$doc_id,
   node_id = article$text$node_id,
   heading = clip(article$text$parent_heading, 45),
-  text = clip(article$text$text, 280),
+  text = render_markup(clip(article$text$text, 280)),
   stringsAsFactors = FALSE
-), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ## 3. Process: sentences, tokens, chunks, and abbreviations
@@ -101,9 +114,9 @@ DT::datatable(head(data.frame(
   doc_id = sentences$doc_id,
   node_id = sentences$node_id,
   sentence_id = sentences$sentence_id,
-  text = clip(sentences$text, 280),
+  text = render_markup(clip(sentences$text, 280)),
   stringsAsFactors = FALSE
-), 30), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+), 30), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 tokens <- nlp_tokenize_text(
   sentences,
@@ -124,9 +137,9 @@ chunks <- nlp_roll_chunks(
 nrow(chunks)
 DT::datatable(head(data.frame(
   uid = chunks$uid,
-  text = clip(chunks$text, 320),
+  text = render_markup(clip(chunks$text, 320)),
   stringsAsFactors = FALSE
-), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 Extract in-text parenthetical and taxonomic abbreviation definitions with `util_find_abbreviations()`.
@@ -155,7 +168,7 @@ bm25_text <- merge(
   all.x = TRUE,
   sort = FALSE
 )
-bm25_text$text <- clip(bm25_text$text, 320)
+bm25_text$text <- render_markup(clip(bm25_text$text, 320))
 DT::datatable(bm25_text, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 # Regex KWIC search
@@ -167,9 +180,9 @@ kwic <- search_regex(
 DT::datatable(head(data.frame(
   id = kwic$id,
   pattern = kwic$pattern,
-  text = clip(kwic$text, 280),
+  text = render_markup(clip(kwic$text, 280)),
   stringsAsFactors = FALSE
-), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 # Exact phrase / dictionary search
 hits <- search_dict(
@@ -203,6 +216,6 @@ semantic_text <- merge(
   all.x = TRUE,
   sort = FALSE
 )
-semantic_text$text <- clip(semantic_text$text, 320)
+semantic_text$text <- render_markup(clip(semantic_text$text, 320))
 DT::datatable(semantic_text, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
