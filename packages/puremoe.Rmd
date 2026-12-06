@@ -244,8 +244,8 @@ if (nrow(annotations) && "type" %in% names(annotations)) {
   mesh_terms <- annotations[type == "MeSH"]
   if (nrow(mesh_terms)) {
     keyness <- mesh_keyness(mesh_terms)
-    keyness_view <- head(keyness[, c("DescriptorUI", "DescriptorName", "corpus_count", "direction", "log_odds", "z")], 50)
-    keyness_view[, c("log_odds", "z") := lapply(.SD, round, 3), .SDcols = c("log_odds", "z")]
+    keyness_view <- head(keyness[, c("DescriptorUI", "DescriptorName", "corpus_count", "log_odds", "z")], 50)
+    keyness_view[, c("log_odds", "z") := lapply(.SD, round, 1), .SDcols = c("log_odds", "z")]
     DT::datatable(keyness_view, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
   }
 }
