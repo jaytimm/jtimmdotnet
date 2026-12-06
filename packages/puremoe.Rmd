@@ -36,7 +36,7 @@ clip <- function(x, n = 80L) {
   </span>
 </div>
 
-`puremoe` is a PMID-centered R interface to PubMed and the surrounding NIH/NLM literature stack. This page re-runs weekly against a live political-ideology literature corpus using the CRAN release so silent upstream changes show up directly in the output.
+`puremoe` is a PMID-centered R interface to PubMed and the surrounding NIH/NLM literature stack. This page re-runs weekly against a live ethnobotany literature corpus using the CRAN release so silent upstream changes show up directly in the output.
 
 ```{r libs}
 library(puremoe)
@@ -48,10 +48,10 @@ endpoint_info()
 ## 1. Search PubMed
 
 ```{r pubmed-search}
-search_query <- '"political ideology"[Title/Abstract] OR "ideological polarization"[Title/Abstract]'
+search_query <- 'Ethnobotany[MeSH Terms] OR ethnobotany[Title/Abstract]'
 search_pmids <- search_pubmed(
   search_query,
-  retmax = 100
+  retmax = 9999
 )
 length(search_pmids)
 
