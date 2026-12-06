@@ -36,7 +36,7 @@ clip <- function(x, n = 80L) {
   </span>
 </div>
 
-`textpress` builds and searches web text corpora using plain data frames across four steps: **Fetch**, **Read**, **Process**, and **Search**. This page follows a political-news thread from live RSS headlines into linked political reading and search examples. It re-runs weekly against live RSS and Wikipedia endpoints using the CRAN release.
+`textpress` builds and searches web text corpora using plain data frames across four steps: **Fetch**, **Read**, **Process**, and **Search**. This page follows a January 6 / Capitol political-news thread from live RSS headlines into linked political reading and search examples. It re-runs weekly against live RSS and Wikipedia endpoints using the CRAN release.
 
 ```{r libs}
 library(textpress)
@@ -58,13 +58,13 @@ DT::datatable(head(data.frame(
 ```
 
 ```{r fetch-wiki}
-wiki_urls <- fetch_wiki_urls("United States Congress", limit = 5)
-DT::datatable(data.frame(url = wiki_urls, stringsAsFactors = FALSE), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+wiki_urls <- fetch_wiki_urls("January 6 United States Capitol attack", limit = 5)
+cat(paste(wiki_urls, collapse = "\n"))
 
-wiki_refs <- fetch_wiki_refs("https://en.wikipedia.org/wiki/United_States_Congress", n = 20)
+wiki_refs <- fetch_wiki_refs("https://en.wikipedia.org/wiki/January_6_United_States_Capitol_attack", n = 20)
 DT::datatable(head(data.frame(
   ref_id = wiki_refs$ref_id,
-  ref_url = wiki_refs$ref_url,
+  ref_url = clip(wiki_refs$ref_url, 90),
   stringsAsFactors = FALSE
 ), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
@@ -73,7 +73,7 @@ DT::datatable(head(data.frame(
 
 ```{r read-urls}
 article <- read_urls(
-  "https://en.wikipedia.org/wiki/United_States_Congress",
+  "https://en.wikipedia.org/wiki/January_6_United_States_Capitol_attack",
   cores = 1,
   exclude_wiki_refs = TRUE
 )
@@ -84,8 +84,8 @@ nrow(article$text)
 DT::datatable(head(data.frame(
   doc_id = article$text$doc_id,
   node_id = article$text$node_id,
-  heading = article$text$parent_heading,
-  text = article$text$text,
+  heading = clip(article$text$parent_heading, 45),
+  text = clip(article$text$text, 280),
   stringsAsFactors = FALSE
 ), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
@@ -97,9 +97,16 @@ Run the local NLP pipeline directly over the fetched Wikipedia article.
 ```{r process}
 sentences <- nlp_split_sentences(article$text, by = c("doc_id", "node_id"))
 nrow(sentences)
+DT::datatable(head(data.frame(
+  doc_id = sentences$doc_id,
+  node_id = sentences$node_id,
+  sentence_id = sentences$sentence_id,
+  text = clip(sentences$text, 280),
+  stringsAsFactors = FALSE
+), 30), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 tokens <- nlp_tokenize_text(
-  head(sentences, 3),
+  sentences,
   by = c("doc_id", "node_id", "sentence_id"),
   include_spans = TRUE,
   method = "biber"
@@ -117,7 +124,7 @@ chunks <- nlp_roll_chunks(
 nrow(chunks)
 DT::datatable(head(data.frame(
   uid = chunks$uid,
-  text = chunks$text,
+  text = clip(chunks$text, 320),
   stringsAsFactors = FALSE
 ), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
@@ -139,19 +146,19 @@ idx <- nlp_tokenize_text(
   include_spans = FALSE
 ) |> nlp_index_tokens()
 
-bm25 <- search_index(idx, "congress legislation senate", n = 10)
+bm25 <- search_index(idx, "January 6", n = 10)
 DT::datatable(bm25, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 # Regex KWIC search
 kwic <- search_regex(
   sentences,
-  "congress|legislation|senate|house",
+  "January 6",
   by = c("doc_id", "node_id", "sentence_id")
 )
 DT::datatable(head(data.frame(
   id = kwic$id,
   pattern = kwic$pattern,
-  text = kwic$text,
+  text = clip(kwic$text, 280),
   stringsAsFactors = FALSE
 ), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
@@ -159,7 +166,7 @@ DT::datatable(head(data.frame(
 hits <- search_dict(
   sentences,
   by = c("doc_id", "node_id", "sentence_id"),
-  terms = c("congress", "legislation", "senate", "house", "election")
+  terms = c("January 6")
 )
 DT::datatable(head(hits, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 

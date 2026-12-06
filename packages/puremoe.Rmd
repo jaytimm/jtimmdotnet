@@ -126,19 +126,38 @@ icites <- get_records(
   icite_timeout = 30
 )
 
-DT::datatable(icites[, c(
+icite_summary <- data.frame(
+  metric = c(
+    "PMIDs queried", "PMIDs with citations", "Total citations",
+    "PMIDs with RCR", "PMIDs with NIH percentile"
+  ),
+  value = c(
+    nrow(icites),
+    sum(icites$citation_count > 0, na.rm = TRUE),
+    sum(icites$citation_count, na.rm = TRUE),
+    sum(!is.na(icites$relative_citation_ratio)),
+    sum(!is.na(icites$nih_percentile))
+  )
+)
+DT::datatable(icite_summary, rownames = FALSE, options = list(dom = "t"))
+
+icite_view <- icites[, c(
   "pmid", "citation_count", "relative_citation_ratio",
   "nih_percentile", "is_research_article", "is_clinical"
- )], rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+)]
+icite_view <- icite_view[order(-ifelse(is.na(icite_view$citation_count), 0, icite_view$citation_count)), ]
+icite_view <- icite_view[icite_view$citation_count > 0, ]
+DT::datatable(head(icite_view, 25), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 Expand a corpus from citation links with `citation_snowball()` and build the in-corpus citation graph with `citation_network()`.
 
 ```{r citation-analysis}
-snowball <- citation_snowball(icites, direction = "both", min_links = 2)
+snowball <- citation_snowball(icites, direction = "both", min_links = 1)
 cnet <- citation_network(icites)
 
-DT::datatable(head(snowball, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+linked <- snowball[!snowball$seed & !is.na(snowball$link_count), ]
+DT::datatable(head(linked[order(-linked$link_count, -linked$cited_links, -linked$citing_links), ], 25), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
 ```
 
@@ -160,6 +179,20 @@ Anchor entities and relations to sentences with `pubtator_context()`, count enti
 
 ```{r pubtator-analysis}
 ctx <- pubtator_context(pt)
+
+context_view <- merge(
+  ctx$entities[, c("pmid", "tiab", "sentence_id", "text", "type", "identifier")],
+  ctx$sentences[, c("pmid", "tiab", "sentence_id", "sentence")],
+  by = c("pmid", "tiab", "sentence_id"),
+  all.x = TRUE
+)
+context_view$sentence <- clip(context_view$sentence, 280)
+DT::datatable(
+  head(context_view[, c("pmid", "tiab", "sentence_id", "text", "type", "identifier", "sentence")], 30),
+  rownames = FALSE,
+  options = list(pageLength = 10, scrollX = TRUE)
+)
+
 cooc <- pubtator_cooccurrence(ctx, window = 1, by = "entity")
 pnet <- pubtator_network(ctx)
 
