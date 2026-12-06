@@ -34,6 +34,7 @@ jobs:
             rmarkdown
             knitr
             data.table
+            DT
 
       - name: Render puremoe and textpress vignettes
         run: |
@@ -42,6 +43,13 @@ jobs:
             rmarkdown::render("packages/puremoe.Rmd", output_dir = "packages")
             rmarkdown::render("packages/textpress.Rmd", output_dir = "packages")
           '
+
+      - name: Fail before publishing if any chunk errored
+        run: |
+          if grep -Eq '#&gt; Error|<div class="error">' packages/puremoe.html packages/textpress.html; then
+            echo "One or more vignette chunks raised an error."
+            exit 1
+          fi
 
       - name: Commit and push updated package pages
         run: |
@@ -52,11 +60,4 @@ jobs:
             git commit -m "Update package vignettes ($(date -u +%Y-%m-%d))"
             git pull --rebase
             git push
-          fi
-
-      - name: Fail job if any chunk errored
-        run: |
-          if grep -q "#&gt; Error" packages/puremoe.html packages/textpress.html; then
-            echo "One or more vignette chunks raised an error."
-            exit 1
           fi

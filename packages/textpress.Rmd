@@ -36,11 +36,11 @@ clip <- function(x, n = 80L) {
   </span>
 </div>
 
-`textpress` builds and searches web text corpora using plain data frames across four steps: **Fetch**, **Read**, **Process**, and **Search**. This page re-runs weekly against live RSS and Wikipedia endpoints using the CRAN release.
+`textpress` builds and searches web text corpora using plain data frames across four steps: **Fetch**, **Read**, **Process**, and **Search**. This page follows a political-news thread from live RSS headlines into linked political reading and search examples. It re-runs weekly against live RSS and Wikipedia endpoints using the CRAN release.
 
 ```{r libs}
 library(textpress)
-library(knitr)
+library(DT)
 ```
 
 ## 1. Fetch: RSS feeds and Wikipedia
@@ -49,45 +49,45 @@ library(knitr)
 rss <- fetch_rss("https://rss.politico.com/congress.xml", cores = 1)
 
 dim(rss)
-kable(head(data.frame(
+DT::datatable(head(data.frame(
   source = rss$source,
   published_at = as.character(rss$published_at),
-  title = clip(rss$title, 70),
+  title = rss$title,
   stringsAsFactors = FALSE
-), 5))
+), 20), rownames = FALSE, filter = "top", options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ```{r fetch-wiki}
-wiki_urls <- fetch_wiki_urls("Doxorubicin", limit = 3)
-wiki_urls
+wiki_urls <- fetch_wiki_urls("United States Congress", limit = 5)
+DT::datatable(data.frame(url = wiki_urls, stringsAsFactors = FALSE), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
-wiki_refs <- fetch_wiki_refs("https://en.wikipedia.org/wiki/Doxorubicin", n = 10)
-kable(head(data.frame(
+wiki_refs <- fetch_wiki_refs("https://en.wikipedia.org/wiki/United_States_Congress", n = 20)
+DT::datatable(head(data.frame(
   ref_id = wiki_refs$ref_id,
-  ref_url = clip(wiki_refs$ref_url, 80),
+  ref_url = wiki_refs$ref_url,
   stringsAsFactors = FALSE
-), 5))
+), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ## 2. Read: web articles
 
 ```{r read-urls}
 article <- read_urls(
-  "https://en.wikipedia.org/wiki/Doxorubicin",
+  "https://en.wikipedia.org/wiki/United_States_Congress",
   cores = 1,
   exclude_wiki_refs = TRUE
 )
 
-kable(article$meta)
+DT::datatable(article$meta, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 nrow(article$text)
-kable(head(data.frame(
+DT::datatable(head(data.frame(
   doc_id = article$text$doc_id,
   node_id = article$text$node_id,
-  heading = clip(article$text$parent_heading, 30),
-  text = clip(article$text$text, 85),
+  heading = article$text$parent_heading,
+  text = article$text$text,
   stringsAsFactors = FALSE
-), 5))
+), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ## 3. Process: sentences, tokens, chunks, and abbreviations
@@ -105,7 +105,7 @@ tokens <- nlp_tokenize_text(
   method = "biber"
 ) |> nlp_cast_tokens()
 
-kable(head(tokens, 8))
+DT::datatable(head(tokens, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 chunks <- nlp_roll_chunks(
   sentences,
@@ -115,18 +115,18 @@ chunks <- nlp_roll_chunks(
 )
 
 nrow(chunks)
-kable(head(data.frame(
+DT::datatable(head(data.frame(
   uid = chunks$uid,
-  text = clip(chunks$text, 95),
+  text = chunks$text,
   stringsAsFactors = FALSE
-), 3))
+), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 Extract in-text parenthetical and taxonomic abbreviation definitions with `util_find_abbreviations()`.
 
 ```{r abbreviations}
 abbr <- util_find_abbreviations(article$text, by = "doc_id")
-kable(head(abbr, 8))
+DT::datatable(head(abbr, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ## 4. Search: BM25, regex, dictionary, and vector
@@ -139,29 +139,29 @@ idx <- nlp_tokenize_text(
   include_spans = FALSE
 ) |> nlp_index_tokens()
 
-bm25 <- search_index(idx, "cardiotoxicity heart failure", n = 5)
-kable(bm25)
+bm25 <- search_index(idx, "congress legislation senate", n = 10)
+DT::datatable(bm25, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 # Regex KWIC search
 kwic <- search_regex(
   sentences,
-  "cardiotoxicity",
+  "congress|legislation|senate|house",
   by = c("doc_id", "node_id", "sentence_id")
 )
-kable(head(data.frame(
+DT::datatable(head(data.frame(
   id = kwic$id,
   pattern = kwic$pattern,
-  text = clip(kwic$text, 85),
+  text = kwic$text,
   stringsAsFactors = FALSE
-), 5))
+), 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 # Exact phrase / dictionary search
 hits <- search_dict(
   sentences,
   by = c("doc_id", "node_id", "sentence_id"),
-  terms = c("breast cancer", "cardiotoxicity", "bone marrow")
+  terms = c("congress", "legislation", "senate", "house", "election")
 )
-kable(head(hits, 6))
+DT::datatable(head(hits, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 # Cosine similarity search over embeddings
 emb <- matrix(
@@ -169,5 +169,5 @@ emb <- matrix(
   nrow = 3, byrow = TRUE,
   dimnames = list(c("doc_1", "doc_2", "doc_3"), NULL)
 )
-kable(search_vector(emb, c(1, 0), n = 3))
+DT::datatable(search_vector(emb, c(1, 0), n = 3), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```

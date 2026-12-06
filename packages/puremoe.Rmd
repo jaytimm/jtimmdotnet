@@ -40,7 +40,7 @@ clip <- function(x, n = 80L) {
 
 ```{r libs}
 library(puremoe)
-library(knitr)
+library(DT)
 
 endpoint_info()
 ```
@@ -48,13 +48,31 @@ endpoint_info()
 ## 1. Search PubMed
 
 ```{r pubmed-search}
-pmids <- search_pubmed(
-  '"doxorubicin"[Title/Abstract] AND "cardiotoxicity"[Title/Abstract]',
+search_query <- '"machine learning"[Title/Abstract] AND cancer[Title/Abstract]'
+search_pmids <- search_pubmed(
+  search_query,
   retmax = 20
 )
 
-length(pmids)
-head(pmids, 10)
+search_abstracts <- get_records(
+  search_pmids,
+  endpoint = "pubmed_abstracts",
+  cores = 1,
+  sleep = 0.1
+)
+
+DT::datatable(
+  data.frame(
+    pmid = search_abstracts$pmid,
+    year = search_abstracts$year,
+    journal = search_abstracts$journal,
+    title = search_abstracts$articletitle,
+    stringsAsFactors = FALSE
+  ),
+  rownames = FALSE,
+  filter = "top",
+  options = list(pageLength = 10, scrollX = TRUE)
+)
 ```
 
 ## 2. PubMed abstracts and affiliations
@@ -72,13 +90,13 @@ abstracts <- get_records(
 )
 
 names(abstracts)
-kable(data.frame(
+DT::datatable(data.frame(
   pmid = abstracts$pmid,
   year = abstracts$year,
-  journal = clip(abstracts$journal, 35),
-  title = clip(abstracts$articletitle, 75),
+  journal = abstracts$journal,
+  title = abstracts$articletitle,
   stringsAsFactors = FALSE
-))
+), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
 ```
 
 ```{r pubmed-affiliations}
@@ -90,12 +108,12 @@ affiliations <- get_records(
 )
 
 nrow(affiliations)
-kable(head(data.frame(
+DT::datatable(head(data.frame(
   pmid = affiliations$pmid,
   Author = affiliations$Author,
-  Affiliation = clip(affiliations$Affiliation, 80),
+  Affiliation = affiliations$Affiliation,
   stringsAsFactors = FALSE
-), 5))
+), 10), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
 ```
 
 ## 3. NIH iCite and citation networks
@@ -109,10 +127,10 @@ icites <- get_records(
   icite_timeout = 30
 )
 
-kable(icites[, c(
+DT::datatable(icites[, c(
   "pmid", "citation_count", "relative_citation_ratio",
   "nih_percentile", "is_research_article", "is_clinical"
-)])
+ )], rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 Expand a corpus from citation links with `citation_snowball()` and build the in-corpus citation graph with `citation_network()`.
@@ -121,7 +139,7 @@ Expand a corpus from citation links with `citation_snowball()` and build the in-
 snowball <- citation_snowball(icites, direction = "both", min_links = 2)
 cnet <- citation_network(icites)
 
-kable(head(snowball, 6))
+DT::datatable(head(snowball, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
 ```
 
@@ -136,7 +154,7 @@ pt <- get_records(
 )
 
 c(entities = nrow(pt$entities), relations = nrow(pt$relations))
-kable(head(pt$entities[, c("pmid", "text", "type", "identifier", "tiab", "start", "end")], 8))
+DT::datatable(head(pt$entities[, c("pmid", "text", "type", "identifier", "tiab", "start", "end")], 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 Anchor entities and relations to sentences with `pubtator_context()`, count entity co-mentions with `pubtator_cooccurrence()`, and build relation networks with `pubtator_network()`.
@@ -146,7 +164,7 @@ ctx <- pubtator_context(pt)
 cooc <- pubtator_cooccurrence(ctx, window = 1, by = "entity")
 pnet <- pubtator_network(ctx)
 
-kable(head(cooc[, c("type_x", "text_x", "type_y", "text_y", "n", "n_pmids")], 6))
+DT::datatable(head(cooc[, c("type_x", "text_x", "type_y", "text_y", "n", "n_pmids")], 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 list(nodes = nrow(pnet$nodes), edges = nrow(pnet$edges))
 ```
 
@@ -156,15 +174,15 @@ list(nodes = nrow(pnet$nodes), edges = nrow(pnet$edges))
 oa_pmids <- c("11250746", "11573492")
 
 pmc_ids <- pmid_to_pmc(oa_pmids, sleep = 0.1)
-kable(pmc_ids)
+DT::datatable(pmc_ids, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 oa_urls <- pmid_to_ftp(oa_pmids, sleep = 0.1)
-kable(data.frame(
+DT::datatable(data.frame(
   pmid = oa_urls$pmid,
   pmcid = oa_urls$pmcid,
-  url = clip(oa_urls$url, 65),
+  url = oa_urls$url,
   stringsAsFactors = FALSE
-))
+), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 fulltext <- get_records(
   oa_urls$url[[1]],
@@ -174,12 +192,12 @@ fulltext <- get_records(
 )
 
 nrow(fulltext)
-kable(head(data.frame(
+DT::datatable(head(data.frame(
   pmid = fulltext$pmid,
   section = fulltext$section,
-  text = clip(fulltext$text, 90),
+  text = fulltext$text,
   stringsAsFactors = FALSE
-), 5))
+), 10), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
 ```
 
 ## 6. MeSH trees and keyness
@@ -187,14 +205,14 @@ kable(head(data.frame(
 ```{r mesh}
 mesh_trees <- data_mesh_trees()
 dim(mesh_trees)
-kable(head(mesh_trees, 5))
+DT::datatable(head(mesh_trees, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 
 annotations <- data.table::rbindlist(abstracts$annotations, fill = TRUE)
 if (nrow(annotations) && "type" %in% names(annotations)) {
   mesh_terms <- annotations[type == "MeSH"]
   if (nrow(mesh_terms)) {
     keyness <- mesh_keyness(mesh_terms)
-    kable(head(keyness[, c("DescriptorUI", "DescriptorName", "corpus_count", "direction", "log_odds", "z")], 6))
+    DT::datatable(head(keyness[, c("DescriptorUI", "DescriptorName", "corpus_count", "direction", "log_odds", "z")], 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
   }
 }
 ```
