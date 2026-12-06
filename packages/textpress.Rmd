@@ -151,6 +151,8 @@ DT::datatable(head(abbr, 20), rownames = FALSE, options = list(pageLength = 10, 
 
 ## 4. Search: BM25, regex, dictionary, and vector
 
+### BM25 retrieval
+
 ```{r search}
 # BM25 and semantic retrieval over the actual chunks
 idx <- nlp_tokenize_text(
@@ -159,7 +161,7 @@ idx <- nlp_tokenize_text(
   include_spans = FALSE
 ) |> nlp_index_tokens(stem = TRUE)
 
-query_text <- "election certification"
+query_text <- "How was the election certification challenged?"
 bm25 <- search_index(idx, query_text, n = 10, stem = TRUE)
 bm25_text <- merge(
   bm25,
@@ -170,6 +172,11 @@ bm25_text <- merge(
 )
 bm25_text$text <- render_markup(clip(bm25_text$text, 320))
 DT::datatable(bm25_text, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
+### Regex / KWIC retrieval
+
+```{r regex-search}
 
 # Regex KWIC search
 kwic <- search_regex(
@@ -183,14 +190,24 @@ DT::datatable(head(data.frame(
   text = render_markup(clip(kwic$text, 280)),
   stringsAsFactors = FALSE
 ), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
+### Named-group dictionary retrieval
+
+```{r dictionary-search}
 
 # Exact phrase / dictionary search
 hits <- search_dict(
   sentences,
   by = c("doc_id", "node_id", "sentence_id"),
-  terms = c("January 6")
+  terms = c("Proud Boys", "Oath Keepers", "Three Percenters", "Boogaloo Bois")
 )
 DT::datatable(head(hits, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
+### Semantic retrieval
+
+```{r semantic-search}
 
 # Real embedding-based semantic search over the same chunks
 embedding_base_url <- Sys.getenv(
