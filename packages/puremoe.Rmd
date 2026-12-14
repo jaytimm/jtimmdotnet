@@ -147,6 +147,31 @@ DT::datatable(head(cnet$edges, 25), rownames = FALSE, options = list(pageLength 
 list(nodes = nrow(cnet$nodes), edges = nrow(cnet$edges))
 ```
 
+### Citation snowballing
+
+`citation_snowball()` expands a seed corpus one hop along iCite citation links without any additional API calls. Each non-seed candidate carries an audit trail (`cited_links`, `citing_links`, and total `link_count`) showing how many seed papers connect to it.
+
+```{r citation-snowball}
+snowball <- citation_snowball(
+  icites,
+  direction = "both",
+  min_links = 2L,
+  max_nodes = nrow(icites) + 500L
+)
+
+candidates <- snowball[!snowball$seed, ]
+candidates <- candidates[order(-candidates$link_count, -candidates$cited_links), ]
+
+backward <- citation_snowball(icites, direction = "cited", min_links = 2L, max_nodes = nrow(icites) + 500L)
+forward <- citation_snowball(icites, direction = "citing", min_links = 2L, max_nodes = nrow(icites) + 500L)
+data.frame(
+  direction = c("both", "cited (foundational)", "citing (downstream)"),
+  n_candidates = c(sum(!snowball$seed), sum(!backward$seed), sum(!forward$seed))
+)
+
+DT::datatable(head(candidates, 25), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
 ## PubTator3 entities, relations, and sentence context
 
 ### Entity and relation extraction
@@ -191,6 +216,19 @@ DT::datatable(head(cooc[, c("type_x", "text_x", "type_y", "text_y", "n", "n_pmid
 list(nodes = nrow(pnet$nodes), edges = nrow(pnet$edges))
 ```
 
+### Relation network edges and sentence evidence
+
+`pubtator_network()` aggregates typed relations into directed `edges` and keeps a lean `evidence` table anchored back to the supporting sentences.
+
+```{r pubtator-network-evidence}
+DT::datatable(head(pnet$edges, 25), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+
+ev <- as.data.frame(pnet$evidence)
+ev <- ev[ev$same_sentence %in% TRUE & !is.na(ev$sentence), c("from", "to", "relation_type", "pmid", "sentence")]
+ev$sentence <- clip(ev$sentence, 260)
+DT::datatable(head(ev, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
 ## PMC ID conversion and open-access full text
 
 ### PMC identifiers and OA links
@@ -225,14 +263,28 @@ DT::datatable(head(data.frame(
 ), 10), rownames = FALSE, options = list(pageLength = 5, scrollX = TRUE))
 ```
 
-## MeSH trees and keyness
+## MeSH reference tables and keyness
 
-### MeSH hierarchy
+`puremoe` provides three MeSH reference tables -- `data_mesh_thesaurus()` (descriptors, synonyms, and supplementary concepts), `data_mesh_trees()` (hierarchical paths), and the bundled `data_mesh_frequencies` baseline across all of PubMed -- which underpin `mesh_keyness()`.
+
+### MeSH thesaurus and hierarchy
 
 ```{r mesh}
+mesh_thesaurus <- data_mesh_thesaurus()
+dim(mesh_thesaurus)
+DT::datatable(head(mesh_thesaurus, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+
 mesh_trees <- data_mesh_trees()
 dim(mesh_trees)
 DT::datatable(head(mesh_trees, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
+### PubMed-wide baseline frequencies
+
+```{r mesh-frequencies}
+freq_view <- as.data.frame(head(data_mesh_frequencies, 20))
+freq_view$prop_total <- round(freq_view$prop_total, 4)
+DT::datatable(freq_view, rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
 ### Corpus keyness

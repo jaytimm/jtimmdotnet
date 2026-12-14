@@ -3,6 +3,7 @@ title: "textpress"
 date: "Consolidated vignette & live web-fetch run — Fetch, Read, Process, and Search"
 output:
   html_document:
+    number_sections: true
     theme: null
     highlight: kate
     mathjax: null
@@ -55,12 +56,22 @@ library(textpress)
 library(DT)
 ```
 
-## 1. Fetch: RSS feeds and Wikipedia
+## Fetch: RSS feeds and Wikipedia
 
-### Political RSS feed
+### Bundled RSS catalogs and political feed
+
+`textpress` ships two curated feed catalogs -- `rss_politics` (national political outlets) and `rss_local_rags` (state and local papers) -- that feed directly into `fetch_rss()`.
 
 ```{r fetch-rss}
-rss <- fetch_rss("https://rss.politico.com/congress.xml", cores = 1)
+c(rss_politics = nrow(rss_politics), rss_local_rags = nrow(rss_local_rags))
+DT::datatable(
+  head(rss_politics[, c("source", "feed", "category", "url")], 15),
+  rownames = FALSE,
+  options = list(pageLength = 5, scrollX = TRUE)
+)
+
+feed_url <- rss_politics$url[rss_politics$source == "POLITICO" & rss_politics$feed == "Congress"][1]
+rss <- fetch_rss(feed_url, cores = 1)
 
 dim(rss)
 DT::datatable(head(data.frame(
@@ -85,7 +96,7 @@ DT::datatable(head(data.frame(
 ), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
-## 2. Read: web articles
+## Read: web articles
 
 ### Article metadata
 
@@ -113,7 +124,7 @@ DT::datatable(head(data.frame(
 ), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
-## 3. Process: sentences, tokens, chunks, and abbreviations
+## Process: sentences, tokens, chunks, and abbreviations
 
 Run the local NLP pipeline directly over the fetched Wikipedia article.
 
@@ -171,7 +182,7 @@ abbr <- util_find_abbreviations(article$text, by = "doc_id")
 DT::datatable(head(abbr, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
-## 4. Search: BM25, regex, dictionary, and vector
+## Search: BM25, regex, dictionary, and vector
 
 ### BM25 retrieval
 
@@ -184,9 +195,9 @@ idx <- nlp_tokenize_text(
 ) |> nlp_index_tokens(stem = TRUE)
 
 query_text <- "How was the election certification challenged?"
-bm25 <- search_index(idx, query_text, n = 10, stem = TRUE)
+bm25 <- search_index(idx, query_text, n = 25, stem = TRUE)
 bm25_text <- merge(
-  bm25,
+  head(bm25, 10),
   chunks[, c("uid", "text")],
   by = "uid",
   all.x = TRUE,
@@ -214,7 +225,7 @@ DT::datatable(head(data.frame(
 ), 20), rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
 
-### Named-group dictionary retrieval
+### Named-group and abbreviation-aware dictionary retrieval
 
 ```{r dictionary-search}
 
@@ -225,6 +236,40 @@ hits <- search_dict(
   terms = c("Proud Boys", "Oath Keepers", "Three Percenters", "Boogaloo Bois")
 )
 DT::datatable(head(hits, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
+Stacking `util_find_abbreviations()` pairs into a dictionary lets `search_dict()` count a concept whether it is written out or abbreviated, keeping short-form matches case-sensitive (`ngram == variant`) so acronyms do not collide with common words. Bundled dictionaries (`dict_political`, `dict_generations`) work the same way.
+
+```{r abbreviation-dictionary-search}
+pairs <- abbr[abbr$method == "parenthetical", ]
+if (nrow(pairs) > 0L) {
+  pairs$concept <- tolower(pairs$long_form)
+  abbrev_dict <- unique(rbind(
+    data.frame(form = "short_form", variant = pairs$short_form, concept = pairs$concept, stringsAsFactors = FALSE),
+    data.frame(form = "long_form", variant = pairs$long_form, concept = pairs$concept, stringsAsFactors = FALSE)
+  ))
+  abbrev_dict$term <- tolower(abbrev_dict$variant)
+
+  abbr_hits <- search_dict(
+    sentences,
+    by = c("doc_id", "node_id", "sentence_id"),
+    terms = unique(abbrev_dict$variant)
+  )
+  abbr_hits <- merge(as.data.frame(abbr_hits), abbrev_dict, by = "term", all = FALSE)
+  abbr_hits <- abbr_hits[abbr_hits$form == "long_form" | abbr_hits$ngram == abbr_hits$variant, ]
+  abbr_hits <- unique(abbr_hits[, c("id", "start", "concept", "form")])
+
+  counts <- aggregate(id ~ concept + form, data = abbr_hits, FUN = length)
+  counts_wide <- reshape(counts, idvar = "concept", timevar = "form", direction = "wide")
+  names(counts_wide) <- sub("^id\\.", "", names(counts_wide))
+  for (col in c("long_form", "short_form")) {
+    if (!col %in% names(counts_wide)) counts_wide[[col]] <- 0L
+    counts_wide[[col]][is.na(counts_wide[[col]])] <- 0L
+  }
+  counts_wide$total <- counts_wide$long_form + counts_wide$short_form
+  counts_wide <- counts_wide[order(-counts_wide$total), c("concept", "long_form", "short_form", "total")]
+  DT::datatable(head(counts_wide, 20), rownames = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+}
 ```
 
 ### Semantic retrieval
@@ -247,9 +292,9 @@ query_embedding <- util_fetch_embeddings(
   base_url = embedding_base_url,
   max_chars = 500L
 )
-semantic_hits <- search_vector(embeddings, query_embedding, n = 10)
+semantic_hits <- search_vector(embeddings, query_embedding, n = 25)
 semantic_text <- merge(
-  semantic_hits,
+  head(semantic_hits, 10),
   chunks[, c("uid", "text")],
   by = "uid",
   all.x = TRUE,
@@ -257,4 +302,34 @@ semantic_text <- merge(
 )
 semantic_text$text <- render_markup(clip(semantic_text$text, 320))
 DT::datatable(semantic_text, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
+```
+
+### Hybrid retrieval (Reciprocal Rank Fusion)
+
+Combine the BM25 and semantic rankings over the same chunks using Reciprocal Rank Fusion (`1 / (k + rank)` with `k = 60`) so passages surfaced by both keyword and embedding retrieval rise to the top.
+
+```{r hybrid-rrf}
+k <- 60
+bm25_r <- data.frame(uid = bm25$uid, bm25_rank = seq_len(nrow(bm25)), stringsAsFactors = FALSE)
+sem_r <- data.frame(uid = semantic_hits$uid, semantic_rank = seq_len(nrow(semantic_hits)), stringsAsFactors = FALSE)
+
+fused <- merge(bm25_r, sem_r, by = "uid", all = TRUE)
+fused$rrf_score <- round(
+  100 * (
+    ifelse(is.na(fused$bm25_rank), 0, 1 / (k + fused$bm25_rank)) +
+      ifelse(is.na(fused$semantic_rank), 0, 1 / (k + fused$semantic_rank))
+  ),
+  3
+)
+fused <- fused[order(-fused$rrf_score), ]
+fused_text <- merge(
+  head(fused, 10),
+  chunks[, c("uid", "text")],
+  by = "uid",
+  all.x = TRUE,
+  sort = FALSE
+)
+fused_text <- fused_text[order(-fused_text$rrf_score), ]
+fused_text$text <- render_markup(clip(fused_text$text, 320))
+DT::datatable(fused_text, rownames = FALSE, escape = FALSE, options = list(pageLength = 10, scrollX = TRUE))
 ```
