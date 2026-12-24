@@ -157,10 +157,14 @@ DT::datatable(head(tokens, 20), rownames = FALSE, options = list(pageLength = 10
 
 ### Context chunks
 
+Context windows never cross the grouping columns in `by`. To let a window reach into neighboring paragraphs, number sentences across each document and roll by document; `node_id` still records which paragraph each sentence came from.
+
 ```{r chunks}
+sentences$doc_sentence <- ave(seq_len(nrow(sentences)), sentences$doc_id, FUN = seq_along)
+
 chunks <- nlp_roll_chunks(
   sentences,
-  by = c("doc_id", "node_id", "sentence_id"),
+  by = c("doc_id", "doc_sentence"),
   chunk_size = 1,
   context_size = 1
 )

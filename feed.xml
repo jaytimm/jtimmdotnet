@@ -1,87 +1,107 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Jason Timm</title>
     <link>https://jtimm.net/</link>
+    <atom:link href="https://jtimm.net/feed.xml" rel="self" type="application/rss+xml" />
     <description>Notes and applied work in data science, NLP, LLMs, and American politics.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 15:04:27 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 19:36:07 GMT</lastBuildDate>
+    <item>
+      <title>Searching Local News Without a Search Engine</title>
+      <link>https://jtimm.net/posts/2026-08-27-searching-local-news-without-a-search-engine.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-08-27-searching-local-news-without-a-search-engine.html</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>workflow</category>
+      <description>Build and search a national local-news corpus in R with textpress—combining validated RSS feeds, geographic metadata, BM25 retrieval, and a small RAG example.</description>
+    </item>
     <item>
       <title>LLMs, Context, and Biomedical Relations</title>
       <link>https://jtimm.net/posts/2026-11-28-llm-biomedical-relations.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2026-11-28-llm-biomedical-relations.html</guid>
       <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
-      <description>Using an LSD600-derived sentence-level candidate-pair benchmark, this post tests whether LLM relation classification benefits from abstract-level context and whether masking entity names changes performance.</description>
+      <category>analysis</category>
+      <description>A sentence-level relation benchmark built from LSD600 tests context windows, entity masking, and the potential utility of explicit negative pairs for biomedical extraction pipelines.</description>
     </item>
     <item>
-      <title>Gen X and the Senate's Delayed Handoff</title>
+      <title>Rebuilding New Mexico’s Population Scoreboard</title>
+      <link>https://jtimm.net/posts/2026-10-15-benchmarking-new-mexico-population.html</link>
+      <guid isPermaLink="true">https://jtimm.net/posts/2026-10-15-benchmarking-new-mexico-population.html</guid>
+      <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
+      <category>analysis</category>
+      <description>A reproducible rebuild of the Albuquerque Journal’s population measures using public Census, IRS, CDC, and NCES data.</description>
+    </item>
+    <item>
+      <title>Gen X and the Senate's Stalled Handoff</title>
       <link>https://jtimm.net/posts/2026-10-01-senate-generational-handoff.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2026-10-01-senate-generational-handoff.html</guid>
       <pubDate>Thu, 01 Oct 2026 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
-    </item>
-    <item>
-      <title>Searching Local News Without a Search Engine</title>
-      <link>https://jtimm.net/posts/2026-08-27-searching-local-news-without-a-search-engine.html</link>
-      <guid isPermaLink="true">https://jtimm.net/posts/2026-08-27-searching-local-news-without-a-search-engine.html</guid>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+      <category>analysis</category>
+      <description>Lining up a century of Senate generations by age shows Boomers rose on schedule but declined late, mostly because they kept arriving, leaving Gen X with a smaller share than any generation before it.</description>
     </item>
     <item>
       <title>A Decade of Majority-Minority Counties</title>
       <link>https://jtimm.net/posts/2026-08-18-decade-of-majority-minority-counties.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2026-08-18-decade-of-majority-minority-counties.html</guid>
       <pubDate>Tue, 18 Aug 2026 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+      <category>analysis</category>
+      <description>A county-level look at how the geography and composition of majority-minority America changed between 2014 and 2024.</description>
     </item>
     <item>
       <title>County Presidential Voting Patterns: 2016, 2020, and 2024</title>
       <link>https://jtimm.net/posts/2026-03-23-county-voting-patterns-2016-2024.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2026-03-23-county-voting-patterns-2016-2024.html</guid>
       <pubDate>Mon, 23 Mar 2026 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+      <category>analysis</category>
+      <description>Maps and comparisons of county presidential returns across three elections, emphasizing where partisan movement did—and did not—occur.</description>
     </item>
     <item>
-      <title>Competition and Representation in New Mexico's State House</title>
+      <title>Competition and Representation in New Mexico’s State House</title>
       <link>https://jtimm.net/posts/2026-01-06-competition-and-representation-nm-state-legislature.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2026-01-06-competition-and-representation-nm-state-legislature.html</guid>
       <pubDate>Tue, 06 Jan 2026 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+      <category>analysis</category>
+      <description>An examination of electoral competition, uncontested races, and representation across New Mexico House districts.</description>
     </item>
     <item>
       <title>Ranked Choice Voting in the 2025 Santa Fe Mayoral Race</title>
       <link>https://jtimm.net/posts/2025-12-14-rank-choice-voting-sf.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2025-12-14-rank-choice-voting-sf.html</guid>
       <pubDate>Sun, 14 Dec 2025 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(</description>
+      <category>analysis</category>
+      <description>A round-by-round account of the mayoral count and the second-choice transfers that determined the result.</description>
     </item>
     <item>
       <title>New Mexico Redistricting: Exploring State Senate Maps</title>
       <link>https://jtimm.net/posts/2025-11-28-new-mexico-redistricting-state-senate.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2025-11-28-new-mexico-redistricting-state-senate.html</guid>
       <pubDate>Fri, 28 Nov 2025 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+      <category>analysis</category>
+      <description>A comparison of New Mexico’s enacted State Senate map with simulated alternatives and their partisan implications.</description>
     </item>
     <item>
       <title>Ideal Point Estimation in the New Mexico House: A W-NOMINATE Analysis</title>
       <link>https://jtimm.net/posts/2025-10-01-wnominate-nm-house.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2025-10-01-wnominate-nm-house.html</guid>
       <pubDate>Wed, 01 Oct 2025 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+      <category>analysis</category>
+      <description>Roll-call votes place New Mexico representatives on an estimated ideological dimension and reveal the chamber’s internal structure.</description>
     </item>
     <item>
       <title>Working with ACS Data Profile Tables</title>
       <link>https://jtimm.net/posts/2025-08-10-working-with-acs-data-profile-tables.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2025-08-10-working-with-acs-data-profile-tables.html</guid>
       <pubDate>Sun, 10 Aug 2025 00:00:00 GMT</pubDate>
-      <description>The American Community Survey (ACS) Data Profile tables provide pre-calculated percentages and key demographic/economic indicators that are commonly used in analysis. This post demonstrates how to work with these tables using the tidycensus package, focusing on pulling data across multiple geographies efficiently.</description>
+      <category>tutorial</category>
+      <description>A practical guide to finding, retrieving, and reshaping American Community Survey profile data in R.</description>
     </item>
     <item>
       <title>Two Decades of New Mexico Electoral Politics</title>
       <link>https://jtimm.net/posts/2025-07-23-new-mexico-electoral-politics.html</link>
       <guid isPermaLink="true">https://jtimm.net/posts/2025-07-23-new-mexico-electoral-politics.html</guid>
       <pubDate>Wed, 23 Jul 2025 00:00:00 GMT</pubDate>
-      <description>knitr::optschunk$set(echo = TRUE, warning = FALSE, message = FALSE)</description>
+      <category>analysis</category>
+      <description>Long-run trends in New Mexico voting, turnout, party competition, and geographic alignment from 2004 through 2024.</description>
     </item>
   </channel>
 </rss>

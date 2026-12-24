@@ -78,10 +78,17 @@ generate_post_list <- function() {
   return(post_list_md)
 }
 
-# Generate a static RSS 2.0 feed for the main blog posts.
-generate_rss_feed <- function(feed_path = "feed.xml", limit = 20) {
-  posts_dir <- "content/posts"
-  rmd_files <- list.files(posts_dir, pattern = "\\.Rmd$", full.names = TRUE)
+# Generate a static RSS 2.0 feed from index.html, including only selected entry types.
+generate_rss_feed <- function(
+  index_path = "index.html",
+  feed_path = "feed.xml",
+  include_types = c("analysis", "workflow", "tutorial"),
+  base_url = "https://jtimm.net/",
+  limit = 20
+) {
+  if (!file.exists(index_path)) {
+    stop("Index file does not exist: ", index_path)
+  }
 
   xml_escape <- function(x) {
     x <- gsub("&", "&amp;", x, fixed = TRUE)
@@ -91,60 +98,74 @@ generate_rss_feed <- function(feed_path = "feed.xml", limit = 20) {
     x
   }
 
+  squish <- function(x) {
+    trimws(gsub("\\s+", " ", x))
+  }
+
+  doc <- xml2::read_html(index_path)
+  entries <- xml2::xml_find_all(doc, "//section[contains(@class, 'entries')]//article[contains(@class, 'entry')]")
+
   posts <- list()
-  for (rmd_file in rmd_files) {
-    lines <- readLines(rmd_file, warn = FALSE)
-    markers <- which(lines == "---")
-    if (length(markers) < 2) next
+  for (entry in entries) {
+    entry_type <- tolower(trimws(xml2::xml_attr(entry, "data-type")))
+    if (is.na(entry_type) || !(entry_type %in% include_types)) next
 
-    metadata <- yaml::yaml.load(paste(lines[(markers[1] + 1):(markers[2] - 1)], collapse = "\n"))
-    if (is.null(metadata$title) || is.null(metadata$date)) next
+    title_node <- xml2::xml_find_first(entry, ".//a[contains(@class, 'entry-title')]")
+    date_node <- xml2::xml_find_first(entry, ".//span[contains(@class, 'entry-date')]")
+    desc_node <- xml2::xml_find_first(entry, ".//p[contains(@class, 'entry-description')]")
 
-    body <- lines[(markers[2] + 1):length(lines)]
-    body <- body[trimws(body) != ""]
-    body <- body[!grepl("^(#|```|:::|---)", trimws(body))]
-    description <- if (length(body)) body[1] else metadata$title
-    description <- gsub("\\[([^]]+)\\]\\([^)]*\\)", "\\1", description)
-    description <- gsub("[*_`]", "", description)
+    title <- squish(xml2::xml_text(title_node))
+    href <- trimws(xml2::xml_attr(title_node, "href"))
+    date_str <- squish(xml2::xml_text(date_node))
+    description <- squish(xml2::xml_text(desc_node))
 
-    file_prefix <- tools::file_path_sans_ext(basename(rmd_file))
+    if (!nzchar(title) || is.na(href) || !nzchar(href) || !nzchar(date_str)) next
+    pub_date <- suppressWarnings(as.Date(date_str))
+    if (is.na(pub_date)) next
+    if (!nzchar(description)) description <- title
+
+    url <- if (grepl("^https?://", href)) href else paste0(sub("/+$", "", base_url), "/", sub("^/+", "", href))
+
     posts[[length(posts) + 1]] <- list(
-      title = as.character(metadata$title),
-      date = as.Date(metadata$date),
+      title = title,
+      date = pub_date,
+      category = entry_type,
       description = description,
-      url = paste0("https://jtimm.net/posts/", file_prefix, ".html")
+      url = url
     )
   }
 
   if (!length(posts)) return(invisible(NULL))
-  posts <- posts[order(sapply(posts, function(x) x$date), decreasing = TRUE)]
+  posts <- posts[order(as.Date(sapply(posts, function(x) as.character(x$date))), decreasing = TRUE)]
   posts <- head(posts, limit)
 
   items <- vapply(posts, function(post) paste0(
     "    <item>\n",
     "      <title>", xml_escape(post$title), "</title>\n",
-    "      <link>", post$url, "</link>\n",
-    "      <guid isPermaLink=\"true\">", post$url, "</guid>\n",
+    "      <link>", xml_escape(post$url), "</link>\n",
+    "      <guid isPermaLink=\"true\">", xml_escape(post$url), "</guid>\n",
     "      <pubDate>", format(post$date, "%a, %d %b %Y 00:00:00 GMT"), "</pubDate>\n",
+    "      <category>", xml_escape(post$category), "</category>\n",
     "      <description>", xml_escape(post$description), "</description>\n",
     "    </item>"
   ), character(1))
 
   feed <- c(
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<rss version="2.0">',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
     '    <title>Jason Timm</title>',
     '    <link>https://jtimm.net/</link>',
+    '    <atom:link href="https://jtimm.net/feed.xml" rel="self" type="application/rss+xml" />',
     '    <description>Notes and applied work in data science, NLP, LLMs, and American politics.</description>',
     '    <language>en-us</language>',
-    '    <lastBuildDate>', format(Sys.time(), "%a, %d %b %Y %H:%M:%S GMT"), '</lastBuildDate>',
+    paste0('    <lastBuildDate>', format(as.POSIXct(Sys.time(), tz = "GMT"), "%a, %d %b %Y %H:%M:%S GMT"), '</lastBuildDate>'),
     items,
     '  </channel>',
     '</rss>'
   )
   writeLines(feed, feed_path, useBytes = TRUE)
-  cat("Generated RSS feed: ", feed_path, "\n", sep = "")
+  cat("Generated RSS feed: ", feed_path, " (", length(posts), " items)\n", sep = "")
 }
 
 # Function to update index.Rmd with new post list
@@ -294,6 +315,12 @@ copy_assets <- function() {
 }
 
 # Main build process
+args <- commandArgs(trailingOnly = TRUE)
+if ("--feed-only" %in% args) {
+  generate_rss_feed()
+  quit(save = "no", status = 0)
+}
+
 cat("Starting blog build process...\n")
 
 # Step 0: Copy assets to site directory

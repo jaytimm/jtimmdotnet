@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Searching Local News Without a Search Engine</title>
+  <link rel="alternate" type="application/rss+xml" title="Jason Timm RSS" href="../feed.xml">
     <style type="text/css">* {
 box-sizing: border-box;
 }
@@ -30,6 +31,10 @@ border-bottom: 1px solid #e0e0e0;
 padding: 18px 0;
 margin-bottom: 40px;
 }
+.site-nav {
+display: flex;
+align-items: center;
+}
 .site-nav a {
 color: #222;
 text-decoration: none;
@@ -40,6 +45,10 @@ font-weight: 500;
 .site-nav a:hover {
 color: #000;
 text-decoration: underline;
+}
+.site-nav a:last-child {
+margin-left: auto;
+margin-right: 0;
 }
 
 .site-main {
@@ -3225,6 +3234,8 @@ color: #333;
       <nav class="site-nav">
         <a href="../index.html">Jason Timm</a>
         <a href="../about.html">About</a>
+        <a href="../packages/index.html">Packages</a>
+        <a href="../feed.xml">RSS</a>
       </nav>
     </div>
   </header>
@@ -3235,7 +3246,7 @@ color: #333;
         <header class="post-header">
           <h1 class="post-title">Searching Local News Without a Search
 Engine</h1>
-                    <div class="post-date">2026-08-27</div>
+                    <div class="post-date">2026-12-24</div>
                   </header>
         <div class="post-content">
           <div id="introduction" class="section level2">
@@ -3252,7 +3263,9 @@ Engine</h1>
           search as a collection. RSS provides a practical alternative:
           choose the publishers, collect what they publish, and search
           the resulting material locally.</p>
-          <p><code>textpress</code> ships with
+          <p>The <a href="https://github.com/jaytimm/textpress"><code>textpress</code></a>
+          R package (on <a href="https://cran.r-project.org/package=textpress">CRAN</a>;
+          <a href="../packages/textpress.html">live vignette</a>) ships with
           <code>rss_local_rags</code>, a national catalog of validated
           local news feeds with outlet and geographic metadata. The
           catalog is a pinned snapshot from the <a href="https://github.com/jaytimm/local-rags-rss"><code>local-rags-rss</code></a>
@@ -3266,6 +3279,7 @@ Engine</h1>
           </div>
           <div id="a-national-directory-of-local-feeds" class="section level2">
           <h2>A National Directory of Local Feeds</h2>
+          <div class="sourceCode" id="cb0"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb0-1"><a href="#cb0-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;textpress&quot;</span>)</span></code></pre></div>
           <div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div>
           <p>We begin with the validated feed directory bundled with
           <code>textpress</code>.</p>
