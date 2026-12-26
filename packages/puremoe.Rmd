@@ -29,6 +29,8 @@ clip <- function(x, n = 80L) {
 <div class="pkg-nav">
   <a href="puremoe.html" class="active">puremoe</a>
   <a href="textpress.html">textpress</a>
+  <a href="feed-health.html">feed health</a>
+  <a href="data-center-dispatch/index.html">dispatch: data centers</a>
   <span class="pkg-meta">
     CRAN `r packageVersion("puremoe")` &middot;
     Last run: `r format(Sys.time(), "%Y-%m-%d %H:%M UTC", tz = "UTC")` &middot;

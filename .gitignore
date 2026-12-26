@@ -40,3 +40,5 @@ site/**
 !packages/
 !packages/*.Rmd
 !packages/*.html
+!packages/data-center-dispatch/
+!packages/data-center-dispatch/*.html

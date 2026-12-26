@@ -60,6 +60,7 @@ baseline_date <- as.Date(max(utc(catalog$checked_at), na.rm = TRUE))
   <a href="puremoe.html">puremoe</a>
   <a href="textpress.html">textpress</a>
   <a href="feed-health.html" class="active">feed health</a>
+  <a href="data-center-dispatch/index.html">dispatch: data centers</a>
   <span class="pkg-meta">
     Last check: `r format(run_date)` &middot;
     `r format(nrow(feeds), big.mark = ",")` feeds &middot;
@@ -186,13 +187,13 @@ DT::datatable(
 
 # Recent headlines
 
-The check keeps every item it pulls. These are the most recent `r format(min(500L, nrow(items)), big.mark = ",")` of the `r format(nrow(items), big.mark = ",")` items collected on `r format(run_date)`, with links to the articles.
+The check keeps every item it pulls: `r format(nrow(items), big.mark = ",")` on `r format(run_date)`. The table shows the single newest headline from each outlet, so prolific feeds do not crowd out small weeklies, with links to the articles.
 
 ```{r headlines}
 outlets <- feeds[, .(feed_url, outlet, state_abbr)]
 hl <- outlets[items, on = "feed_url"]
 hl <- hl[!is.na(published_at)][order(-as.POSIXct(published_at, tz = "UTC"))]
-hl <- head(hl, 500)[, .(
+hl <- unique(hl, by = "feed_url")[, .(
   Published = substr(as.character(published_at), 1, 16),
   Outlet = outlet,
   State = state_abbr,
@@ -200,7 +201,7 @@ hl <- head(hl, 500)[, .(
 )]
 DT::datatable(
   hl, rownames = FALSE, escape = FALSE,
-  caption = "Most recent headlines across the catalog",
+  caption = "Newest headline from each outlet",
   options = list(pageLength = 10, scrollX = TRUE, dom = "frtip")
 )
 ```
