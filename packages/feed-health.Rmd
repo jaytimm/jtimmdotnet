@@ -1,0 +1,222 @@
+---
+title: "Local news feed health"
+date: "Health check of the textpress local-news RSS catalog — feed status and article text"
+output:
+  html_document:
+    number_sections: true
+    theme: null
+    highlight: kate
+    mathjax: null
+    self_contained: true
+    template: ../assets/template-posts.html
+params:
+  health_dir: "~/Dropbox/GitHub/packages/local-rags-rss/output/health"
+  catalog: "~/Dropbox/GitHub/packages/local-rags-rss/output/local_rags_rss.csv"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  message = FALSE,
+  warning = FALSE,
+  comment = "#>",
+  out.width = "100%"
+)
+library(data.table)
+library(ggplot2)
+
+col_live <- "#4F7A6B"
+col_text <- "#D9783F"
+
+hot_link <- function(url, label = url) {
+  sprintf('<a href="%s" target="_blank" rel="noopener">%s</a>',
+          htmltools::htmlEscape(url), htmltools::htmlEscape(label))
+}
+pct <- function(x) sprintf("%.0f%%", 100 * x)
+
+feed_files <- sort(Sys.glob(file.path(path.expand(params$health_dir),
+                                      "*-feeds.csv")))
+latest_file <- tail(feed_files, 1)
+run_date <- as.Date(sub("-feeds[.]csv$", "", basename(latest_file)))
+feeds <- fread(latest_file, colClasses = list(character = "fips"))
+items <- fread(sub("-feeds[.]csv$", "-items.csv", latest_file))
+
+status_levels <- c("live", "slow", "stale", "broken")
+feeds[, status := factor(status, levels = status_levels)]
+feeds[, posting := status %in% c("live", "slow")]
+feeds[, has_text := !is.na(text_rate) & text_rate > 0]
+
+# Baseline: the catalog's own freshness check, classified with the same rules.
+catalog <- fread(path.expand(params$catalog), colClasses = "character")
+utc <- function(x) lubridate::ymd_hms(x, tz = "UTC", quiet = TRUE)
+catalog[, age := as.numeric(difftime(utc(checked_at), utc(latest_item_at),
+                                     units = "days"))]
+catalog[, status := fcase(is.na(age), "stale", age <= 7, "live",
+                          age <= 30, "slow", default = "stale")]
+baseline_date <- as.Date(max(utc(catalog$checked_at), na.rm = TRUE))
+```
+
+<div class="pkg-nav">
+  <a href="puremoe.html">puremoe</a>
+  <a href="textpress.html">textpress</a>
+  <a href="feed-health.html" class="active">feed health</a>
+  <span class="pkg-meta">
+    Last check: `r format(run_date)` &middot;
+    `r format(nrow(feeds), big.mark = ",")` feeds &middot;
+    <a href="https://github.com/jaytimm/textpress">GitHub</a>
+  </span>
+</div>
+
+[`textpress`](textpress.html) ships [`rss_local_rags`](https://jaytimm.github.io/textpress/reference/rss_local_rags.html), a catalog of `r format(nrow(feeds), big.mark = ",")` RSS feeds from state and local newspapers, each tagged with county, Census division, and rural–urban code. The catalog is built in the [`local-rags-rss`](https://github.com/jaytimm/local-rags-rss) repository, which starts from the outlet list in [3DLNews](https://github.com/wm-newslab/3DLNews) ([Ariyarathne & Nwala 2024](https://arxiv.org/abs/2408.04716)), itself an extension of the [Local Memory Project](https://doi.org/10.1109/JCDL.2017.7991576), then validates each inherited feed against the live web and finds replacements for the ones that fail. The [local news walkthrough](../posts/2026-08-27-searching-local-news-without-a-search-engine.html) shows the catalog in use. Feeds go quiet, change URLs, and put up paywalls, so this page checks the whole catalog in two steps. The first asks whether each feed still responds and is posting. The second samples the three newest articles from every posting feed and asks whether a scraper gets real body text back.
+
+# Feed status
+
+A feed is **live** if its newest item is at most 7 days old, **slow** at 8–30 days, **stale** beyond 30 days or when items carry no dates, and **broken** when the request fails or the XML will not parse. The baseline column applies the same rules to the catalog's own check on `r format(baseline_date)`, when every published feed had passed validation.
+
+```{r status-table}
+now <- feeds[, .N, by = status]
+tab <- data.table(status = status_levels)
+tab[now, current := i.N, on = "status"]
+tab[catalog[, .N, by = status], baseline := i.N, on = "status"]
+tab[is.na(baseline), baseline := 0L]
+tab[, `:=`(current_share = pct(current / sum(current)),
+           baseline_share = pct(baseline / sum(baseline)))]
+setcolorder(tab, c("status", "baseline", "baseline_share",
+                   "current", "current_share"))
+DT::datatable(
+  tab,
+  rownames = FALSE,
+  colnames = c("Status", paste("Baseline", baseline_date), "Share",
+               paste("Current", run_date), "Share"),
+  caption = "Feed status, catalog baseline vs. current check",
+  options = list(dom = "t", scrollX = TRUE, ordering = FALSE)
+)
+```
+
+The figure below shows the share of feeds posting within 30 days (live or slow) in each Census division. Bars are sorted by that share, and the count beside each bar is the number of feeds in the division.
+
+```{r division-plot, fig.height=4.5}
+div <- feeds[, .(share = mean(posting), n = .N), by = census_division]
+div[, census_division := reorder(census_division, share)]
+ggplot(div, aes(share, census_division)) +
+  geom_col(fill = col_live, width = 0.6) +
+  geom_text(aes(label = paste0(pct(share), "  (n = ", n, ")")),
+            hjust = -0.08, size = 3.3, color = "#2B2129") +
+  scale_x_continuous(labels = scales::percent, limits = c(0, 1.18),
+                     breaks = seq(0, 1, 0.25)) +
+  labs(x = "Share of feeds posting within 30 days", y = NULL) +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 16),
+        panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank())
+```
+
+# Article text
+
+For each live or slow feed, the check scrapes the three newest articles with `textpress::read_urls()` and counts an article as having text when the scraped body reaches 150 words. Short bodies usually mean a paywall, a cookie wall, or a page that loads its text with JavaScript.
+
+```{r text-table}
+tt <- feeds[posting == TRUE & !is.na(text_rate)]
+text_tab <- data.table(
+  outcome = c("All sampled articles returned text",
+              "Some returned text",
+              "None returned text"),
+  feeds = c(tt[text_rate == 1, .N],
+            tt[text_rate > 0 & text_rate < 1, .N],
+            tt[text_rate == 0, .N])
+)
+text_tab[, share := pct(feeds / sum(feeds))]
+DT::datatable(
+  text_tab, rownames = FALSE,
+  colnames = c("Outcome", "Feeds", "Share"),
+  caption = "Article text availability among posting feeds",
+  options = list(dom = "t", scrollX = TRUE, ordering = FALSE)
+)
+```
+
+The figure below compares two rates across the 2023 Rural–Urban Continuum Codes, from 1 (large metro core) to 9 (remote rural): the share of feeds posting within 30 days, and the share of all feeds that returned article text for at least one sampled article. The gap between the lines is the set of feeds that post on schedule but give a scraper nothing.
+
+```{r rucc-plot, fig.height=4.5}
+ru <- feeds[!is.na(rucc_2023), .(
+  `Posting within 30 days` = mean(posting),
+  `Returned article text` = mean(has_text),
+  n = .N
+), by = rucc_2023]
+ru_long <- melt(ru, id.vars = c("rucc_2023", "n"),
+                variable.name = "measure", value.name = "share")
+ends <- ru_long[rucc_2023 == max(rucc_2023)]
+ggplot(ru_long, aes(rucc_2023, share, color = measure)) +
+  geom_line(linewidth = 0.8) +
+  geom_point(size = 2.6) +
+  geom_text(data = ends, aes(label = measure), hjust = -0.1, size = 3.3,
+            color = "#2B2129") +
+  scale_color_manual(values = c(col_live, col_text)) +
+  scale_x_continuous(breaks = 1:9, limits = c(1, 11.2)) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  labs(x = "Rural–Urban Continuum Code (1 = large metro, 9 = remote rural)",
+       y = "Share of feeds", color = NULL) +
+  theme_minimal() +
+  theme(plot.title = element_text(size = 16),
+        legend.position = "none",
+        panel.grid.minor = element_blank())
+```
+
+# All feeds
+
+One row per feed from the latest check. *Text* is the number of sampled articles that returned at least 150 words out of the number tried.
+
+```{r feed-table}
+ft <- feeds[order(status, state_abbr, outlet), .(
+  Outlet = hot_link(feed_url, outlet),
+  State = state_abbr,
+  County = county,
+  Metro = metro_status,
+  Status = as.character(status),
+  `Newest item` = substr(as.character(latest_item_at), 1, 10),
+  Items = item_count,
+  Text = ifelse(is.na(n_tried), "", paste0(n_text, "/", n_tried)),
+  `Median words` = median_words
+)]
+DT::datatable(
+  ft, rownames = FALSE, escape = FALSE, filter = "top",
+  caption = "Every catalog feed with status and text check",
+  options = list(pageLength = 10, scrollX = TRUE, dom = "frtip")
+)
+```
+
+# Recent headlines
+
+The check keeps every item it pulls. These are the most recent `r format(min(500L, nrow(items)), big.mark = ",")` of the `r format(nrow(items), big.mark = ",")` items collected on `r format(run_date)`, with links to the articles.
+
+```{r headlines}
+outlets <- feeds[, .(feed_url, outlet, state_abbr)]
+hl <- outlets[items, on = "feed_url"]
+hl <- hl[!is.na(published_at)][order(-as.POSIXct(published_at, tz = "UTC"))]
+hl <- head(hl, 500)[, .(
+  Published = substr(as.character(published_at), 1, 16),
+  Outlet = outlet,
+  State = state_abbr,
+  Headline = hot_link(url, title)
+)]
+DT::datatable(
+  hl, rownames = FALSE, escape = FALSE,
+  caption = "Most recent headlines across the catalog",
+  options = list(pageLength = 10, scrollX = TRUE, dom = "frtip")
+)
+```
+
+# How the check runs
+
+The check lives in the `local-rags-rss` data repository, which builds the catalog that `textpress` ships. Two functions do the work, and a runner script writes a dated pair of files per run.
+
+```r
+catalog <- data.table::fread("output/local_rags_rss.csv")
+
+feeds <- check_feeds(catalog, cores = 16)   # status, HTTP code, newest item
+res   <- check_text(feeds, n_per_feed = 3)  # sampled scrape via textpress
+
+res$feeds   # one row per feed, with text_rate and median_words
+res$items   # every RSS item pulled, with links and scrape results
+```
+
+Each site receives one feed request and at most three article requests per run. No article text is stored, only titles, links, dates, and word counts.
